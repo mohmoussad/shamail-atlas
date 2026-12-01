@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Atomic write temp files
+data/*.tmp
+data/*.tmp.*
+
+# Generated backups (the data itself is tracked)
+backups/*
+!backups/.gitkeep
+
+# Test artifacts
+coverage/
+.vitest/
