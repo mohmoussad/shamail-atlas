@@ -41,7 +41,7 @@ repository.
 
 ## Requirements
 
-- Node.js 20 or newer (tested with Node.js 26).
+- Node.js 24 LTS or newer (tested with Node.js 24 on Linux and Node.js 26 on Windows).
 - npm 10 or newer.
 
 ## Installation
