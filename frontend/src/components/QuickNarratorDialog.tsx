@@ -16,7 +16,7 @@ import {
   type Generation,
   type Narrator,
 } from "@shamail/shared";
-import { api } from "../api/client";
+import { useRequiredWrites } from "../data/context";
 import { ErrorAlert } from "./ErrorAlert";
 
 interface QuickNarratorDialogProps {
@@ -32,6 +32,7 @@ export function QuickNarratorDialog({
   onClose,
   onCreated,
 }: QuickNarratorDialogProps) {
+  const writes = useRequiredWrites();
   const [name, setName] = useState(initialName);
   const [fullName, setFullName] = useState("");
   const [generation, setGeneration] = useState<Generation>("unknown");
@@ -71,7 +72,7 @@ export function QuickNarratorDialog({
     setSaving(true);
     setError(null);
     try {
-      const narrator = await api.createNarrator({
+      const narrator = await writes.createNarrator({
         name: name.trim(),
         fullName: fullName.trim(),
         generation,

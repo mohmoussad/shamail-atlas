@@ -1,0 +1,35 @@
+{
+  "totals": {
+    "hadiths": 0,
+    "narrators": 1,
+    "chapters": 1,
+    "isnads": 0
+  },
+  "statusCounts": {
+    "draft": 0,
+    "reviewed": 0,
+    "verified": 0
+  },
+  "recentHadiths": [],
+  "recentNarrators": [
+    {
+      "id": "n001",
+      "name": "تست",
+      "fullName": "",
+      "aliases": [],
+      "generation": "unknown",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    }
+  ],
+  "integrity": {
+    "ok": true,
+    "issues": []
+  }
+}

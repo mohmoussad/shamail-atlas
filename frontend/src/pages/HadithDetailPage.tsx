@@ -17,9 +17,8 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
-import type { Chapter, Hadith, Narrator } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useChapters, useHadith, useHadiths, useNarrators } from "../data/hooks";
+import { useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
@@ -31,10 +30,12 @@ import { ChainDisplay } from "../components/ChainDisplay";
 export function HadithDetailPage() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const hadithQuery = useApiQuery<Hadith>(`/api/hadiths/${id}`);
-  const chaptersQuery = useApiQuery<Chapter[]>("/api/chapters");
-  const narratorsQuery = useApiQuery<Narrator[]>("/api/narrators");
-  const hadithsQuery = useApiQuery<Hadith[]>("/api/hadiths");
+  const writes = useWrites();
+  const canManage = writes !== null;
+  const hadithQuery = useHadith(id || null);
+  const chaptersQuery = useChapters();
+  const narratorsQuery = useNarrators();
+  const hadithsQuery = useHadiths();
   const hadith = hadithQuery.data;
   useDocumentTitle(hadith ? `الحديث رقم ${hadith.number}` : "تفاصيل الحديث");
 
@@ -53,11 +54,11 @@ export function HadithDetailPage() {
   const chapter = (chaptersQuery.data ?? []).find((item) => item.id === hadith?.chapterId);
 
   const handleDelete = async () => {
-    if (!hadith) return;
+    if (!hadith || !writes) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteHadith(hadith.id);
+      await writes.deleteHadith(hadith.id);
       navigate("/hadiths");
     } catch (error) {
       setDeleteError(error);
@@ -125,24 +126,28 @@ export function HadithDetailPage() {
             >
               التالي
             </Button>
-            <Button
-              variant="contained"
-              startIcon={<EditOutlinedIcon />}
-              onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
-            >
-              تعديل
-            </Button>
-            <Button
-              variant="outlined"
-              color="error"
-              startIcon={<DeleteOutlineIcon />}
-              onClick={() => {
-                setDeleteError(null);
-                setConfirmDelete(true);
-              }}
-            >
-              حذف
-            </Button>
+            {canManage ? (
+              <>
+                <Button
+                  variant="contained"
+                  startIcon={<EditOutlinedIcon />}
+                  onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
+                >
+                  تعديل
+                </Button>
+                <Button
+                  variant="outlined"
+                  color="error"
+                  startIcon={<DeleteOutlineIcon />}
+                  onClick={() => {
+                    setDeleteError(null);
+                    setConfirmDelete(true);
+                  }}
+                >
+                  حذف
+                </Button>
+              </>
+            ) : null}
           </>
         }
       />
@@ -242,15 +247,17 @@ export function HadithDetailPage() {
 
             {hadith.isnads.length === 0 ? (
               <Paper variant="outlined" sx={{ p: 4, textAlign: "center" }}>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: canManage ? 1.5 : 0 }}>
                   لا توجد طرق إسناد محفوظة لهذا الحديث.
                 </Typography>
-                <Button
-                  variant="outlined"
-                  onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
-                >
-                  إضافة إسناد
-                </Button>
+                {canManage ? (
+                  <Button
+                    variant="outlined"
+                    onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
+                  >
+                    إضافة إسناد
+                  </Button>
+                ) : null}
               </Paper>
             ) : (
               <Stack spacing={2.5}>

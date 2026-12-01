@@ -19,8 +19,8 @@ import {
   type Narrator,
   type NarratorInput,
 } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useNarrator } from "../data/hooks";
+import { useRequiredWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
 import { PageHeader } from "../components/PageHeader";
@@ -96,7 +96,8 @@ export function NarratorFormPage() {
   const isEdit = Boolean(id);
   useDocumentTitle(isEdit ? "تعديل راوٍ" : "إضافة راوٍ");
   const navigate = useNavigate();
-  const narratorQuery = useApiQuery<Narrator>(isEdit ? `/api/narrators/${id}` : null);
+  const writes = useRequiredWrites();
+  const narratorQuery = useNarrator(isEdit ? (id ?? null) : null);
 
   const [form, setForm] = useState<NarratorFormState>(emptyForm);
   const [dirty, setDirty] = useState(false);
@@ -167,8 +168,8 @@ export function NarratorFormPage() {
     setSaving(true);
     try {
       const saved = isEdit && id
-        ? await api.updateNarrator(id, payload)
-        : await api.createNarrator(payload);
+        ? await writes.updateNarrator(id, payload)
+        : await writes.createNarrator(payload);
       setDirty(false);
       bypassNextNavigation();
       navigate(`/narrators/${saved.id}`);

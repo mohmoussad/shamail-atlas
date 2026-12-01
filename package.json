@@ -11,8 +11,13 @@
   "scripts": {
     "dev": "npm run build -w @shamail/shared && concurrently -k -n api,web -c cyan,magenta \"npm run dev -w @shamail/backend\" \"npm run dev -w @shamail/frontend\"",
     "build": "npm run build -w @shamail/shared && npm run build -w @shamail/backend && npm run build -w @shamail/frontend",
+    "build:public": "npm run build -w @shamail/shared && npm run validate:data -w @shamail/backend && npm run prepare:public -w @shamail/backend && npm run build:public -w @shamail/frontend && npm run verify:public-artifact -w @shamail/backend",
+    "generate:data": "npm run build -w @shamail/shared && npm run generate:data -w @shamail/backend",
+    "validate:data": "npm run build -w @shamail/shared && npm run validate:data -w @shamail/backend",
+    "prepare:public": "npm run build -w @shamail/shared && npm run prepare:public -w @shamail/backend",
+    "preview:public": "npm run preview -w @shamail/frontend -- --mode public",
     "start": "npm run start -w @shamail/backend",
-    "test": "npm run build -w @shamail/shared && npm run test -w @shamail/backend",
+    "test": "npm run build -w @shamail/shared && npm run test -w @shamail/backend && npm run test -w @shamail/frontend",
     "typecheck": "npm run build -w @shamail/shared && npm run typecheck -w @shamail/backend && npm run typecheck -w @shamail/frontend",
     "lint": "eslint ."
   },

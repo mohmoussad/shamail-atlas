@@ -24,6 +24,7 @@ import BackupOutlinedIcon from "@mui/icons-material/BackupOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import CloudOffOutlinedIcon from "@mui/icons-material/CloudOffOutlined";
+import { useAppMode } from "./data/context";
 
 const drawerWidth = 272;
 
@@ -32,11 +33,20 @@ const navigation = [
   { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
   { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
-  { path: "/data", label: "النسخ والبيانات", icon: <BackupOutlinedIcon /> },
+  {
+    path: "/data",
+    label: "النسخ والبيانات",
+    icon: <BackupOutlinedIcon />,
+    adminOnly: true,
+  },
 ];
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const location = useLocation();
+  const mode = useAppMode();
+  const visibleNavigation = navigation.filter(
+    (item) => !item.adminOnly || mode === "admin",
+  );
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
       <Box sx={{ px: 2.5, py: 3 }}>
@@ -77,7 +87,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <Divider sx={{ borderColor: "rgba(255,255,255,0.09)", mx: 2 }} />
 
       <List sx={{ px: 1.5, py: 2 }}>
-        {navigation.map((item) => {
+        {visibleNavigation.map((item) => {
           const isActive = item.exact
             ? location.pathname === item.path
             : location.pathname.startsWith(item.path);
@@ -125,10 +135,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <CloudOffOutlinedIcon sx={{ fontSize: 18, color: "#c9b487", mt: 0.2 }} />
           <Box>
             <Typography sx={{ color: "#f4efe4", fontSize: "0.78rem", fontWeight: 600 }}>
-              بيانات محلية بالكامل
+              {mode === "public" ? "نسخة منشورة للقراءة" : "بيانات محلية بالكامل"}
             </Typography>
             <Typography sx={{ color: "rgba(244,239,228,0.55)", fontSize: "0.72rem" }}>
-              لا اتصال بخدمات خارجية
+              {mode === "public"
+                ? "ملفات JSON ثابتة بلا خادم"
+                : "لا اتصال بخدمات خارجية"}
             </Typography>
           </Box>
         </Box>

@@ -1,7 +1,15 @@
 import { createApp } from "./app.js";
 import { serverConfig } from "./config.js";
+import { migrateLegacySourceFiles } from "./publishing/files.js";
 
 async function main(): Promise<void> {
+  const migrated = await migrateLegacySourceFiles(serverConfig.dataDir);
+  if (migrated.length > 0) {
+    console.log(
+      `Migrated legacy data files into ${serverConfig.dataDir}: ${migrated.join(", ")}`,
+    );
+  }
+
   const { app, store } = await createApp({
     dataDir: serverConfig.dataDir,
     backupsDir: serverConfig.backupsDir,

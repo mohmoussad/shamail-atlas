@@ -28,19 +28,14 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
-import type {
-  Chapter,
-  Hadith,
-  HadithStatus,
-  Narrator,
-} from "@shamail/shared";
+import type { Hadith, HadithStatus } from "@shamail/shared";
 import {
   HADITH_STATUSES,
   HADITH_STATUS_LABELS,
   matchesArabicQuery,
 } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useChapters, useHadiths, useNarrators } from "../data/hooks";
+import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
@@ -54,10 +49,13 @@ import { chainLabel, narratorMap, truncateText } from "../utils/format";
 export function HadithsPage() {
   useDocumentTitle("الأحاديث");
   const navigate = useNavigate();
+  const mode = useAppMode();
+  const writes = useWrites();
+  const canManage = writes !== null;
   const [searchParams, setSearchParams] = useSearchParams();
-  const hadithsQuery = useApiQuery<Hadith[]>("/api/hadiths");
-  const chaptersQuery = useApiQuery<Chapter[]>("/api/chapters");
-  const narratorsQuery = useApiQuery<Narrator[]>("/api/narrators");
+  const hadithsQuery = useHadiths();
+  const chaptersQuery = useChapters();
+  const narratorsQuery = useNarrators();
 
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
   const [chapterId, setChapterId] = useState(searchParams.get("chapterId") ?? "");
@@ -126,11 +124,11 @@ export function HadithsPage() {
   };
 
   const handleDelete = async () => {
-    if (!deleteTarget) return;
+    if (!deleteTarget || !writes) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteHadith(deleteTarget.id);
+      await writes.deleteHadith(deleteTarget.id);
       setNotification(`تم حذف الحديث رقم ${deleteTarget.number}.`);
       setDeleteTarget(null);
       hadithsQuery.reload();
@@ -149,15 +147,21 @@ export function HadithsPage() {
     <>
       <PageHeader
         title="الأحاديث والأسانيد"
-        subtitle="جمع نصوص الأحاديث وطرق أسانيدها، مع حفظ ترتيب الرواة كما أُدخل."
+        subtitle={
+          mode === "public"
+            ? "تصفح نصوص الأحاديث المنشورة وطرق أسانيدها بالترتيب المحفوظ."
+            : "جمع نصوص الأحاديث وطرق أسانيدها، مع حفظ ترتيب الرواة كما أُدخل."
+        }
         actions={
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={() => navigate("/hadiths/new")}
-          >
-            إضافة حديث
-          </Button>
+          canManage ? (
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => navigate("/hadiths/new")}
+            >
+              إضافة حديث
+            </Button>
+          ) : undefined
         }
       />
 
@@ -258,9 +262,15 @@ export function HadithsPage() {
           description={
             (hadithsQuery.data?.length ?? 0) > 0
               ? "جرّب تغيير البحث أو التصفية."
-              : "أضف أول حديث، ثم ابنِ طريق إسناد أو أكثر من خلال محرر الأسانيد."
+              : canManage
+                ? "أضف أول حديث، ثم ابنِ طريق إسناد أو أكثر من خلال محرر الأسانيد."
+                : "لا توجد أحاديث منشورة حاليًا."
           }
-          actionLabel={(hadithsQuery.data?.length ?? 0) > 0 ? undefined : "إضافة حديث"}
+          actionLabel={
+            canManage && (hadithsQuery.data?.length ?? 0) === 0
+              ? "إضافة حديث"
+              : undefined
+          }
           onAction={() => navigate("/hadiths/new")}
         />
       ) : (
@@ -274,7 +284,9 @@ export function HadithsPage() {
                   <TableCell>النص</TableCell>
                   <TableCell width={90}>الطرق</TableCell>
                   <TableCell width={130}>الحالة</TableCell>
-                  <TableCell align="left" width={130}>إجراءات</TableCell>
+                  {canManage ? (
+                    <TableCell align="left" width={130}>إجراءات</TableCell>
+                  ) : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -320,39 +332,41 @@ export function HadithsPage() {
                     <TableCell>
                       <StatusChip status={hadith.status} />
                     </TableCell>
-                    <TableCell align="left">
-                      <Tooltip title="عرض التفاصيل">
-                        <IconButton
-                          size="small"
-                          onClick={() => navigate(`/hadiths/${hadith.id}`)}
-                          aria-label="عرض التفاصيل"
-                        >
-                          <VisibilityOutlinedIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip title="تعديل">
-                        <IconButton
-                          size="small"
-                          onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
-                          aria-label="تعديل"
-                        >
-                          <EditOutlinedIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip title="حذف">
-                        <IconButton
-                          size="small"
-                          color="error"
-                          onClick={() => {
-                            setDeleteError(null);
-                            setDeleteTarget(hadith);
-                          }}
-                          aria-label="حذف"
-                        >
-                          <DeleteOutlineIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                    </TableCell>
+                    {canManage ? (
+                      <TableCell align="left">
+                        <Tooltip title="عرض التفاصيل">
+                          <IconButton
+                            size="small"
+                            onClick={() => navigate(`/hadiths/${hadith.id}`)}
+                            aria-label="عرض التفاصيل"
+                          >
+                            <VisibilityOutlinedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="تعديل">
+                          <IconButton
+                            size="small"
+                            onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
+                            aria-label="تعديل"
+                          >
+                            <EditOutlinedIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="حذف">
+                          <IconButton
+                            size="small"
+                            color="error"
+                            onClick={() => {
+                              setDeleteError(null);
+                              setDeleteTarget(hadith);
+                            }}
+                            aria-label="حذف"
+                          >
+                            <DeleteOutlineIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    ) : null}
                   </TableRow>
                 ))}
               </TableBody>

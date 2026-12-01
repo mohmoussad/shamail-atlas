@@ -31,8 +31,8 @@ import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
 import BackupOutlinedIcon from "@mui/icons-material/BackupOutlined";
 import RestoreOutlinedIcon from "@mui/icons-material/RestoreOutlined";
 import StorageOutlinedIcon from "@mui/icons-material/StorageOutlined";
-import { api, downloadExport } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useBackups } from "../data/hooks";
+import { useRequiredWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { ErrorAlert } from "../components/ErrorAlert";
@@ -57,7 +57,8 @@ interface ImportPreview {
 
 export function DataPage() {
   useDocumentTitle("النسخ والبيانات");
-  const backupsQuery = useApiQuery<BackupInfo[]>("/api/backups");
+  const writes = useRequiredWrites();
+  const backupsQuery = useBackups();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [exporting, setExporting] = useState<ExportTarget | null>(null);
@@ -88,7 +89,7 @@ export function DataPage() {
     setExporting(target);
     setActionError(null);
     try {
-      const fileName = await downloadExport(target);
+      const fileName = await writes.exportData(target);
       notify(`تم تنزيل ملف التصدير: ${fileName}`);
     } catch (error) {
       setActionError(error);
@@ -101,7 +102,7 @@ export function DataPage() {
     setBackupCreating(true);
     setActionError(null);
     try {
-      const result = await api.createBackup();
+      const result = await writes.createBackup();
       notify(`تم إنشاء نسخة احتياطية: ${result.file}`);
       backupsQuery.reload();
     } catch (error) {
@@ -125,7 +126,7 @@ export function DataPage() {
       } catch {
         throw new Error("الملف ليس JSON صالحًا. تأكد من اختيار ملف تصدير أو نسخة احتياطية.");
       }
-      const result = await api.validateImport(parsed);
+      const result = await writes.validateImport(parsed);
       setPreview({ fileName: file.name, payload: parsed, result });
       setPreviewOpen(true);
     } catch (error) {
@@ -141,7 +142,7 @@ export function DataPage() {
     setImporting(true);
     setImportError(null);
     try {
-      const result = await api.importDataset(preview.payload as Dataset);
+      const result = await writes.importDataset(preview.payload as Dataset);
       setPreviewOpen(false);
       setPreview(null);
       setConfirmed(false);
@@ -161,7 +162,7 @@ export function DataPage() {
     setRestoring(true);
     setRestoreError(null);
     try {
-      const result = await api.restoreBackup(restoreTarget.file);
+      const result = await writes.restoreBackup(restoreTarget.file);
       setRestoreTarget(null);
       backupsQuery.reload();
       notify(
@@ -188,10 +189,12 @@ export function DataPage() {
         icon={<StorageOutlinedIcon />}
         sx={{ mb: 3 }}
       >
-        تُحفظ البيانات في ملفات <code>data/narrators.json</code> و
-        <code>data/chapters.json</code> و<code>data/hadiths.json</code> داخل المشروع.
+        تُحفظ البيانات المصدرية في ملفات <code>data/source/narrators.json</code> و
+        <code>data/source/chapters.json</code> و<code>data/source/hadiths.json</code>،
+        وتُشتق منها ملفات <code>data/generated/</code> بأمر <code>npm run generate:data</code>.
         النسخ الاحتياطية تُحفظ في مجلد <code>backups/</code> منفصلًا عن ملفات البيانات
-        الرئيسية. ملفات البيانات متتبعة في Git، أما النسخ المؤقتة والاحتياطية فمستثناة.
+        الرئيسية. ملفات المصدر والمولّدة متتبعة في Git، أما النسخ المؤقتة والاحتياطية
+        فمستثناة.
       </Alert>
 
       <Box

@@ -34,15 +34,18 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
-import type { DuplicateGroup, Hadith, Narrator, Generation } from "@shamail/shared";
+import type { DuplicateGroup, Narrator, Generation } from "@shamail/shared";
 import {
   GENERATIONS,
   GENERATION_LABELS,
   matchesArabicQuery,
-  type DuplicateReport,
 } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import {
+  useDuplicateNarrators,
+  useHadiths,
+  useNarrators,
+} from "../data/hooks";
+import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
@@ -56,9 +59,12 @@ import { formatYear } from "../utils/format";
 export function NarratorsPage() {
   useDocumentTitle("الرواة");
   const navigate = useNavigate();
-  const narratorsQuery = useApiQuery<Narrator[]>("/api/narrators");
-  const duplicatesQuery = useApiQuery<DuplicateReport>("/api/narrators/duplicates");
-  const hadithsQuery = useApiQuery<Hadith[]>("/api/hadiths");
+  const mode = useAppMode();
+  const writes = useWrites();
+  const canManage = writes !== null;
+  const narratorsQuery = useNarrators();
+  const duplicatesQuery = useDuplicateNarrators();
+  const hadithsQuery = useHadiths();
 
   const [search, setSearch] = useState("");
   const [generation, setGeneration] = useState<Generation | "">("");
@@ -115,11 +121,11 @@ export function NarratorsPage() {
   };
 
   const handleDelete = async () => {
-    if (!deleteTarget) return;
+    if (!deleteTarget || !writes) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteNarrator(deleteTarget.id);
+      await writes.deleteNarrator(deleteTarget.id);
       setNotification(`تم حذف الراوي «${deleteTarget.name}».`);
       setDeleteTarget(null);
       setPage(0);
@@ -139,7 +145,11 @@ export function NarratorsPage() {
     <>
       <PageHeader
         title="الرواة"
-        subtitle="إدارة الهويات الفريدة للرواة. يمكن تشابه الأسماء؛ لا يدمج التطبيق الهويات تلقائيًا."
+        subtitle={
+          mode === "public"
+            ? "استعراض رواة الأسانيد المنشورة وأسمائهم وطبقاتهم."
+            : "إدارة الهويات الفريدة للرواة. يمكن تشابه الأسماء؛ لا يدمج التطبيق الهويات تلقائيًا."
+        }
         actions={
           <>
             {(duplicatesQuery.data?.groups.length ?? 0) > 0 ? (
@@ -152,13 +162,15 @@ export function NarratorsPage() {
                 تنبيهات التشابه ({duplicatesQuery.data?.groups.length})
               </Button>
             ) : null}
-            <Button
-              variant="contained"
-              startIcon={<AddIcon />}
-              onClick={() => navigate("/narrators/new")}
-            >
-              إضافة راوٍ
-            </Button>
+            {canManage ? (
+              <Button
+                variant="contained"
+                startIcon={<AddIcon />}
+                onClick={() => navigate("/narrators/new")}
+              >
+                إضافة راوٍ
+              </Button>
+            ) : null}
           </>
         }
       />
@@ -215,9 +227,13 @@ export function NarratorsPage() {
           description={
             narratorsQuery.data?.length
               ? "جرّب تغيير عبارة البحث أو تصفية الطبقة."
-              : "ابدأ بإضافة راوٍ أو أنشئ الرواة مباشرة أثناء بناء الإسناد."
+              : canManage
+                ? "ابدأ بإضافة راوٍ أو أنشئ الرواة مباشرة أثناء بناء الإسناد."
+                : "لا يوجد رواة في البيانات المنشورة حاليًا."
           }
-          actionLabel={narratorsQuery.data?.length ? undefined : "إضافة راوٍ"}
+          actionLabel={
+            canManage && !narratorsQuery.data?.length ? "إضافة راوٍ" : undefined
+          }
           onAction={() => navigate("/narrators/new")}
         />
       ) : (
@@ -231,7 +247,7 @@ export function NarratorsPage() {
                   <TableCell>الطبقة</TableCell>
                   <TableCell>الوفاة</TableCell>
                   <TableCell>الأحاديث المرتبطة</TableCell>
-                  <TableCell align="left">إجراءات</TableCell>
+                  {canManage ? <TableCell align="left">إجراءات</TableCell> : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -288,48 +304,50 @@ export function NarratorsPage() {
                           </Typography>
                         )}
                       </TableCell>
-                      <TableCell align="left">
-                        <Tooltip title="عرض التفاصيل">
-                          <IconButton
-                            size="small"
-                            onClick={() => navigate(`/narrators/${narrator.id}`)}
-                            aria-label="عرض التفاصيل"
-                          >
-                            <VisibilityOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        <Tooltip title="تعديل">
-                          <IconButton
-                            size="small"
-                            onClick={() => navigate(`/narrators/${narrator.id}/edit`)}
-                            aria-label="تعديل"
-                          >
-                            <EditOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        <Tooltip
-                          title={
-                            usage > 0
-                              ? "لا يمكن الحذف لأنه مرتبط بإسناد قائم"
-                              : "حذف"
-                          }
-                        >
-                          <span>
+                      {canManage ? (
+                        <TableCell align="left">
+                          <Tooltip title="عرض التفاصيل">
                             <IconButton
                               size="small"
-                              color="error"
-                              disabled={usage > 0}
-                              onClick={() => {
-                                setDeleteError(null);
-                                setDeleteTarget(narrator);
-                              }}
-                              aria-label="حذف"
+                              onClick={() => navigate(`/narrators/${narrator.id}`)}
+                              aria-label="عرض التفاصيل"
                             >
-                              <DeleteOutlineIcon fontSize="small" />
+                              <VisibilityOutlinedIcon fontSize="small" />
                             </IconButton>
-                          </span>
-                        </Tooltip>
-                      </TableCell>
+                          </Tooltip>
+                          <Tooltip title="تعديل">
+                            <IconButton
+                              size="small"
+                              onClick={() => navigate(`/narrators/${narrator.id}/edit`)}
+                              aria-label="تعديل"
+                            >
+                              <EditOutlinedIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                          <Tooltip
+                            title={
+                              usage > 0
+                                ? "لا يمكن الحذف لأنه مرتبط بإسناد قائم"
+                                : "حذف"
+                            }
+                          >
+                            <span>
+                              <IconButton
+                                size="small"
+                                color="error"
+                                disabled={usage > 0}
+                                onClick={() => {
+                                  setDeleteError(null);
+                                  setDeleteTarget(narrator);
+                                }}
+                                aria-label="حذف"
+                              >
+                                <DeleteOutlineIcon fontSize="small" />
+                              </IconButton>
+                            </span>
+                          </Tooltip>
+                        </TableCell>
+                      ) : null}
                     </TableRow>
                   );
                 })}

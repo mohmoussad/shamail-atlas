@@ -13,27 +13,8 @@ import type {
   NarratorInput,
   NarratorStatistics,
   Statistics,
-  ValidationIssue,
 } from "@shamail/shared";
-
-export class ApiRequestError extends Error {
-  readonly status: number;
-  readonly code: string;
-  readonly details?: unknown;
-
-  constructor(
-    message: string,
-    status: number,
-    code: string,
-    details?: unknown,
-  ) {
-    super(message);
-    this.name = "ApiRequestError";
-    this.status = status;
-    this.code = code;
-    this.details = details;
-  }
-}
+import { DataRequestError } from "../data/errors";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(path, {
@@ -58,7 +39,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // Keep the HTTP fallback message when the response is not JSON.
     }
-    throw new ApiRequestError(message, response.status, code, details);
+    throw new DataRequestError(message, response.status, code, details);
   }
 
   if (response.status === 204) return undefined as T;
@@ -163,7 +144,7 @@ export async function downloadExport(
     } catch {
       // Ignore non-JSON error bodies.
     }
-    throw new ApiRequestError(message, response.status, "EXPORT_FAILED");
+    throw new DataRequestError(message, response.status, "EXPORT_FAILED");
   }
 
   const blob = await response.blob();
@@ -179,22 +160,4 @@ export async function downloadExport(
   anchor.remove();
   URL.revokeObjectURL(url);
   return fileName;
-}
-
-export function getErrorMessage(error: unknown): string {
-  if (error instanceof ApiRequestError) return error.message;
-  if (error instanceof Error) return error.message;
-  return String(error);
-}
-
-export function getErrorIssues(error: unknown): ValidationIssue[] {
-  if (!(error instanceof ApiRequestError)) return [];
-  if (!Array.isArray(error.details)) return [];
-  return error.details.filter(
-    (issue): issue is ValidationIssue =>
-      typeof issue === "object" &&
-      issue !== null &&
-      "message" in issue &&
-      typeof (issue as ValidationIssue).message === "string",
-  );
 }

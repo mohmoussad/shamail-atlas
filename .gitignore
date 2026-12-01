@@ -17,6 +17,11 @@ Thumbs.db
 # Atomic write temp files
 data/*.tmp
 data/*.tmp.*
+data/**/*.tmp
+data/**/*.tmp.*
+
+# Generated public build assets (prepared output, not source)
+frontend/public/data/
 
 # Generated backups (the data itself is tracked)
 backups/*

@@ -28,9 +28,8 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
 import NumbersOutlinedIcon from "@mui/icons-material/NumbersOutlined";
-import type { Narrator, NarratorStatistics } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useNarrator, useNarratorStatistics } from "../data/hooks";
+import { useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
@@ -44,10 +43,10 @@ import { formatYear } from "../utils/format";
 export function NarratorDetailsPage() {
   const { id = "" } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const narratorQuery = useApiQuery<Narrator>(`/api/narrators/${id}`);
-  const statsQuery = useApiQuery<NarratorStatistics>(
-    `/api/narrators/${id}/statistics`,
-  );
+  const writes = useWrites();
+  const canManage = writes !== null;
+  const narratorQuery = useNarrator(id || null);
+  const statsQuery = useNarratorStatistics(id || null);
   useDocumentTitle(narratorQuery.data?.name ?? "بيانات الراوي");
 
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -76,10 +75,11 @@ export function NarratorDetailsPage() {
   const used = (stats?.distinctHadiths ?? 0) > 0;
 
   const handleDelete = async () => {
+    if (!writes) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteNarrator(narrator.id);
+      await writes.deleteNarrator(narrator.id);
       navigate("/narrators");
     } catch (error) {
       setDeleteError(error);
@@ -103,37 +103,39 @@ export function NarratorDetailsPage() {
         title={narrator.name}
         subtitle={narrator.fullName || "لم يُسجل اسم كامل لهذا الراوي."}
         actions={
-          <>
-            <Button
-              variant="outlined"
-              startIcon={<EditOutlinedIcon />}
-              onClick={() => navigate(`/narrators/${narrator.id}/edit`)}
-            >
-              تعديل
-            </Button>
-            <Tooltip
-              title={
-                used
-                  ? "لا يمكن حذف راوٍ مرتبط بإسناد قائم"
-                  : "حذف الراوي نهائيًا"
-              }
-            >
-              <span>
-                <Button
-                  variant="outlined"
-                  color="error"
-                  startIcon={<DeleteOutlineIcon />}
-                  disabled={used}
-                  onClick={() => {
-                    setDeleteError(null);
-                    setConfirmDelete(true);
-                  }}
-                >
-                  حذف
-                </Button>
-              </span>
-            </Tooltip>
-          </>
+          canManage ? (
+            <>
+              <Button
+                variant="outlined"
+                startIcon={<EditOutlinedIcon />}
+                onClick={() => navigate(`/narrators/${narrator.id}/edit`)}
+              >
+                تعديل
+              </Button>
+              <Tooltip
+                title={
+                  used
+                    ? "لا يمكن حذف راوٍ مرتبط بإسناد قائم"
+                    : "حذف الراوي نهائيًا"
+                }
+              >
+                <span>
+                  <Button
+                    variant="outlined"
+                    color="error"
+                    startIcon={<DeleteOutlineIcon />}
+                    disabled={used}
+                    onClick={() => {
+                      setDeleteError(null);
+                      setConfirmDelete(true);
+                    }}
+                  >
+                    حذف
+                  </Button>
+                </span>
+              </Tooltip>
+            </>
+          ) : undefined
         }
       />
 

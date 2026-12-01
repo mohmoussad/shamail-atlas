@@ -7,7 +7,7 @@ import {
   ListItem,
   ListItemText,
 } from "@mui/material";
-import { getErrorIssues, getErrorMessage } from "../api/client";
+import { getErrorIssues, getErrorMessage } from "../data/errors";
 
 interface ErrorAlertProps {
   error: unknown;

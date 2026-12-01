@@ -1,7 +1,6 @@
 import {
-  normalizeArabic,
-  similarityScore,
-  type DuplicateGroup,
+  duplicateReport,
+  findDuplicateNarratorGroups,
   type Narrator,
   type NarratorInput,
   type NarratorUpdateInput,
@@ -9,6 +8,8 @@ import {
 import type { DataStore } from "../store/jsonStore.js";
 import { ConflictError, NotFoundError } from "../lib/errors.js";
 import { generateId } from "./ids.js";
+
+export { duplicateReport, findDuplicateNarratorGroups };
 
 export async function listNarrators(store: DataStore): Promise<Narrator[]> {
   return store.readCollection("narrators");
@@ -18,7 +19,7 @@ export async function getNarrator(store: DataStore, id: string): Promise<Narrato
   const narrators = await store.readCollection("narrators");
   const narrator = narrators.find((item) => item.id === id);
   if (!narrator) {
-    throw new NotFoundError("الراوي غير موجود.");
+    throw new NotFoundError("Ø§Ù„Ø±Ø§ÙˆÙŠ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.");
   }
   return narrator;
 }
@@ -50,7 +51,6 @@ export async function createNarrator(
     return narrator;
   });
 }
-
 export async function updateNarrator(
   store: DataStore,
   id: string,
@@ -60,7 +60,7 @@ export async function updateNarrator(
     const narrators = await store.readCollection("narrators");
     const index = narrators.findIndex((item) => item.id === id);
     if (index < 0) {
-      throw new NotFoundError("الراوي غير موجود.");
+      throw new NotFoundError("Ø§Ù„Ø±Ø§ÙˆÙŠ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.");
     }
 
     const existing = narrators[index];
@@ -92,7 +92,7 @@ export async function deleteNarrator(
     ]);
 
     if (!narrators.some((item) => item.id === id)) {
-      throw new NotFoundError("الراوي غير موجود.");
+      throw new NotFoundError("Ø§Ù„Ø±Ø§ÙˆÙŠ ØºÙŠØ± Ù…ÙˆØ¬ÙˆØ¯.");
     }
 
     const references = hadiths.filter((hadith) =>
@@ -101,7 +101,7 @@ export async function deleteNarrator(
     if (references.length > 0) {
       throw new ConflictError(
         "NARRATOR_IN_USE",
-        `لا يمكن حذف الراوي لأنه مذكور في ${references.length} حديثًا. احذف الإسناد أو استبدل الراوي أولًا.`,
+        `Ù„Ø§ ÙŠÙ…ÙƒÙ† Ø­Ø°Ù Ø§Ù„Ø±Ø§ÙˆÙŠ Ù„Ø£Ù†Ù‡ Ù…Ø°ÙƒÙˆØ± ÙÙŠ ${references.length} Ø­Ø¯ÙŠØ«Ù‹Ø§. Ø§Ø­Ø°Ù Ø§Ù„Ø¥Ø³Ù†Ø§Ø¯ Ø£Ùˆ Ø§Ø³ØªØ¨Ø¯Ù„ Ø§Ù„Ø±Ø§ÙˆÙŠ Ø£ÙˆÙ„Ù‹Ø§.`,
         { hadithIds: references.map((hadith) => hadith.id) },
       );
     }
@@ -111,125 +111,4 @@ export async function deleteNarrator(
       narrators.filter((item) => item.id !== id),
     );
   });
-}
-
-const FUZZY_THRESHOLD = 0.9;
-
-/**
- * Produces warnings only. Narrator identities are never merged automatically.
- */
-export function findDuplicateNarratorGroups(narrators: Narrator[]): DuplicateGroup[] {
-  const parent = narrators.map((_, index) => index);
-  const reasons = new Map<number, Set<string>>();
-  const keys = new Map<string, number[]>();
-
-  const find = (index: number): number => {
-    let root = index;
-    while (parent[root] !== root) {
-      parent[root] = parent[parent[root]];
-      root = parent[root];
-    }
-    return root;
-  };
-
-  const union = (first: number, second: number, reason: string): void => {
-    const firstRoot = find(first);
-    const secondRoot = find(second);
-    if (firstRoot === secondRoot) {
-      reasons.get(firstRoot)?.add(reason);
-      return;
-    }
-    parent[secondRoot] = firstRoot;
-    const mergedReasons = new Set([
-      ...(reasons.get(firstRoot) ?? []),
-      ...(reasons.get(secondRoot) ?? []),
-      reason,
-    ]);
-    reasons.set(firstRoot, mergedReasons);
-  };
-
-  const addKey = (key: string, index: number): void => {
-    if (!key) return;
-    const existing = keys.get(key);
-    if (existing) {
-      existing.push(index);
-    } else {
-      keys.set(key, [index]);
-    }
-  };
-
-  narrators.forEach((narrator, index) => {
-    const nameKey = normalizeArabic(narrator.name);
-    const fullNameKey = normalizeArabic(narrator.fullName);
-    if (nameKey.length >= 5) addKey(`name:${nameKey}`, index);
-    if (fullNameKey) addKey(`fullname:${fullNameKey}`, index);
-    narrator.aliases.forEach((alias) => {
-      const aliasKey = normalizeArabic(alias);
-      if (aliasKey.length >= 3) addKey(`alias:${aliasKey}`, index);
-    });
-  });
-
-  for (const [key, indexes] of keys) {
-    if (indexes.length < 2) continue;
-    const reason = key.startsWith("alias:")
-      ? "اسم أو كنية مشتركة بعد التطبيع"
-      : "اسم متطابق بعد التطبيع";
-    for (let index = 1; index < indexes.length; index += 1) {
-      union(indexes[0], indexes[index], reason);
-    }
-  }
-
-  if (narrators.length <= 1500) {
-    for (let first = 0; first < narrators.length; first += 1) {
-      for (let second = first + 1; second < narrators.length; second += 1) {
-        if (find(first) === find(second)) continue;
-        const firstNarrator = narrators[first];
-        const secondNarrator = narrators[second];
-        const candidates: Array<[string, string]> = [];
-        if (firstNarrator.fullName && secondNarrator.fullName) {
-          candidates.push([firstNarrator.fullName, secondNarrator.fullName]);
-        }
-        if (
-          firstNarrator.name.length >= 5 &&
-          secondNarrator.name.length >= 5
-        ) {
-          candidates.push([firstNarrator.name, secondNarrator.name]);
-        }
-        if (
-          candidates.some(
-            ([left, right]) => similarityScore(left, right) >= FUZZY_THRESHOLD,
-          )
-        ) {
-          union(first, second, "تشابه كبير في الكتابة");
-        }
-      }
-    }
-  }
-
-  const groups = new Map<number, number[]>();
-  narrators.forEach((_, index) => {
-    const root = find(index);
-    const group = groups.get(root);
-    if (group) group.push(index);
-    else groups.set(root, [index]);
-  });
-
-  const result: DuplicateGroup[] = [];
-  for (const [root, indexes] of groups) {
-    if (indexes.length < 2) continue;
-    const groupReasons = [...(reasons.get(root) ?? new Set<string>())];
-    result.push({
-      key: `dup-${root}`,
-      reasons: groupReasons.length > 0 ? groupReasons : ["تشابه محتمل"],
-      narrators: indexes.map((index) => narrators[index]),
-    });
-  }
-
-  return result.sort((a, b) =>
-    (a.narrators[0]?.name ?? "").localeCompare(b.narrators[0]?.name ?? "", "ar"),
-  );
-}
-
-export function duplicateReport(narrators: Narrator[]) {
-  return { groups: findDuplicateNarratorGroups(narrators) };
 }

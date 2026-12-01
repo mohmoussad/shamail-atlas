@@ -20,8 +20,8 @@ import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import BackupOutlinedIcon from "@mui/icons-material/BackupOutlined";
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
-import type { Statistics } from "@shamail/shared";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useStatistics } from "../data/hooks";
+import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { StatCard } from "../components/StatCard";
@@ -32,7 +32,10 @@ import { StatusChip, GenerationChip } from "../components/Chips";
 export function DashboardPage() {
   useDocumentTitle("لوحة التحكم");
   const navigate = useNavigate();
-  const query = useApiQuery<Statistics>("/api/statistics");
+  const query = useStatistics();
+  const mode = useAppMode();
+  const writes = useWrites();
+  const canManage = writes !== null;
 
   if (query.loading && !query.data) {
     return <LoadingState label="جارٍ حساب الإحصاءات…" />;
@@ -54,33 +57,39 @@ export function DashboardPage() {
     <>
       <PageHeader
         title="لوحة التحكم"
-        subtitle="نظرة سريعة على مجموعة البيانات المحلية لأسانيد الشمائل المحمدية."
+        subtitle={
+          mode === "public"
+            ? "نظرة عامة على الأحاديث والأسانيد المنشورة من الشمائل المحمدية."
+            : "نظرة سريعة على مجموعة البيانات المحلية لأسانيد الشمائل المحمدية."
+        }
         actions={
-          <>
-            <Button
-              variant="contained"
-              startIcon={<AddIcon />}
-              onClick={() => navigate("/hadiths/new")}
-            >
-              إضافة حديث
-            </Button>
-            <Button
-              variant="outlined"
-              startIcon={<PeopleOutlineIcon />}
-              onClick={() => navigate("/narrators/new")}
-            >
-              إضافة راوٍ
-            </Button>
-          </>
+          canManage ? (
+            <>
+              <Button
+                variant="contained"
+                startIcon={<AddIcon />}
+                onClick={() => navigate("/hadiths/new")}
+              >
+                إضافة حديث
+              </Button>
+              <Button
+                variant="outlined"
+                startIcon={<PeopleOutlineIcon />}
+                onClick={() => navigate("/narrators/new")}
+              >
+                إضافة راوٍ
+              </Button>
+            </>
+          ) : undefined
         }
       />
 
-      {stats.integrity.ok ? null : (
+      {canManage && !stats.integrity.ok ? (
         <Alert severity="warning" sx={{ mb: 3 }}>
           توجد {stats.integrity.issues.length} ملاحظة سلامة بيانات. راجع صفحة النسخ
           والبيانات أو الملفات المحلية.
         </Alert>
-      )}
+      ) : null}
 
       <Box
         sx={{
@@ -182,13 +191,15 @@ export function DashboardPage() {
             <Box sx={{ p: 4, textAlign: "center", color: "text.secondary" }}>
               <AutoStoriesOutlinedIcon sx={{ fontSize: 40, mb: 1, opacity: 0.5 }} />
               <Typography variant="body2">لا توجد أحاديث بعد.</Typography>
-              <Button
-                size="small"
-                sx={{ mt: 1 }}
-                onClick={() => navigate("/hadiths/new")}
-              >
-                أضف أول حديث
-              </Button>
+              {canManage ? (
+                <Button
+                  size="small"
+                  sx={{ mt: 1 }}
+                  onClick={() => navigate("/hadiths/new")}
+                >
+                  أضف أول حديث
+                </Button>
+              ) : null}
             </Box>
           ) : (
             <List disablePadding>
@@ -250,13 +261,15 @@ export function DashboardPage() {
             {stats.recentNarrators.length === 0 ? (
               <Box sx={{ p: 4, textAlign: "center", color: "text.secondary" }}>
                 <Typography variant="body2">لا يوجد رواة بعد.</Typography>
-                <Button
-                  size="small"
-                  sx={{ mt: 1 }}
-                  onClick={() => navigate("/narrators/new")}
-                >
-                  أضف أول راوٍ
-                </Button>
+                {canManage ? (
+                  <Button
+                    size="small"
+                    sx={{ mt: 1 }}
+                    onClick={() => navigate("/narrators/new")}
+                  >
+                    أضف أول راوٍ
+                  </Button>
+                ) : null}
               </Box>
             ) : (
               <List disablePadding>
@@ -280,24 +293,28 @@ export function DashboardPage() {
           <Paper sx={{ p: 2.5 }}>
             <Stack spacing={1.5}>
               <Typography variant="h6">اختصارات</Typography>
-              <Button
-                variant="outlined"
-                startIcon={<BackupOutlinedIcon />}
-                onClick={() => navigate("/data")}
-                sx={{ justifyContent: "flex-start" }}
-              >
-                إنشاء نسخة احتياطية الآن
-              </Button>
+              {canManage ? (
+                <Button
+                  variant="outlined"
+                  startIcon={<BackupOutlinedIcon />}
+                  onClick={() => navigate("/data")}
+                  sx={{ justifyContent: "flex-start" }}
+                >
+                  إنشاء نسخة احتياطية الآن
+                </Button>
+              ) : null}
               <Button
                 variant="outlined"
                 startIcon={<MenuBookOutlinedIcon />}
                 onClick={() => navigate("/chapters")}
                 sx={{ justifyContent: "flex-start" }}
               >
-                إدارة الأبواب
+                تصفح الأبواب
               </Button>
               <Typography variant="caption" color="text.secondary">
-                البيانات محفوظة في ملفات JSON محلية ويمكن نسخها أو تصديرها في أي وقت.
+                {canManage
+                  ? "البيانات محفوظة في ملفات JSON محلية ويمكن نسخها أو تصديرها في أي وقت."
+                  : "هذه نسخة قراءة فقط تعمل من ملفات JSON منشورة مع الموقع."}
               </Typography>
             </Stack>
           </Paper>

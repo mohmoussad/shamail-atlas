@@ -4,7 +4,7 @@ A local-first web application for manually collecting and managing hadith texts 
 their ordered Isnad paths. The interface is Arabic and fully RTL; all source code,
 APIs, and documentation are in English.
 
-This phase is deliberately focused on **data collection and management**. It does not
+The application supports local administration and a static, public read-only build. It does not
 provide graph visualization, automatic authenticity grading, external hadith APIs,
 authentication, or a database server. All data lives in readable JSON files inside the
 repository.
@@ -56,7 +56,8 @@ The repository is an npm workspace with three packages:
 shared/    TypeScript domain types, Zod schemas, Arabic helpers, integrity rules
 backend/   Express API, JSON persistence, services, Vitest tests
 frontend/  React + TypeScript + Vite + Material UI application
-data/      Tracked production JSON data
+data/source/      Tracked source JSON data edited by the local app
+data/generated/   Tracked, locally generated statistics and metadata
 backups/   Generated backups (ignored by Git except .gitkeep)
 ```
 
@@ -70,14 +71,14 @@ This builds the shared package, starts the API on `http://127.0.0.1:4000`, and s
 Vite development server on `http://127.0.0.1:5173`. Vite proxies `/api` to the backend.
 Open `http://127.0.0.1:5173` in a browser.
 
-## Production build
+## Local admin production build
 
 ```bash
 npm run build
 npm start
 ```
 
-`npm start` runs the compiled Express server. When `frontend/dist/index.html` exists, the
+`npm start` runs the compiled Express server. Build admin mode with `npm run build` before starting it. When `frontend/dist/index.html` exists, the
 backend serves the built frontend and SPA routes from the same origin at
 `http://127.0.0.1:4000`.
 
@@ -96,9 +97,11 @@ The test suite uses temporary data directories and does not modify the tracked f
 
 | File | Contents |
 | --- | --- |
-| `data/narrators.json` | Narrator records |
-| `data/chapters.json` | Chapter records |
-| `data/hadiths.json` | Hadiths and their ordered Isnad paths |
+| `data/source/narrators.json` | Narrator records |
+| `data/source/chapters.json` | Chapter records |
+| `data/source/hadiths.json` | Hadiths and their ordered Isnad paths |
+| `data/generated/statistics.json` | Statistics for publishable records |
+| `data/generated/metadata.json` | Source hash, versions, counts, and generation time |
 | `backups/` | Timestamped full-dataset backups |
 
 The files are written as UTF-8 JSON with two-space indentation and a trailing newline so
@@ -152,7 +155,8 @@ and explicitly describe only the currently collected dataset.
 | --- | --- | --- |
 | `PORT` | `4000` | API/production HTTP port |
 | `HOST` | `127.0.0.1` | Bind address |
-| `SHAMAIL_DATA_DIR` | `<repo>/data` | Data directory |
+| `SHAMAIL_DATA_DIR` | `<repo>/data/source` | Source data directory |
+| `SHAMAIL_GENERATED_DIR` | `<repo>/data/generated` | Generated data directory |
 | `SHAMAIL_BACKUPS_DIR` | `<repo>/backups` | Backup directory |
 
 ## Backup, restore, and export
@@ -175,16 +179,16 @@ Open **النسخ والبيانات** in the sidebar:
 Create a manual copy while the server is stopped:
 
 ```bash
-cp data/narrators.json "backups/manual-narrators-$(date +%Y%m%d).json"
+cp data/source/narrators.json "backups/manual-narrators-$(date +%Y%m%d).json"
 ```
 
 On Windows PowerShell:
 
 ```powershell
-Copy-Item data\narrators.json backups\manual-narrators.json
+Copy-Item data\source\narrators.json backups\manual-narrators.json
 ```
 
-Restore by placing the backup contents back into the three `data/*.json` files while the
+Restore by placing the backup contents back into the three `data/source/*.json` files while the
 server is stopped, or use the Data page restore action so validation, confirmation, and
 the safety backup are applied automatically.
 
@@ -194,12 +198,12 @@ either `"confirm": true` in the JSON body or `?confirm=true` in the URL.
 
 ## Git workflow
 
-The `data/` files are tracked, so a normal review shows exactly which records changed.
+The `data/source/` and `data/generated/` files must be tracked together. A normal review shows exactly which records and statistics changed.
 Generated backups and temporary write files are ignored:
 
 ```text
-data/*.tmp
-data/*.tmp.*
+data/**/*.tmp
+data/**/*.tmp.*
 backups/*
 !backups/.gitkeep
 ```
@@ -213,13 +217,31 @@ git add .
 git commit -m "Initial Shamail Atlas data collection app"
 ```
 
-A practical workflow is:
+A practical local content publishing workflow is:
 
-1. Make changes in the app.
-2. Review the diff under `data/`.
-3. Commit the data changes together with any code changes that affect them.
-4. Keep external copies of exported JSON or backup files outside the repository when a
-   second layer of protection is needed.
+1. Make changes in the local admin app, then stop it or finish all writes.
+2. Run the following commands and review the source and generated JSON diffs:
+
+```bash
+npm run generate:data
+npm run validate:data
+npm run build:public
+git add data/source/ data/generated/
+git commit -m "Update Shamail dataset and generated statistics"
+git push origin main
+```
+
+3. Keep an external backup when a second layer of protection is needed. To restore a committed dataset, retrieve the desired `data/source/*.json` from Git, review the change, regenerate, validate, and commit both source and generated files. Do not restore a stale generated file independently.
+
+## Public read-only site
+
+`npm run build:public` validates the existing source and generated files, prepares only five approved JSON files under `frontend/public/data/`, builds the public frontend, and checks `frontend/dist` for unexpected files. It does **not** regenerate statistics. `npm run preview:public` previews the built site locally. For a non-root build, set the same `VITE_BASE_PATH` for both build and preview (for example `/shamail-atlas/`). The public app uses hash routes and reads same-origin JSON under the configured Vite base path; it does not call Express or GitHub APIs. The local admin app continues to use Express.
+
+Only `reviewed` and `verified` hadiths are published. Draft hadiths remain in `data/source/` and are excluded from public JSON and statistics. The public field allowlist currently includes narrator, chapter, hadith, and isnad notes; review those notes before publishing. Backups, environment files, and administrative routes are excluded from the public artifact.
+
+For GitHub Pages, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` runs on pushes to `main` or manual dispatch, installs from `package-lock.json`, runs checks and validation, builds the static artifact, and deploys only `frontend/dist`. It derives the base path from the repository name, including root paths for `*.github.io` repositories. No backend is deployed. This workflow has not yet been verified in a live Pages deployment.
+
+If validation fails, inspect the reported source schema, references, source hash, or generator version. After a legitimate source or generator change, run `npm run generate:data`, inspect the generated diff, and rerun validation. If Pages deployment fails, inspect the Actions build and Pages settings; do not regenerate data in CI.
 
 ## API overview
 
@@ -266,13 +288,13 @@ warnings only: the application never merges or deletes narrator records automati
 
 ## Verification
 
-The repository passes:
+Earlier verification of the local data-collection phase reported:
 
 ```text
 npm run lint
 npm run typecheck
 npm run build
-npm run test   # 42 backend tests
+npm run test   # backend and frontend suites
 ```
 
 The tests cover persistence and restart, serialized concurrent writes, atomic

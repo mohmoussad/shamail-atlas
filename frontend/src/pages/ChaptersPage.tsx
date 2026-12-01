@@ -27,10 +27,10 @@ import SearchIcon from "@mui/icons-material/Search";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
-import type { Chapter, Hadith } from "@shamail/shared";
+import type { Chapter } from "@shamail/shared";
 import { matchesArabicQuery } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useChapters, useHadiths } from "../data/hooks";
+import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
@@ -46,8 +46,11 @@ interface ChapterDialogState {
 
 export function ChaptersPage() {
   useDocumentTitle("الأبواب");
-  const chaptersQuery = useApiQuery<Chapter[]>("/api/chapters");
-  const hadithsQuery = useApiQuery<Hadith[]>("/api/hadiths");
+  const mode = useAppMode();
+  const writes = useWrites();
+  const canManage = writes !== null;
+  const chaptersQuery = useChapters();
+  const hadithsQuery = useHadiths();
 
   const [search, setSearch] = useState("");
   const [dialog, setDialog] = useState<ChapterDialogState>({ open: false, chapter: null });
@@ -110,16 +113,17 @@ export function ChaptersPage() {
 
     setSaving(true);
     setFormError(null);
+    if (!writes) return;
     try {
       if (dialog.chapter) {
-        await api.updateChapter(dialog.chapter.id, {
+        await writes.updateChapter(dialog.chapter.id, {
           number,
           name: form.name.trim(),
           notes: form.notes,
         });
         setNotification("تم تحديث الباب.");
       } else {
-        await api.createChapter({
+        await writes.createChapter({
           number,
           name: form.name.trim(),
           notes: form.notes,
@@ -137,11 +141,11 @@ export function ChaptersPage() {
   };
 
   const handleDelete = async () => {
-    if (!deleteTarget) return;
+    if (!deleteTarget || !writes) return;
     setDeleting(true);
     setDeleteError(null);
     try {
-      await api.deleteChapter(deleteTarget.id);
+      await writes.deleteChapter(deleteTarget.id);
       setNotification(`تم حذف الباب «${deleteTarget.name}».`);
       setDeleteTarget(null);
       chaptersQuery.reload();
@@ -161,11 +165,17 @@ export function ChaptersPage() {
     <>
       <PageHeader
         title="الأبواب"
-        subtitle="تنظيم الأحاديث ضمن أبواب كتاب الشمائل. أرقام الأبواب فريدة."
+        subtitle={
+          mode === "public"
+            ? "تصفح أبواب كتاب الشمائل والأحاديث المنشورة تحت كل باب."
+            : "تنظيم الأحاديث ضمن أبواب كتاب الشمائل. أرقام الأبواب فريدة."
+        }
         actions={
-          <Button variant="contained" startIcon={<AddIcon />} onClick={openAdd}>
-            إضافة باب
-          </Button>
+          canManage ? (
+            <Button variant="contained" startIcon={<AddIcon />} onClick={openAdd}>
+              إضافة باب
+            </Button>
+          ) : undefined
         }
       />
 
@@ -196,9 +206,15 @@ export function ChaptersPage() {
           description={
             (chaptersQuery.data?.length ?? 0) > 0
               ? "جرّب عبارة بحث أخرى."
-              : "أضف أبواب الكتاب أولًا، ثم اربط كل حديث ببابه من نموذج الحديث."
+              : canManage
+                ? "أضف أبواب الكتاب أولًا، ثم اربط كل حديث ببابه من نموذج الحديث."
+                : "لا توجد أبواب في البيانات المنشورة حاليًا."
           }
-          actionLabel="إضافة باب"
+          actionLabel={
+            canManage && (chaptersQuery.data?.length ?? 0) === 0
+              ? "إضافة باب"
+              : undefined
+          }
           onAction={openAdd}
         />
       ) : (
@@ -211,7 +227,7 @@ export function ChaptersPage() {
                   <TableCell>اسم الباب</TableCell>
                   <TableCell>عدد الأحاديث</TableCell>
                   <TableCell>ملاحظات</TableCell>
-                  <TableCell align="left">إجراءات</TableCell>
+                  {canManage ? <TableCell align="left">إجراءات</TableCell> : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -254,39 +270,41 @@ export function ChaptersPage() {
                           {chapter.notes || "—"}
                         </Typography>
                       </TableCell>
-                      <TableCell align="left">
-                        <Tooltip title="تعديل">
-                          <IconButton
-                            size="small"
-                            onClick={() => openEdit(chapter)}
-                            aria-label="تعديل الباب"
-                          >
-                            <EditOutlinedIcon fontSize="small" />
-                          </IconButton>
-                        </Tooltip>
-                        <Tooltip
-                          title={
-                            count > 0
-                              ? "لا يمكن حذف باب مرتبط بأحاديث"
-                              : "حذف الباب"
-                          }
-                        >
-                          <span>
+                      {canManage ? (
+                        <TableCell align="left">
+                          <Tooltip title="تعديل">
                             <IconButton
                               size="small"
-                              color="error"
-                              disabled={count > 0}
-                              onClick={() => {
-                                setDeleteError(null);
-                                setDeleteTarget(chapter);
-                              }}
-                              aria-label="حذف الباب"
+                              onClick={() => openEdit(chapter)}
+                              aria-label="تعديل الباب"
                             >
-                              <DeleteOutlineIcon fontSize="small" />
+                              <EditOutlinedIcon fontSize="small" />
                             </IconButton>
-                          </span>
-                        </Tooltip>
-                      </TableCell>
+                          </Tooltip>
+                          <Tooltip
+                            title={
+                              count > 0
+                                ? "لا يمكن حذف باب مرتبط بأحاديث"
+                                : "حذف الباب"
+                            }
+                          >
+                            <span>
+                              <IconButton
+                                size="small"
+                                color="error"
+                                disabled={count > 0}
+                                onClick={() => {
+                                  setDeleteError(null);
+                                  setDeleteTarget(chapter);
+                                }}
+                                aria-label="حذف الباب"
+                              >
+                                <DeleteOutlineIcon fontSize="small" />
+                              </IconButton>
+                            </span>
+                          </Tooltip>
+                        </TableCell>
+                      ) : null}
                     </TableRow>
                   );
                 })}

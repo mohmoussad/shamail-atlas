@@ -19,14 +19,12 @@ import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import {
   HADITH_STATUSES,
   HADITH_STATUS_LABELS,
-  type Chapter,
-  type Hadith,
   type HadithInput,
   type HadithStatus,
   type Narrator,
 } from "@shamail/shared";
-import { api } from "../api/client";
-import { useApiQuery } from "../hooks/useApiQuery";
+import { useChapters, useHadith, useHadiths, useNarrators } from "../data/hooks";
+import { useRequiredWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
 import { PageHeader } from "../components/PageHeader";
@@ -50,11 +48,12 @@ export function HadithFormPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+  const writes = useRequiredWrites();
 
-  const hadithQuery = useApiQuery<Hadith>(isEdit ? `/api/hadiths/${id}` : null);
-  const chaptersQuery = useApiQuery<Chapter[]>("/api/chapters");
-  const narratorsQuery = useApiQuery<Narrator[]>("/api/narrators");
-  const hadithsQuery = useApiQuery<Hadith[]>("/api/hadiths");
+  const hadithQuery = useHadith(isEdit ? (id ?? null) : null);
+  const chaptersQuery = useChapters();
+  const narratorsQuery = useNarrators();
+  const hadithsQuery = useHadiths();
 
   const [draft, setDraft] = useState<HadithDraft | null>(null);
   const [initializedKey, setInitializedKey] = useState("");
@@ -213,8 +212,8 @@ export function HadithFormPage() {
     try {
       const saved =
         isEdit && id
-          ? await api.updateHadith(id, payload)
-          : await api.createHadith(payload);
+          ? await writes.updateHadith(id, payload)
+          : await writes.createHadith(payload);
 
       setDirty(false);
       bypassNextNavigation();
