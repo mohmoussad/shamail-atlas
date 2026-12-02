@@ -1,66 +1,87 @@
 {
   "graph": {
-    "totalNodes": 7,
-    "totalEdges": 6,
-    "totalPaths": 2,
-    "representedNarrators": 7,
-    "representedCompanions": 1,
-    "hadithsWithMultiplePaths": 0,
-    "averageIsnadLength": 4,
+    "totalNodes": 41,
+    "totalEdges": 38,
+    "totalPaths": 12,
+    "representedNarrators": 40,
+    "representedCompanions": 6,
+    "hadithsWithMultiplePaths": 2,
+    "averageIsnadLength": 5.083333333333333,
     "minimumIsnadLength": 4,
-    "maximumIsnadLength": 4
+    "maximumIsnadLength": 6
   },
   "totals": {
-    "hadiths": 2,
-    "narrators": 7,
+    "hadiths": 9,
+    "narrators": 40,
     "chapters": 1,
-    "isnads": 2
+    "isnads": 12
   },
   "statusCounts": {
     "draft": 0,
     "reviewed": 0,
-    "verified": 2
+    "verified": 9
   },
   "recentHadiths": [
     {
-      "id": "h002",
-      "number": 2,
+      "id": "h009",
+      "number": 9,
       "chapterId": "ch001",
       "chapterName": "باب صفة النبي",
       "status": "verified",
-      "textPreview": "كان رسول الله - صلى الله عليه وسلم - ربعة، وليس بالطويل ولا بالقصير، حسن الجسم، وكان شعره ليس بجعد ولا سبط، أسمر اللون، …",
+      "textPreview": "عن جابر بن سمرة، رضي الله عنه، قال: رأيت رسول الله - صلى الله عليه وسلم - في ليلة إضحيان، وعليه حلة حمراء، فجعلت أنظر إل…",
       "isnadCount": 1
     },
     {
-      "id": "h001",
-      "number": 1,
+      "id": "h008",
+      "number": 8,
       "chapterId": "ch001",
       "chapterName": "باب صفة النبي",
       "status": "verified",
-      "textPreview": "كان رسول الله - صلى الله عليه وسلم - ليس بالطويل البائن، ولا بالقصير، ولا بالأبيض الأمهق، ولا بالآدم، ولا بالجعد القطط، …",
+      "textPreview": "سمعت جابر بن سمرة - رضي الله عنه - يقول: كان رسول الله - صلى الله عليه وسلم - ضليع الفم، أشكل العين، منهوس العقب. قال شع…",
+      "isnadCount": 1
+    },
+    {
+      "id": "h007",
+      "number": 7,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "عن الحسن بن علي - رضي الله عنهما - قال: سألت خالي هند بن أبي هالة - وكان وصافا - عن حلية النبي صلى الله عليه وسلم، وأنا …",
+      "isnadCount": 1
+    },
+    {
+      "id": "h006",
+      "number": 6,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "كان علي - رضي الله عنه - إذا وصف رسول الله - صلى الله عليه وسلم - قال: لم يكن رسول الله - صلى الله عليه وسلم - بالطويل ا…",
+      "isnadCount": 3
+    },
+    {
+      "id": "h005",
+      "number": 5,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "لم يكن النبي - صلى الله عليه وسلم - بالطويل ولا بالقصير، شثن الكفين والقدمين، ضخم الرأس، ضخم الكراديس، طويل المسربة، إذا…",
+      "isnadCount": 2
+    },
+    {
+      "id": "h004",
+      "number": 4,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "ما رأيت من ذي لمة، في حلة حمراء، أحسن من رسول الله، صلى الله عليه وسلم، له شعر يضرب منكبيه، بعيد ما بين المنكبين، لم يكن…",
       "isnadCount": 1
     }
   ],
   "recentNarrators": [
     {
-      "id": "n007",
-      "name": "حميد بن مسعدة البصري",
-      "fullName": "",
-      "aliases": [],
-      "generation": "later",
-      "tabaqa": null,
-      "birthYear": null,
-      "deathYear": null,
-      "birthPlace": null,
-      "residence": [],
-      "biography": "",
-      "references": [],
-      "notes": ""
-    },
-    {
-      "id": "n006",
-      "name": "عبدالوهاب الثقفي",
-      "fullName": "عبد الوهاب بن عبد المجيد بن الصلت الثقفي",
+      "id": "n040",
+      "name": "أشعث بن سوار",
+      "fullName": "أشعث بن سوار الكندي",
       "aliases": [],
       "generation": "tabi_al_tabii",
       "tabaqa": null,
@@ -73,39 +94,9 @@
       "notes": ""
     },
     {
-      "id": "n005",
-      "name": "حميد",
-      "fullName": "حميد بن أَبي حميد الطويل، أَبُو عُبَيدة الخزاعي البَصْرِيّ",
-      "aliases": [],
-      "generation": "tabii",
-      "tabaqa": null,
-      "birthYear": null,
-      "deathYear": null,
-      "birthPlace": null,
-      "residence": [],
-      "biography": "",
-      "references": [],
-      "notes": ""
-    },
-    {
-      "id": "n004",
-      "name": "قتيبة بن سعيد",
-      "fullName": "قتيبة بن سعيد البلخي أبو رجاء",
-      "aliases": [],
-      "generation": "later",
-      "tabaqa": null,
-      "birthYear": null,
-      "deathYear": null,
-      "birthPlace": null,
-      "residence": [],
-      "biography": "",
-      "references": [],
-      "notes": ""
-    },
-    {
-      "id": "n003",
-      "name": "مالك بن أنس",
-      "fullName": "أبو عبد الله مالك بن أنس بن مالك",
+      "id": "n039",
+      "name": "عبثر بن القاسم",
+      "fullName": "عبثر بن القاسم الزبيدي",
       "aliases": [],
       "generation": "tabi_al_tabii",
       "tabaqa": null,
@@ -118,11 +109,56 @@
       "notes": ""
     },
     {
-      "id": "n002",
-      "name": "ربيعة بن أبي عبدالرحمن",
-      "fullName": "ربيعة بن أبي عبد الرحمن فرّوخ التيمى المدني، المعروف بـ ربيعة الرأي",
+      "id": "n038",
+      "name": "هناد بن السري",
+      "fullName": "هناد بن السري التميمي",
+      "aliases": [],
+      "generation": "later",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n037",
+      "name": "جابر بن سمرة",
+      "fullName": "جابر بن سمرة السوائي",
+      "aliases": [],
+      "generation": "companion",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n036",
+      "name": "سماك بن حرب",
+      "fullName": "سماك بن حرب الذهلي",
       "aliases": [],
       "generation": "tabii",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n035",
+      "name": "أبو موسى",
+      "fullName": "محمد بن المثنى العنزي",
+      "aliases": [],
+      "generation": "later",
       "tabaqa": null,
       "birthYear": null,
       "deathYear": null,
