@@ -1,4 +1,5 @@
 import { validateDatasetIntegrity } from "./integrity.js";
+import { buildGraphAnalytics } from "./graph.js";
 import type {
   Dataset,
   Hadith,
@@ -51,6 +52,7 @@ export function calculateStatistics(dataset: Dataset): Statistics {
   const issues = validateDatasetIntegrity(dataset);
 
   return {
+    graph: buildGraphAnalytics(dataset).summary,
     totals: {
       hadiths: dataset.hadiths.length,
       narrators: dataset.narrators.length,

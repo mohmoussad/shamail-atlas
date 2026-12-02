@@ -84,6 +84,7 @@ export function HadithDetailPage() {
 
   return (
     <>
+      <Button component={RouterLink} to={`/graph?mode=hadith&id=${id}`}>عرض أسانيد الحديث ({hadith.isnads.length})</Button>
       <Button
         startIcon={<ArrowForwardIcon />}
         onClick={() => navigate("/hadiths")}

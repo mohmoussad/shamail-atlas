@@ -1,4 +1,15 @@
 {
+  "graph": {
+    "totalNodes": 0,
+    "totalEdges": 0,
+    "totalPaths": 0,
+    "representedNarrators": 0,
+    "representedCompanions": 0,
+    "hadithsWithMultiplePaths": 0,
+    "averageIsnadLength": 0,
+    "minimumIsnadLength": 0,
+    "maximumIsnadLength": 0
+  },
   "totals": {
     "hadiths": 0,
     "narrators": 0,

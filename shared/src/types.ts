@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { GraphSummary } from "./graph.js";
 import type {
   chapterCreateSchema,
   chapterSchema,
@@ -69,6 +70,7 @@ export interface RecentHadith {
 }
 
 export interface Statistics {
+  graph?: GraphSummary;
   totals: {
     hadiths: number;
     narrators: number;

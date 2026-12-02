@@ -55,6 +55,7 @@ export function DashboardPage() {
 
   return (
     <>
+      <Stack direction="row" spacing={1} sx={{ mb: 2 }}><Button component={RouterLink} to="/graph">خريطة الأسانيد</Button><Button component={RouterLink} to="/analytics/narrators">إحصائيات الرواة</Button></Stack>
       <PageHeader
         title="لوحة التحكم"
         subtitle={

@@ -1,21 +1,56 @@
 # Project Status — Shamail Atlas
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
+
+## Phase 3 progress
+
+The checkout currently has empty canonical source arrays. The older Phase 2 statement below
+about a draft hadith is no longer accurate for this checkout. No source records were changed
+by the Phase 3 work.
+
+Implemented: pure directed graph aggregation with exact original path references, distinct
+hadith/path/occurrence counts, narrator and chapter summaries, deterministic public and
+admin generated files, source-hash stale detection, public validation and artifact allowlist,
+Cytoscape graph route, basic graph modes, path selection, PNG/JSON export, narrator analytics
+table with CSV export, and navigation from existing pages. The committed public dataset is
+empty; populated rendering was checked using an isolated fixture.
+
+Verification: 58 backend and 11 frontend tests pass; lint, typecheck, validation, and public
+build pass. Isolated Chromium Edge testing with two overlapping paths and a non-root base
+path passed graph rendering, path selection, chapter mode, analytics navigation, zoom,
+PNG/JSON downloads, mobile loading, and same-origin requests; first render was 570 ms on
+that machine. A synthetic 500-hadith/1,500-path fixture generated 221 nodes and 580 edges
+in 62 ms, with a 919,878-byte graph JSON artifact. Large-graph browser layout time was
+not measured. The fixture was never written to canonical source data; the canonical public
+build was restored afterward.
+
+A clean `npm ci` check on Windows was blocked by `EPERM` while replacing Rollup's native
+binary. `npm install --offline --ignore-scripts` restored `node_modules`; lint, typecheck,
+tests, validation, and the public build were rerun afterward. A clean Linux install was
+not available in this environment.
+
+Remaining Phase 3 work: richer narrator/chapter
+analytics and profile panels, frequent complete-path routes, robust graph schemas and
+data-quality checks, large-graph browser layout measurement, and full UI tests.
+The graph page currently rebuilds the Cytoscape instance after search changes and does not
+yet meet the desired incremental update performance. Phase 2 live GitHub Pages deployment
+remains unverified. Continue next by adding narrator relationship and chapter summary panels
+from the generated analytics, then test large-graph layout and interaction performance.
 
 ## Phase 2 implementation
 
-The working tree contains the local administration app and a static public read-only build. This baseline is not committed or deployed yet. The original narrator, chapter, and draft hadith records have been preserved in `data/source/`. Generated statistics and metadata are in `data/generated/` and validate against the current source.
+The working tree contains the local administration app and a static public read-only build. This Phase 2 baseline was not deployed. The currently checked-out source arrays are empty. Generated statistics and metadata are in `data/generated/` and validate against the current source.
 
 Local mode uses React, Vite, Material UI, and the local Express API for CRUD, isnad paths, import/export, backup, and restore. Public mode uses a separate hash router and a static JSON provider. It has no administrative routes or write provider. GitHub Pages is the intended sole public host; Express remains local only.
 
 ## Data publication
 
 - Source: `data/source/narrators.json`, `chapters.json`, and `hadiths.json`.
-- Generated: `data/generated/statistics.json` and `metadata.json`.
+- Generated: `data/generated/statistics.json`, `metadata.json`, the three public graph analytics files, and local-only `admin-graph.json`.
 - `npm run generate:data` runs locally and writes generated files after source schema and referential integrity checks.
 - `npm run validate:data` reads without changing data; it checks source hash, schemas, versions, counts, and statistics.
-- `npm run build:public` validates committed data, prepares five allowlisted public JSON files, builds public mode, and verifies the deployment artifact. It does not regenerate derived data.
-- Draft hadiths are excluded from public JSON and public statistics. The current dataset has one draft hadith and therefore zero public hadiths.
+- `npm run build:public` validates committed data, prepares eight allowlisted public JSON files, builds public mode, and verifies the deployment artifact. It does not regenerate derived data.
+- Draft hadiths are excluded from public JSON and public statistics. The current dataset is empty.
 - Narrator, chapter, hadith, and isnad notes are currently in the public field allowlist. The owner should review their content before publication.
 - Backups remain in ignored `backups/`; they are not part of the public build.
 

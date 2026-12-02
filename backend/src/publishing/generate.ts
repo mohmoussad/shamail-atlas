@@ -7,6 +7,8 @@ import {
   statisticsSchema,
   summarizeDataset,
   toPublicDataset,
+  buildGraphAnalytics,
+  graphSchema,
   type DatasetMetadata,
   type DatasetSummary,
 } from "@shamail/shared";
@@ -44,6 +46,11 @@ export async function generateData(
   const generatedAt = (options.now ?? new Date()).toISOString();
 
   const statistics = calculateStatistics(publicDataset);
+  const graphAnalytics = buildGraphAnalytics(publicDataset);
+  const adminGraphAnalytics = buildGraphAnalytics(dataset);
+  if (!graphSchema.safeParse(graphAnalytics.graph).success || !graphSchema.safeParse(adminGraphAnalytics.graph).success) {
+    throw new PublishingError("Generated graph does not match its schema; nothing was written.");
+  }
   const metadata = createDatasetMetadata(publicDataset, sourceHash, generatedAt);
 
   const statisticsResult = statisticsSchema.safeParse(statistics);
@@ -78,12 +85,16 @@ export async function generateData(
   await writeGeneratedFiles(options.generatedDir, [
     { fileName: "statistics.json", value: statisticsResult.data },
     { fileName: "metadata.json", value: metadataResult.data },
+    { fileName: "graph.json", value: graphAnalytics.graph },
+    { fileName: "narrator-statistics.json", value: graphAnalytics.narrators },
+    { fileName: "chapter-statistics.json", value: graphAnalytics.chapters },
+    { fileName: "admin-graph.json", value: { sourceHash, ...adminGraphAnalytics } },
   ]);
 
   return {
     metadata,
     sourceSummary: summarizeDataset(dataset),
     publishedSummary: summarizeDataset(publicDataset),
-    files: ["statistics.json", "metadata.json"],
+    files: ["statistics.json", "metadata.json", "graph.json", "narrator-statistics.json", "chapter-statistics.json", "admin-graph.json"],
   };
 }

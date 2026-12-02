@@ -244,6 +244,7 @@ export function ChaptersPage() {
                       </TableCell>
                       <TableCell>
                         <Typography sx={{ fontWeight: 600 }}>{chapter.name}</Typography>
+                        <Link component={RouterLink} to={`/graph?mode=chapter&id=${chapter.id}`}>عرض خريطة أسانيد الباب</Link>
                       </TableCell>
                       <TableCell>
                         {count > 0 ? (

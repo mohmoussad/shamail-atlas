@@ -258,11 +258,11 @@ describe("public data preparation", () => {
     await fs.mkdir(path.join(dist, "data"), { recursive: true });
     await fs.mkdir(path.join(dist, "assets"));
     await fs.writeFile(path.join(dist, "index.html"), "<html></html>");
-    for (const file of ["chapters", "hadiths", "narrators", "statistics", "metadata"]) {
+    for (const file of ["chapters", "hadiths", "narrators", "statistics", "metadata", "graph", "narrator-statistics", "chapter-statistics"]) {
       await fs.writeFile(path.join(dist, "data", `${file}.json`), "[]");
     }
     await fs.writeFile(path.join(dist, "assets", "index-abcdefgh.js"), "");
-    expect(await verifyPublicArtifact(dist)).toHaveLength(7);
+    expect(await verifyPublicArtifact(dist)).toHaveLength(10);
     await fs.writeFile(path.join(dist, ".env"), "SECRET=example");
     await expect(verifyPublicArtifact(dist)).rejects.toThrow(/Unapproved/);
   });
@@ -279,9 +279,12 @@ describe("public data preparation", () => {
     const result = await preparePublicData({ sourceDir, generatedDir, outputDir: publicDir });
     expect(result.publishedSummary.hadiths).toBe(1);
     expect(result.files.sort()).toEqual([
+      "chapter-statistics.json",
       "chapters.json",
+      "graph.json",
       "hadiths.json",
       "metadata.json",
+      "narrator-statistics.json",
       "narrators.json",
       "statistics.json",
     ]);

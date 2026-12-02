@@ -6,3 +6,4 @@ export * from "./integrity.js";
 export * from "./statistics.js";
 export * from "./duplicates.js";
 export * from "./publishing.js";
+export * from "./graph.js";

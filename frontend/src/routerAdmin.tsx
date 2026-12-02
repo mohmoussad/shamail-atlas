@@ -1,4 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
+import { lazy, Suspense } from "react";
+const GraphPage = lazy(() => import("./pages/GraphPage").then((m) => ({ default: m.GraphPage })));
+const NarratorAnalyticsPage = lazy(() => import("./pages/NarratorAnalyticsPage").then((m) => ({ default: m.NarratorAnalyticsPage })));
 import { AppLayout } from "./AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
 import { NarratorsPage } from "./pages/NarratorsPage";
@@ -31,6 +34,8 @@ export const router = createBrowserRouter([
       { path: "hadiths", element: <HadithsPage /> },
       { path: "hadiths/new", element: <HadithFormPage /> },
       { path: "hadiths/:id", element: <HadithDetailPage /> },
+      { path: "graph", element: <Suspense fallback="جار التحميل…"><GraphPage /></Suspense> },
+      { path: "analytics/narrators", element: <Suspense fallback="جار التحميل…"><NarratorAnalyticsPage /></Suspense> },
       { path: "hadiths/:id/edit", element: <HadithFormPage /> },
       { path: "data", element: <DataPage /> },
       { path: "*", element: <NotFoundPage /> },
@@ -48,6 +53,8 @@ export const ADMIN_ROUTE_PATHS = [
   "hadiths",
   "hadiths/new",
   "hadiths/:id",
+  "graph",
+  "analytics/narrators",
   "hadiths/:id/edit",
   "data",
 ] as const;

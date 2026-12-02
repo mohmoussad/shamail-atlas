@@ -1,0 +1,26 @@
+{
+  "sourceHash": "sha256:9390b0547ea490ef652435bad2d2bc9b6abd416c69e62020903d50648b245688",
+  "graph": {
+    "version": 1,
+    "nodes": [],
+    "edges": [],
+    "paths": [],
+    "hadithToPaths": {},
+    "narratorToPaths": {},
+    "chapterToPaths": {},
+    "warnings": []
+  },
+  "narrators": [],
+  "chapters": [],
+  "summary": {
+    "totalNodes": 0,
+    "totalEdges": 0,
+    "totalPaths": 0,
+    "representedNarrators": 0,
+    "representedCompanions": 0,
+    "hadithsWithMultiplePaths": 0,
+    "averageIsnadLength": 0,
+    "minimumIsnadLength": 0,
+    "maximumIsnadLength": 0
+  }
+}

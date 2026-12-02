@@ -5,7 +5,7 @@ their ordered Isnad paths. The interface is Arabic and fully RTL; all source cod
 APIs, and documentation are in English.
 
 The application supports local administration and a static, public read-only build. It does not
-provide graph visualization, automatic authenticity grading, external hadith APIs,
+provide automatic authenticity grading, external hadith APIs,
 authentication, or a database server. All data lives in readable JSON files inside the
 repository.
 
@@ -102,6 +102,10 @@ The test suite uses temporary data directories and does not modify the tracked f
 | `data/source/hadiths.json` | Hadiths and their ordered Isnad paths |
 | `data/generated/statistics.json` | Statistics for publishable records |
 | `data/generated/metadata.json` | Source hash, versions, counts, and generation time |
+| `data/generated/graph.json` | Published directed graph, exact original paths, and path indexes |
+| `data/generated/narrator-statistics.json` | Published narrator analytics |
+| `data/generated/chapter-statistics.json` | Published chapter analytics |
+| `data/generated/admin-graph.json` | Local-only full dataset graph and analytics, excluded from the public artifact |
 | `backups/` | Timestamped full-dataset backups |
 
 The files are written as UTF-8 JSON with two-space indentation and a trailing newline so
@@ -131,6 +135,33 @@ compiler → … → original narrator/Companion → Prophet ﷺ
 The Prophet ﷺ is represented by the path termination option and is never stored as a
 narrator record. The UI can reverse a path for display; reversing never rewrites the
 stored order.
+
+The graph reverses each stored path to show transmission from source toward compiler. The
+reserved `virtual:prophet` node is added only for paths explicitly marked `prophet`.
+No implicit compiler node is added; the first recorded narrator remains the compiler side
+of the path. Each original path retains its hadith, isnad, chapter, ordered nodes and edges,
+and termination. An aggregated set of edges must not be read as a newly recorded complete
+isnad. Node and edge weights default to **distinct hadith count**; path count deduplicates
+within each path, while occurrence count retains repeated appearances. Isnad length counts
+stored narrator references, excluding the virtual Prophet node.
+
+`npm run generate:data` computes the published graph from reviewed and verified hadiths and
+the local admin graph from all hadiths. The admin graph contains the source hash. After any
+source edit, the graph page shows an Arabic stale indicator until generation is rerun. The
+public build validates and copies committed generated files; it never calculates graph data.
+The static artifact allowlist includes the three graph analytics files and excludes
+`admin-graph.json`. Current graph modes include complete, companion, narrator, hadith,
+chapter, and frequent-edge views. The graph and narrator analytics pages are read-only in
+public mode. Counts describe only recorded data; they do not establish narrator reliability,
+historical importance, or hadith authenticity. Teacher and student links are only those
+directly recorded in these paths.
+
+For an isolated synthetic benchmark, run `node scripts/benchmark-phase3.mjs` after building
+the shared package. For the production Chromium smoke test, build with
+`VITE_BASE_PATH=/shamail-atlas/` and run `node scripts/browser-phase3.mjs` on a Windows
+machine with Microsoft Edge. That test copies the build to a temporary directory and
+injects a two-path published fixture without changing `data/source/`; rebuild without the
+base-path override afterward to restore the normal artifact.
 
 For a path `[n1, n2, n3]`, `n1` is the student/compiler side, `n2` is the teacher of
 `n1`, and `n3` is the teacher of `n2`. Narrator relation statistics use this convention
@@ -235,7 +266,7 @@ git push origin main
 
 ## Public read-only site
 
-`npm run build:public` validates the existing source and generated files, prepares only five approved JSON files under `frontend/public/data/`, builds the public frontend, and checks `frontend/dist` for unexpected files. It does **not** regenerate statistics. `npm run preview:public` previews the built site locally. For a non-root build, set the same `VITE_BASE_PATH` for both build and preview (for example `/shamail-atlas/`). The public app uses hash routes and reads same-origin JSON under the configured Vite base path; it does not call Express or GitHub APIs. The local admin app continues to use Express.
+`npm run build:public` validates the existing source and generated files, prepares eight approved JSON files under `frontend/public/data/`, builds the public frontend, and checks `frontend/dist` for unexpected files. It does **not** regenerate statistics or graph data. `npm run preview:public` previews the built site locally. For a non-root build, set the same `VITE_BASE_PATH` for both build and preview (for example `/shamail-atlas/`). The public app uses hash routes and reads same-origin JSON under the configured Vite base path; it does not call Express or GitHub APIs. The local admin app continues to use Express.
 
 Only `reviewed` and `verified` hadiths are published. Draft hadiths remain in `data/source/` and are excluded from public JSON and statistics. The public field allowlist currently includes narrator, chapter, hadith, and isnad notes; review those notes before publishing. Backups, environment files, and administrative routes are excluded from the public artifact.
 

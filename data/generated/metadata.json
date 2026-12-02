@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
-  "generatorVersion": 1,
-  "generatedAt": "2026-12-01T22:55:28.355Z",
+  "schemaVersion": 2,
+  "generatorVersion": 2,
+  "generatedAt": "2026-12-02T00:21:16.095Z",
   "sourceHash": "sha256:9390b0547ea490ef652435bad2d2bc9b6abd416c69e62020903d50648b245688",
   "hadithCount": 0,
   "narratorCount": 0,

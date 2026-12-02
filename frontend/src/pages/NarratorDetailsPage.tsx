@@ -90,6 +90,7 @@ export function NarratorDetailsPage() {
 
   return (
     <>
+      <Button component={RouterLink} to={`/graph?mode=narrator&id=${id}`}>عرض شبكة الراوي</Button>
       <Button
         startIcon={<ArrowForwardIcon />}
         onClick={() => navigate("/narrators")}

@@ -1,8 +1,12 @@
 import { isDeepStrictEqual } from "node:util";
+import fs from "node:fs/promises";
+import path from "node:path";
 import {
   GENERATOR_VERSION,
   PUBLISHING_SCHEMA_VERSION,
   calculateStatistics,
+  buildGraphAnalytics,
+  graphSchema,
   summarizeDataset,
   toPublicDataset,
   type Dataset,
@@ -118,6 +122,24 @@ export async function validatePublishedData(
       errors.push(
         `Generated statistics are inconsistent with the publishable source dataset. ${REGENERATE_HINT}`,
       );
+    }
+  }
+
+  const expectedGraph = buildGraphAnalytics(publicDataset);
+  for (const [fileName, expected] of [
+    ["graph.json", expectedGraph.graph],
+    ["narrator-statistics.json", expectedGraph.narrators],
+    ["chapter-statistics.json", expectedGraph.chapters],
+  ] as const) {
+    try {
+      const actual = JSON.parse(await fs.readFile(path.join(options.generatedDir, fileName), "utf8")) as unknown;
+      if (fileName === "graph.json" && !graphSchema.safeParse(actual).success) {
+        errors.push(`Generated graph.json has an unsupported or invalid graph schema. ${REGENERATE_HINT}`);
+        continue;
+      }
+      if (!isDeepStrictEqual(actual, expected)) errors.push(`Generated ${fileName} is inconsistent with the publishable source dataset. ${REGENERATE_HINT}`);
+    } catch (error) {
+      errors.push(`Generated ${fileName} is missing or invalid: ${String(error)}`);
     }
   }
 

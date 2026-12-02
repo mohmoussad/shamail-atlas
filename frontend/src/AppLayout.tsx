@@ -33,6 +33,8 @@ const navigation = [
   { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
   { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
+  { path: "/graph", label: "خريطة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
+  { path: "/analytics/narrators", label: "إحصائيات الرواة", icon: <PeopleOutlineIcon /> },
   {
     path: "/data",
     label: "النسخ والبيانات",

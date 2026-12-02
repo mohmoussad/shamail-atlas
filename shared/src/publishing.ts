@@ -13,13 +13,13 @@ import type {
  * Version of the *shape* of files under data/generated. Bump when a generated
  * file changes incompatibly so validation rejects stale committed files.
  */
-export const PUBLISHING_SCHEMA_VERSION = 1;
+export const PUBLISHING_SCHEMA_VERSION = 2;
 
 /**
  * Version of the algorithms that produce generated files. Bump whenever the
  * calculation changes so old generated output is reported as stale.
  */
-export const GENERATOR_VERSION = 1;
+export const GENERATOR_VERSION = 2;
 
 export const GENERATOR_NAME = "shamail-atlas-publishing";
 
@@ -44,6 +44,9 @@ export const PUBLIC_DATA_FILES = [
   "narrators.json",
   "statistics.json",
   "metadata.json",
+  "graph.json",
+  "narrator-statistics.json",
+  "chapter-statistics.json",
 ] as const;
 
 export type PublicDataFile = (typeof PUBLIC_DATA_FILES)[number];
@@ -52,6 +55,9 @@ export type PublicDataFile = (typeof PUBLIC_DATA_FILES)[number];
 export const GENERATED_FILES = {
   statistics: "statistics.json",
   metadata: "metadata.json",
+  graph: "graph.json",
+  narratorStatistics: "narrator-statistics.json",
+  chapterStatistics: "chapter-statistics.json",
 } as const;
 
 export const SOURCE_FILES = {
@@ -181,6 +187,9 @@ const recentHadithSchema = z
 
 export const statisticsSchema = z
   .object({
+    graph: z.object({
+      totalNodes: z.number().nonnegative(), totalEdges: z.number().nonnegative(), totalPaths: z.number().nonnegative(), representedNarrators: z.number().nonnegative(), representedCompanions: z.number().nonnegative(), hadithsWithMultiplePaths: z.number().nonnegative(), averageIsnadLength: z.number().nonnegative(), minimumIsnadLength: z.number().nonnegative(), maximumIsnadLength: z.number().nonnegative(),
+    }).strict().optional(),
     totals: z
       .object({
         hadiths: z.number().int().nonnegative(),

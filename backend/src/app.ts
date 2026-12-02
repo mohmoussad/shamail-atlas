@@ -5,6 +5,7 @@ import express, {
   type Response,
 } from "express";
 import fs from "node:fs";
+import fsPromises from "node:fs/promises";
 import path from "node:path";
 import type { z, ZodTypeAny } from "zod";
 import {
@@ -57,7 +58,8 @@ import {
   restoreBackup,
   validateImport,
 } from "./services/dataManagement.js";
-import { frontendDistDir } from "./config.js";
+import { frontendDistDir, serverConfig } from "./config.js";
+import { hashSourceFiles } from "./publishing/source.js";
 
 export interface CreateAppOptions {
   dataDir: string;
@@ -86,6 +88,17 @@ export async function createApp(options: CreateAppOptions): Promise<{
   app.use(express.json({ limit: "50mb" }));
 
   const api = express.Router();
+
+  api.get("/graph", asyncHandler(async (_req, res) => {
+    try {
+      const raw = await fsPromises.readFile(path.join(serverConfig.generatedDir, "admin-graph.json"), "utf8");
+      const generated = JSON.parse(raw) as { sourceHash: string; graph: unknown; narrators: unknown; chapters: unknown; summary: unknown };
+      const currentHash = await hashSourceFiles(options.dataDir);
+      res.json({ ...generated, stale: generated.sourceHash !== currentHash });
+    } catch {
+      res.json({ stale: true, graph: null, narrators: [], chapters: [], summary: null });
+    }
+  }));
 
   api.get(
     "/health",

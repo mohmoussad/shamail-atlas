@@ -50,7 +50,7 @@ export async function preparePublicData(
   await writeJsonAtomic(path.join(outputDir, "chapters.json"), publicDataset.chapters);
   await writeJsonAtomic(path.join(outputDir, "hadiths.json"), publicDataset.hadiths);
 
-  for (const fileName of ["statistics.json", "metadata.json"]) {
+  for (const fileName of ["statistics.json", "metadata.json", "graph.json", "narrator-statistics.json", "chapter-statistics.json"]) {
     await fs.copyFile(
       path.join(options.generatedDir, fileName),
       path.join(outputDir, fileName),
