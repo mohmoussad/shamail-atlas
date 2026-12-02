@@ -4,6 +4,8 @@ const GraphPage = lazy(() => import("./pages/GraphPage").then((m) => ({ default:
 const NarratorAnalyticsPage = lazy(() => import("./pages/NarratorAnalyticsPage").then((m) => ({ default: m.NarratorAnalyticsPage })));
 import { AppLayout } from "./AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
+import { HomePage } from "./pages/HomePage";
+import { MethodologyPage } from "./pages/MethodologyPage";
 import { NarratorsPage } from "./pages/NarratorsPage";
 import { NarratorDetailsPage } from "./pages/NarratorDetailsPage";
 import { ChaptersPage } from "./pages/ChaptersPage";
@@ -22,7 +24,9 @@ export const router = createHashRouter([
     element: <AppLayout />,
     errorElement: <RouteErrorPage />,
     children: [
-      { index: true, element: <DashboardPage /> },
+      { index: true, element: <HomePage /> },
+      { path: "dashboard", element: <DashboardPage /> },
+      { path: "methodology", element: <MethodologyPage /> },
       { path: "narrators", element: <NarratorsPage /> },
       { path: "narrators/:id", element: <NarratorDetailsPage /> },
       { path: "chapters", element: <ChaptersPage /> },
@@ -37,6 +41,8 @@ export const router = createHashRouter([
 
 export const PUBLIC_ROUTE_PATHS = [
   "/",
+  "dashboard",
+  "methodology",
   "narrators",
   "narrators/:id",
   "chapters",

@@ -4,6 +4,8 @@ const GraphPage = lazy(() => import("./pages/GraphPage").then((m) => ({ default:
 const NarratorAnalyticsPage = lazy(() => import("./pages/NarratorAnalyticsPage").then((m) => ({ default: m.NarratorAnalyticsPage })));
 import { AppLayout } from "./AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
+import { HomePage } from "./pages/HomePage";
+import { MethodologyPage } from "./pages/MethodologyPage";
 import { NarratorsPage } from "./pages/NarratorsPage";
 import { NarratorFormPage } from "./pages/NarratorFormPage";
 import { NarratorDetailsPage } from "./pages/NarratorDetailsPage";
@@ -25,7 +27,9 @@ export const router = createBrowserRouter([
     element: <AppLayout />,
     errorElement: <RouteErrorPage />,
     children: [
-      { index: true, element: <DashboardPage /> },
+      { index: true, element: <HomePage /> },
+      { path: "dashboard", element: <DashboardPage /> },
+      { path: "methodology", element: <MethodologyPage /> },
       { path: "narrators", element: <NarratorsPage /> },
       { path: "narrators/new", element: <NarratorFormPage /> },
       { path: "narrators/:id", element: <NarratorDetailsPage /> },
@@ -45,6 +49,8 @@ export const router = createBrowserRouter([
 
 export const ADMIN_ROUTE_PATHS = [
   "/",
+  "dashboard",
+  "methodology",
   "narrators",
   "narrators/new",
   "narrators/:id",

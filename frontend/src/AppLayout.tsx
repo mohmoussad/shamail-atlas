@@ -17,6 +17,8 @@ import {
   useTheme,
 } from "@mui/material";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
+import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
@@ -29,7 +31,9 @@ import { useAppMode } from "./data/context";
 const drawerWidth = 272;
 
 const navigation = [
-  { path: "/", label: "لوحة التحكم", icon: <DashboardOutlinedIcon />, exact: true },
+  { path: "/", label: "الرئيسية", icon: <HomeOutlinedIcon />, exact: true },
+  { path: "/dashboard", label: "لوحة التحكم", icon: <DashboardOutlinedIcon /> },
+  { path: "/methodology", label: "كيف بُنيت الخريطة؟", icon: <InfoOutlinedIcon /> },
   { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
   { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
