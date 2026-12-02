@@ -114,6 +114,7 @@ export function makeHadith(
     chapterId,
     text: "",
     originalIsnadText: "",
+    propheticRelation: "unknown",
     isnads: isnads.map((isnad) => ({
       ...isnad,
       notes: "",

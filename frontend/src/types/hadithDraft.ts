@@ -17,6 +17,7 @@ export interface HadithDraft {
   chapterId: string;
   text: string;
   originalIsnadText: string;
+  propheticRelation: Hadith["propheticRelation"];
   sourceEdition: string;
   sourcePage: string;
   status: HadithStatus;
@@ -46,6 +47,7 @@ export function createEmptyDraft(number: number, chapterId = ""): HadithDraft {
     chapterId,
     text: "",
     originalIsnadText: "",
+    propheticRelation: "unknown",
     sourceEdition: "",
     sourcePage: "",
     status: "draft",
@@ -60,6 +62,7 @@ export function draftFromHadith(hadith: Hadith): HadithDraft {
     chapterId: hadith.chapterId,
     text: hadith.text,
     originalIsnadText: hadith.originalIsnadText,
+    propheticRelation: hadith.propheticRelation,
     sourceEdition: hadith.source.edition,
     sourcePage: hadith.source.page?.toString() ?? "",
     status: hadith.status,

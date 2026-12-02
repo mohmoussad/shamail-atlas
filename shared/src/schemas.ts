@@ -164,6 +164,7 @@ const hadithShape = {
     .string()
     .max(100000, "نص الإسناد الأصلي طويل جدًا")
     .default(""),
+  propheticRelation: z.enum(["statement", "description", "action", "other", "unknown"]).default("unknown"),
   isnads: z.array(isnadInputSchema).default([]),
   source: hadithSourceSchema.default({ edition: "", page: null }),
   status: hadithStatusSchema.default("draft"),
@@ -175,6 +176,7 @@ const hadithUpdateShape = {
   chapterId: idSchema.optional(),
   text: z.string().max(100000).optional(),
   originalIsnadText: z.string().max(100000).optional(),
+  propheticRelation: z.enum(["statement", "description", "action", "other", "unknown"]).optional(),
   isnads: z.array(isnadInputSchema).optional(),
   source: hadithSourceSchema.optional(),
   status: hadithStatusSchema.optional(),

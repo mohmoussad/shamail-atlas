@@ -40,6 +40,7 @@ const hadith: Hadith = {
   chapterId: "ch001",
   text: "كان رسول الله ﷺ أحسن الناس خلقًا.",
   originalIsnadText: "حدثنا مالك عن أبي الزناد عن الأعرج عن أبي هريرة",
+  propheticRelation: "unknown",
   isnads: [
     {
       id: "h001-i01",

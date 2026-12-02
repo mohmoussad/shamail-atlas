@@ -1,7 +1,7 @@
 {
   "sourceHash": "sha256:b31862b460562ba2c4fcbda0d6dc69480f7da68745ace8b3e58119bc903ceff2",
   "graph": {
-    "version": 1,
+    "version": 2,
     "nodes": [
       {
         "id": "n001",
@@ -79,6 +79,7 @@
         "id": "edge:4:n0014:n002",
         "source": "n001",
         "target": "n002",
+        "type": "transmission",
         "pathIds": [
           "h001:h001-i01"
         ],
@@ -93,6 +94,7 @@
         "id": "edge:4:n0014:n005",
         "source": "n001",
         "target": "n005",
+        "type": "transmission",
         "pathIds": [
           "h002:h002-i01"
         ],
@@ -107,6 +109,7 @@
         "id": "edge:4:n0024:n003",
         "source": "n002",
         "target": "n003",
+        "type": "transmission",
         "pathIds": [
           "h001:h001-i01"
         ],
@@ -121,6 +124,7 @@
         "id": "edge:4:n0034:n004",
         "source": "n003",
         "target": "n004",
+        "type": "transmission",
         "pathIds": [
           "h001:h001-i01"
         ],
@@ -135,6 +139,7 @@
         "id": "edge:4:n0054:n006",
         "source": "n005",
         "target": "n006",
+        "type": "transmission",
         "pathIds": [
           "h002:h002-i01"
         ],
@@ -149,6 +154,7 @@
         "id": "edge:4:n0064:n007",
         "source": "n006",
         "target": "n007",
+        "type": "transmission",
         "pathIds": [
           "h002:h002-i01"
         ],
@@ -183,7 +189,8 @@
           "n003",
           "n002",
           "n001"
-        ]
+        ],
+        "originalIsnadText": ""
       },
       {
         "id": "h002:h002-i01",
@@ -207,7 +214,8 @@
           "n006",
           "n005",
           "n001"
-        ]
+        ],
+        "originalIsnadText": ""
       }
     ],
     "hadithToPaths": {

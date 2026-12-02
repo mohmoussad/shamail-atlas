@@ -61,6 +61,7 @@ function makeHadith(
     chapterId: chapter.id,
     text: `نص الحديث ${number}`,
     originalIsnadText: "",
+    propheticRelation: "unknown",
     isnads: [
       {
         id: `${id}-i01`,

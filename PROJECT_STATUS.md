@@ -2,6 +2,10 @@
 
 Last updated: 2026-12-02
 
+## Phase 3 graph interaction update
+
+The graph schema is version 2 and generator version 3. The local hadith editor can explicitly classify the Prophet as the subject of a description or action report. Descriptive gold links are separate from recorded transmission paths and analytics. The graph uses wider ELK spacing, wrapped Arabic labels, and a zoom cap. Node and edge details open in a contextual RTL popover; the former below-canvas details box was removed. Generated graph files were regenerated from the unchanged canonical source records. Existing records with unspecified relation remain `unknown` until an owner classifies them in the local editor and regenerates data. Lint, typecheck, 70 unit/API tests, data validation, and the public artifact build pass. An isolated Chromium Edge fixture verified narrator, transmission, and descriptive popovers, Escape and outside close, original-path highlighting, desktop and mobile rendering, and mobile touch selection without browser page errors. Screenshots are in `artifacts/phase3/`. Large synthetic graph performance and every viewport-boundary case remain unmeasured.
+
 ## Phase 3 progress
 
 The checkout currently has empty canonical source arrays. The older Phase 2 statement below

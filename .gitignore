@@ -30,3 +30,4 @@ backups/*
 # Test artifacts
 coverage/
 .vitest/
+artifacts/

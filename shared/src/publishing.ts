@@ -19,7 +19,7 @@ export const PUBLISHING_SCHEMA_VERSION = 2;
  * Version of the algorithms that produce generated files. Bump whenever the
  * calculation changes so old generated output is reported as stale.
  */
-export const GENERATOR_VERSION = 2;
+export const GENERATOR_VERSION = 3;
 
 export const GENERATOR_NAME = "shamail-atlas-publishing";
 
@@ -114,6 +114,7 @@ export function toPublicDataset(dataset: Dataset): Dataset {
       chapterId: hadith.chapterId,
       text: hadith.text,
       originalIsnadText: hadith.originalIsnadText,
+      propheticRelation: hadith.propheticRelation,
       isnads: hadith.isnads.map((isnad) => ({
         id: isnad.id,
         narrators: [...isnad.narrators],

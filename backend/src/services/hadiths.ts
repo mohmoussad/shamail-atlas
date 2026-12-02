@@ -55,6 +55,7 @@ export async function createHadith(
       chapterId: input.chapterId,
       text: input.text ?? "",
       originalIsnadText: input.originalIsnadText ?? "",
+      propheticRelation: input.propheticRelation ?? "unknown",
       isnads,
       source: {
         edition: input.source?.edition ?? "",
@@ -113,6 +114,7 @@ export async function updateHadith(
       text: input.text ?? existing.text,
       originalIsnadText:
         input.originalIsnadText ?? existing.originalIsnadText,
+      propheticRelation: input.propheticRelation ?? existing.propheticRelation,
       isnads,
       source:
         input.source === undefined

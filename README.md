@@ -333,3 +333,7 @@ replacement, corrupted-file preservation, CRUD and validation, multiple ordered 
 paths, referential integrity, duplicate detection, Arabic normalization, import
 validation and rollback, backups/restore, and the distinction between distinct hadiths,
 Isnad paths, and narrator occurrences.
+# Graph relationship metadata
+
+The local hadith editor now records `propheticRelation`: `statement`, `description`, `action`, `other`, or `unknown`. Existing source records default to `unknown` when read. Set this field explicitly in the local admin form, then run `npm run generate:data` and commit the generated JSON with the source update. No narrator name or text matching is used. A recorded `prophet` isnad termination creates a solid transmission arrow. A `description` or `action` record with a `companion` termination creates a separate dashed gold subject link to the single Prophet node. That link is excluded from original isnad paths, transmission counts, teacher/student relations, and rankings. The graph page wraps Arabic labels, spaces ELK layers, limits automatic zoom, and shows details in a contextual scrollable popover.
+

@@ -194,6 +194,7 @@ export function HadithFormPage() {
       chapterId: draft.chapterId,
       text: draft.text,
       originalIsnadText: draft.originalIsnadText,
+      propheticRelation: draft.propheticRelation,
       isnads: draft.isnads.map((path) => ({
         ...(path.id ? { id: path.id } : {}),
         narrators: path.narrators,
@@ -363,6 +364,9 @@ export function HadithFormPage() {
                 {HADITH_STATUS_LABELS[status]}
               </MenuItem>
             ))}
+          </TextField>
+          <TextField select label="علاقة المتن بالنبي ﷺ" value={draft.propheticRelation} onChange={(event) => updateField("propheticRelation", event.target.value as HadithDraft["propheticRelation"])} helperText="حدد العلاقة صراحة؛ لا تُستنتج من النص أو أسماء الرواة.">
+            <MenuItem value="unknown">غير محددة</MenuItem><MenuItem value="statement">قول منسوب مباشرة للنبي ﷺ</MenuItem><MenuItem value="description">وصف النبي ﷺ</MenuItem><MenuItem value="action">فعل أو صفة للنبي ﷺ</MenuItem><MenuItem value="other">لا يتعلق بالنبي مباشرة</MenuItem>
           </TextField>
           <TextField
             label="طبعة المصدر"
