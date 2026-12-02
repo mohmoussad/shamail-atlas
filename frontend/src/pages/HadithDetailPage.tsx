@@ -166,7 +166,6 @@ export function HadithDetailPage() {
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
               <StatusChip status={hadith.status} />
               <Chip label={`${hadith.isnads.length} طريق إسناد`} variant="outlined" size="small" />
-              <Chip label={`المعرّف: ${hadith.id}`} variant="outlined" size="small" sx={{ direction: "ltr" }} />
             </Stack>
 
             <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>

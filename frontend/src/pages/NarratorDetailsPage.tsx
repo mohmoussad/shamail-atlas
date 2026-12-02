@@ -163,12 +163,6 @@ export function NarratorDetailsPage() {
               {narrator.tabaqa !== null ? (
                 <Chip label={`الطبقة: ${narrator.tabaqa}`} size="small" variant="outlined" />
               ) : null}
-              <Chip
-                label={`المعرّف: ${narrator.id}`}
-                size="small"
-                variant="outlined"
-                sx={{ direction: "ltr" }}
-              />
             </Stack>
 
             <Box>
