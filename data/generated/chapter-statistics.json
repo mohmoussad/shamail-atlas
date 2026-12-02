@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "chapterId": "ch001",
+    "distinctHadithCount": 2,
+    "isnadPathCount": 2,
+    "narratorIds": [
+      "n001",
+      "n002",
+      "n003",
+      "n004",
+      "n005",
+      "n006",
+      "n007"
+    ],
+    "companionIds": [
+      "n001"
+    ],
+    "edgeIds": [
+      "edge:4:n0014:n002",
+      "edge:4:n0014:n005",
+      "edge:4:n0024:n003",
+      "edge:4:n0034:n004",
+      "edge:4:n0054:n006",
+      "edge:4:n0064:n007"
+    ],
+    "pathIds": [
+      "h001:h001-i01",
+      "h002:h002-i01"
+    ],
+    "frequentNarratorIds": [
+      "n001",
+      "n002",
+      "n003",
+      "n004",
+      "n005",
+      "n006",
+      "n007"
+    ],
+    "frequentEdgeIds": [
+      "edge:4:n0014:n002",
+      "edge:4:n0014:n005",
+      "edge:4:n0024:n003",
+      "edge:4:n0034:n004",
+      "edge:4:n0054:n006",
+      "edge:4:n0064:n007"
+    ]
+  }
+]

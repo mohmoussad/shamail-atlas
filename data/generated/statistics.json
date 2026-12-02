@@ -1,28 +1,138 @@
 {
   "graph": {
-    "totalNodes": 0,
-    "totalEdges": 0,
-    "totalPaths": 0,
-    "representedNarrators": 0,
-    "representedCompanions": 0,
+    "totalNodes": 7,
+    "totalEdges": 6,
+    "totalPaths": 2,
+    "representedNarrators": 7,
+    "representedCompanions": 1,
     "hadithsWithMultiplePaths": 0,
-    "averageIsnadLength": 0,
-    "minimumIsnadLength": 0,
-    "maximumIsnadLength": 0
+    "averageIsnadLength": 4,
+    "minimumIsnadLength": 4,
+    "maximumIsnadLength": 4
   },
   "totals": {
-    "hadiths": 0,
-    "narrators": 0,
-    "chapters": 0,
-    "isnads": 0
+    "hadiths": 2,
+    "narrators": 7,
+    "chapters": 1,
+    "isnads": 2
   },
   "statusCounts": {
     "draft": 0,
     "reviewed": 0,
-    "verified": 0
+    "verified": 2
   },
-  "recentHadiths": [],
-  "recentNarrators": [],
+  "recentHadiths": [
+    {
+      "id": "h002",
+      "number": 2,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "كان رسول الله - صلى الله عليه وسلم - ربعة، وليس بالطويل ولا بالقصير، حسن الجسم، وكان شعره ليس بجعد ولا سبط، أسمر اللون، …",
+      "isnadCount": 1
+    },
+    {
+      "id": "h001",
+      "number": 1,
+      "chapterId": "ch001",
+      "chapterName": "باب صفة النبي",
+      "status": "verified",
+      "textPreview": "كان رسول الله - صلى الله عليه وسلم - ليس بالطويل البائن، ولا بالقصير، ولا بالأبيض الأمهق، ولا بالآدم، ولا بالجعد القطط، …",
+      "isnadCount": 1
+    }
+  ],
+  "recentNarrators": [
+    {
+      "id": "n007",
+      "name": "حميد بن مسعدة البصري",
+      "fullName": "",
+      "aliases": [],
+      "generation": "later",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n006",
+      "name": "عبدالوهاب الثقفي",
+      "fullName": "عبد الوهاب بن عبد المجيد بن الصلت الثقفي",
+      "aliases": [],
+      "generation": "tabi_al_tabii",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n005",
+      "name": "حميد",
+      "fullName": "حميد بن أَبي حميد الطويل، أَبُو عُبَيدة الخزاعي البَصْرِيّ",
+      "aliases": [],
+      "generation": "tabii",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n004",
+      "name": "قتيبة بن سعيد",
+      "fullName": "قتيبة بن سعيد البلخي أبو رجاء",
+      "aliases": [],
+      "generation": "later",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n003",
+      "name": "مالك بن أنس",
+      "fullName": "أبو عبد الله مالك بن أنس بن مالك",
+      "aliases": [],
+      "generation": "tabi_al_tabii",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n002",
+      "name": "ربيعة بن أبي عبدالرحمن",
+      "fullName": "ربيعة بن أبي عبد الرحمن فرّوخ التيمى المدني، المعروف بـ ربيعة الرأي",
+      "aliases": [],
+      "generation": "tabii",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    }
+  ],
   "integrity": {
     "ok": true,
     "issues": []
