@@ -15,8 +15,6 @@ import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
-import EditNoteOutlinedIcon from "@mui/icons-material/EditNoteOutlined";
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import BackupOutlinedIcon from "@mui/icons-material/BackupOutlined";
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
