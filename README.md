@@ -1,4 +1,4 @@
-# Shamail Atlas — أطلس أسانيد الشمائل المحمدية
+# Shamail Atlas — أطلس الشمائل
 
 A local-first web application for manually collecting and managing hadith texts and
 their ordered Isnad paths. The interface is Arabic and fully RTL; all source code,

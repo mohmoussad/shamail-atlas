@@ -21,6 +21,5 @@ export function MethodologyPage() {
       <Typography variant="h5">النشر والإحصاءات</Typography>
       <Typography sx={{ mt: 1 }}>تظهر في النسخة العامة السجلات المصنفة داخل المشروع «قيد المراجعة» أو «تم التحقق»، بينما تُستبعد المسودات. أعداد الأحاديث والمسارات وتكرارات الرواة تصف ما أُدخل هنا فقط. حالة المراجعة داخل المشروع ليست حكمًا بصحة الحديث أو عدالة الراوي.</Typography>
     </Paper>
-    <Button component={RouterLink} to="/graph" variant="contained" sx={{ alignSelf: "flex-start" }}>انتقل إلى خريطة الأسانيد</Button>
   </Stack>;
 }

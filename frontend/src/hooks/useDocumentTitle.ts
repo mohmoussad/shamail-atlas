@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const APP_NAME = "أطلس أسانيد الشمائل المحمدية";
+const APP_NAME = "أطلس الشمائل";
 
 export function useDocumentTitle(title?: string) {
   useEffect(() => {

@@ -79,12 +79,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 lineHeight: 1.5,
               }}
             >
-              أطلس أسانيد
-            </Typography>
-            <Typography
-              sx={{ color: "rgba(244, 239, 228, 0.68)", fontSize: "0.82rem" }}
-            >
-              الشمائل المحمدية
+              أطلس الشمائل
             </Typography>
           </Box>
         </Box>
@@ -130,7 +125,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Typography
           sx={{ color: "rgba(244,239,228,0.38)", fontSize: "0.7rem", mt: 1.5, px: 0.5 }}
         >
-          أطلس أسانيد الشمائل المحمدية · نسخة تجريبية
+          أطلس الشمائل · نسخة تجريبية
         </Typography>
       </Box>
     </Box>
@@ -190,7 +185,7 @@ export function AppLayout() {
                   <MenuIcon />
                 </IconButton>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                  أطلس أسانيد الشمائل
+                  أطلس الشمائل
                 </Typography>
               </Box>
               <Tooltip title="بيانات محلية">

@@ -2,7 +2,7 @@
   "name": "shamail-atlas",
   "private": true,
   "version": "0.1.0",
-  "description": "أطلس أسانيد الشمائل المحمدية - local-first hadith isnad collection application",
+  "description": "أطلس الشمائل المحمدية - local-first hadith isnad collection application",
   "workspaces": [
     "shared",
     "backend",
