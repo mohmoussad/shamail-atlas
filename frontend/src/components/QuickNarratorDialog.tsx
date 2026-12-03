@@ -93,10 +93,6 @@ export function QuickNarratorDialog({
       <DialogTitle>إضافة راوٍ جديد</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
-          <Typography variant="body2" color="text.secondary">
-            سيُضاف هذا الراوي إلى ملف الرواة ثم يُدرج مباشرة في موضعك المحدد داخل
-            السلسلة. لا تُملأ البيانات التاريخية تلقائيًا.
-          </Typography>
           {error ? <ErrorAlert error={error} title="تعذر إضافة الراوي" /> : null}
           <TextField
             label="الاسم"
@@ -113,7 +109,7 @@ export function QuickNarratorDialog({
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               select
-              label="الطبقة (الجيل)"
+              label="الجيل"
               value={generation}
               onChange={(event) => setGeneration(event.target.value as Generation)}
               sx={{ minWidth: 170 }}
@@ -139,9 +135,6 @@ export function QuickNarratorDialog({
               sx={{ width: 180 }}
             />
           </Stack>
-          <Typography variant="caption" color="text.secondary">
-            يمكنك استكمال الترجمة والمراجع لاحقًا من صفحة الراوي.
-          </Typography>
         </Stack>
       </DialogContent>
       <DialogActions sx={{ px: 3, pb: 2 }}>

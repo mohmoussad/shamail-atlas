@@ -32,13 +32,13 @@ const drawerWidth = 272;
 
 const navigation = [
   { path: "/", label: "الرئيسية", icon: <HomeOutlinedIcon />, exact: true },
-  { path: "/dashboard", label: "لوحة التحكم", icon: <DashboardOutlinedIcon /> },
-  { path: "/methodology", label: "كيف بُنيت الخريطة؟", icon: <InfoOutlinedIcon /> },
-  { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
-  { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
-  { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
   { path: "/graph", label: "خريطة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
   { path: "/analytics/narrators", label: "إحصائيات الرواة", icon: <PeopleOutlineIcon /> },
+  { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
+  { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
+  { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
+  { path: "/methodology", label: "كيف بُنيت الخريطة؟", icon: <InfoOutlinedIcon /> },
+  { path: "/dashboard", label: "لوحة التحكم", icon: <DashboardOutlinedIcon />, adminOnly: true, },
   {
     path: "/data",
     label: "النسخ والبيانات",
@@ -127,33 +127,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </List>
 
       <Box sx={{ mt: "auto", p: 2 }}>
-        <Box
-          sx={{
-            borderRadius: 2,
-            p: 1.5,
-            bgcolor: "rgba(255,255,255,0.05)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            display: "flex",
-            gap: 1,
-            alignItems: "flex-start",
-          }}
-        >
-          <CloudOffOutlinedIcon sx={{ fontSize: 18, color: "#c9b487", mt: 0.2 }} />
-          <Box>
-            <Typography sx={{ color: "#f4efe4", fontSize: "0.78rem", fontWeight: 600 }}>
-              {mode === "public" ? "نسخة منشورة للقراءة" : "بيانات محلية بالكامل"}
-            </Typography>
-            <Typography sx={{ color: "rgba(244,239,228,0.55)", fontSize: "0.72rem" }}>
-              {mode === "public"
-                ? "ملفات JSON ثابتة بلا خادم"
-                : "لا اتصال بخدمات خارجية"}
-            </Typography>
-          </Box>
-        </Box>
         <Typography
           sx={{ color: "rgba(244,239,228,0.38)", fontSize: "0.7rem", mt: 1.5, px: 0.5 }}
         >
-          أطلس أسانيد الشمائل المحمدية · v0.1
+          أطلس أسانيد الشمائل المحمدية · نسخة تجريبية
         </Typography>
       </Box>
     </Box>

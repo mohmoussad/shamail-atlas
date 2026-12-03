@@ -132,37 +132,6 @@ export function DashboardPage() {
       <Box
         sx={{
           display: "grid",
-          gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
-          gap: 2,
-          mb: 4,
-        }}
-      >
-        <StatCard
-          label="الأحاديث قيد المراجعة"
-          value={stats.statusCounts.reviewed}
-          icon={<EditNoteOutlinedIcon />}
-          tone="warning"
-          hint="حالة: قيد المراجعة"
-        />
-        <StatCard
-          label="الأحاديث التي تم التحقق منها"
-          value={stats.statusCounts.verified}
-          icon={<VerifiedOutlinedIcon />}
-          tone="success"
-          hint="تحقق بنيوي، وليس تحققًا علميًا"
-        />
-        <StatCard
-          label="الأحاديث المسودة"
-          value={stats.statusCounts.draft}
-          icon={<ArticleOutlinedIcon />}
-          tone="secondary"
-          hint="قابلة للنقص والتعديل"
-        />
-      </Box>
-
-      <Box
-        sx={{
-          display: "grid",
           gridTemplateColumns: { xs: "1fr", lg: "1.6fr 1fr" },
           gap: 3,
         }}
