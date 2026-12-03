@@ -287,5 +287,296 @@
     },
     "status": "verified",
     "notes": ""
+  },
+  {
+    "id": "h010",
+    "number": 10,
+    "chapterId": "ch001",
+    "text": "عن أبي إسحاق، قال: سأل رجل البراء بن عازب، رضي الله عنه: أكان وجه رسول الله - صلى الله عليه وسلم - مثل السيف؟ قال: لا؛ بل مثل القمر.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h010-i01",
+        "narrators": [
+          "n029",
+          "n041",
+          "n042",
+          "n011",
+          "n012"
+        ],
+        "notes": "",
+        "termination": "companion"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h011",
+    "number": 11,
+    "chapterId": "ch001",
+    "text": "عن أبي هريرة قال: كان رسول الله - صلى الله عليه وسلم - أبيض، كأنما صيغ من فضة، رجل الشعر.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h011-i01",
+        "narrators": [
+          "n043",
+          "n044",
+          "n045",
+          "n046",
+          "n047",
+          "n048"
+        ],
+        "notes": "",
+        "termination": "companion"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h012",
+    "number": 12,
+    "chapterId": "ch001",
+    "text": "عن جابر بن عبد الله، رضي الله عنه؛ أن رسول الله - صلى الله عليه وسلم - قال: \"عرض علي الأنبياء، فإذا موسى ضرب من الرجال كأنه من رجال شنوءة، ورأيت عيسى ابن مريم، فإذا أقرب من رأيت به شبها عروة بن مسعود، ورأيت إبراهيم فإذا أقرب من رأيت به شبها صاحبكم - يعني: نفسه - ورأيت جبريل، عليه السلام، فإذا أقرب من رأيت به شبها دحية\".",
+    "originalIsnadText": "",
+    "propheticRelation": "statement",
+    "isnads": [
+      {
+        "id": "h012-i01",
+        "narrators": [
+          "n004",
+          "n049",
+          "n050",
+          "n051"
+        ],
+        "notes": "",
+        "termination": "prophet"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h013",
+    "number": 13,
+    "chapterId": "ch001",
+    "text": "سمعت أبا الطفيل يقول: رأيت النبي، صلى الله عليه وسلم، وما بقي على وجه الأرض أحد رآه غيري. قلت: صفه لي. قال: كان أبيض، مليحا، مقصدا.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h013-i01",
+        "narrators": [
+          "n008",
+          "n052",
+          "n053",
+          "n054"
+        ],
+        "notes": "",
+        "termination": "companion"
+      },
+      {
+        "id": "h013-i02",
+        "narrators": [
+          "n029",
+          "n052",
+          "n053",
+          "n054"
+        ],
+        "notes": "",
+        "termination": "companion"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h014",
+    "number": 14,
+    "chapterId": "ch001",
+    "text": "عن ابن عباس، رضي الله عنهما، قال: كان رسول الله - صلى الله عليه وسلم - أفلج الثنيتين، إذا تكلم رئي كالنور يخرج من بين ثناياه.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h014-i01",
+        "narrators": [
+          "n055",
+          "n056",
+          "n057",
+          "n058",
+          "n059",
+          "n060",
+          "n061"
+        ],
+        "notes": "",
+        "termination": "companion"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h015",
+    "number": 15,
+    "chapterId": "ch002",
+    "text": "سمعت السائب بن يزيد رضي الله عنه، يقول: ذهبت بي خالتي إلى النبي، صلى الله عليه وسلم، فقالت: يا رسول الله! إن ابن أختي وجع، فمسح رأسي ودعا لي بالبركة، وتوضأ، فشربت من وضوئه، وقمت خلف ظهره فنظرت إلى الخاتم بين كتفيه؛ فإذا هو مثل زر الحجلة.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h015-i01",
+        "narrators": [
+          "n004",
+          "n062",
+          "n063",
+          "n064"
+        ],
+        "notes": "",
+        "termination": "prophet"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h016",
+    "number": 16,
+    "chapterId": "ch002",
+    "text": "عن جابر بن سمرة، رضي الله عنه، قال: رأيت الخاتم بين كتفي رسول الله، صلى الله عليه وسلم، غدة حمراء مثل بيضة الحمامة.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h016-i01",
+        "narrators": [
+          "n065",
+          "n066",
+          "n036",
+          "n037"
+        ],
+        "notes": "",
+        "termination": "companion"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "draft",
+    "notes": ""
+  },
+  {
+    "id": "h017",
+    "number": 17,
+    "chapterId": "ch002",
+    "text": "عن جدته: رميثة، رضي الله عنها، قالت: سمعت رسول الله - صلى الله عليه وسلم - ولو أشاء أن أقبل الخاتم الذي بين كتفيه من قربه لفعلت - يقول لسعد بن معاذ، رضي الله عنه، يوم مات: \"اهتز له عرش الرحمن\".",
+    "originalIsnadText": "",
+    "propheticRelation": "statement",
+    "isnads": [
+      {
+        "id": "h017-i01",
+        "narrators": [
+          "n067",
+          "n068",
+          "n069",
+          "n070",
+          "n071"
+        ],
+        "notes": "",
+        "termination": "prophet"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "verified",
+    "notes": ""
+  },
+  {
+    "id": "h018",
+    "number": 18,
+    "chapterId": "ch002",
+    "text": "حدثني إبراهيم بن محمد - من ولد علي بن أبي طالب رضي الله عنه - قال: كان علي إذا وصف رسول الله - صلى الله عليه وسلم - ... فذكر الحديث بطوله، وقال: بين كتفيه خاتم النبوة، وهو خاتم النبيين.",
+    "originalIsnadText": "",
+    "propheticRelation": "description",
+    "isnads": [
+      {
+        "id": "h018-i01",
+        "narrators": [
+          "n023",
+          "n024",
+          "n026",
+          "n027",
+          "n028",
+          "n021"
+        ],
+        "notes": "",
+        "termination": "unknown"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "draft",
+    "notes": "تقدم مطولا برقم (6)"
+  },
+  {
+    "id": "h019",
+    "number": 19,
+    "chapterId": "ch002",
+    "text": "عن أبو زيد عمرو بن أخطب الأنصاري رضي الله عنه قال: قال لي رسول الله صلى الله عليه وسلم: \"يا أبا زيد! ادن مني فامسح ظهري\" فمسحت ظهره، فوقعت أصابعي على الخاتم. قلت: وما الخاتم؟ قال: شعرات مجتمعات.",
+    "originalIsnadText": "",
+    "propheticRelation": "statement",
+    "isnads": [
+      {
+        "id": "h019-i01",
+        "narrators": [
+          "n008",
+          "n072",
+          "n073",
+          "n074",
+          "n075"
+        ],
+        "notes": "",
+        "termination": "prophet"
+      }
+    ],
+    "source": {
+      "edition": "",
+      "page": null
+    },
+    "status": "draft",
+    "notes": ""
   }
 ]

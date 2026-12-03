@@ -1,8 +1,8 @@
 [
   {
     "chapterId": "ch001",
-    "distinctHadithCount": 9,
-    "isnadPathCount": 12,
+    "distinctHadithCount": 14,
+    "isnadPathCount": 18,
     "narratorIds": [
       "n001",
       "n002",
@@ -43,7 +43,28 @@
       "n037",
       "n038",
       "n039",
-      "n040"
+      "n040",
+      "n041",
+      "n042",
+      "n043",
+      "n044",
+      "n045",
+      "n046",
+      "n047",
+      "n048",
+      "n049",
+      "n050",
+      "n051",
+      "n052",
+      "n053",
+      "n054",
+      "n055",
+      "n056",
+      "n057",
+      "n058",
+      "n059",
+      "n060",
+      "n061"
     ],
     "companionIds": [
       "n001",
@@ -51,9 +72,14 @@
       "n021",
       "n033",
       "n034",
-      "n037"
+      "n037",
+      "n048",
+      "n051",
+      "n054",
+      "n061"
     ],
     "edgeIds": [
+      "edge:15:virtual:prophet4:n051",
       "edge:4:n0014:n002",
       "edge:4:n0014:n005",
       "edge:4:n0024:n003",
@@ -66,6 +92,7 @@
       "edge:4:n0114:n010",
       "edge:4:n0114:n015",
       "edge:4:n0114:n040",
+      "edge:4:n0114:n042",
       "edge:4:n0124:n011",
       "edge:4:n0144:n013",
       "edge:4:n0144:n022",
@@ -91,7 +118,27 @@
       "edge:4:n0374:n011",
       "edge:4:n0374:n036",
       "edge:4:n0394:n038",
-      "edge:4:n0404:n039"
+      "edge:4:n0404:n039",
+      "edge:4:n0414:n029",
+      "edge:4:n0424:n041",
+      "edge:4:n0444:n043",
+      "edge:4:n0454:n044",
+      "edge:4:n0464:n045",
+      "edge:4:n0474:n046",
+      "edge:4:n0484:n047",
+      "edge:4:n0494:n004",
+      "edge:4:n0504:n049",
+      "edge:4:n0514:n050",
+      "edge:4:n0524:n008",
+      "edge:4:n0524:n029",
+      "edge:4:n0534:n052",
+      "edge:4:n0544:n053",
+      "edge:4:n0564:n055",
+      "edge:4:n0574:n056",
+      "edge:4:n0584:n057",
+      "edge:4:n0594:n058",
+      "edge:4:n0604:n059",
+      "edge:4:n0614:n060"
     ],
     "pathIds": [
       "h001:h001-i01",
@@ -105,31 +152,94 @@
       "h006:h006-i03",
       "h007:h007-i01",
       "h008:h008-i01",
-      "h009:h009-i01"
+      "h009:h009-i01",
+      "h010:h010-i01",
+      "h011:h011-i01",
+      "h012:h012-i01",
+      "h013:h013-i01",
+      "h013:h013-i02",
+      "h014:h014-i01"
     ],
     "frequentNarratorIds": [
       "n011",
+      "n012",
+      "n029",
       "n001",
+      "n004",
+      "n008",
       "n009",
       "n010",
-      "n012",
       "n014",
-      "n021",
-      "n037",
-      "n002",
-      "n003"
+      "n021"
     ],
     "frequentEdgeIds": [
-      "edge:4:n0104:n009",
       "edge:4:n0124:n011",
+      "edge:4:n0104:n009",
+      "edge:15:virtual:prophet4:n051",
       "edge:4:n0014:n002",
       "edge:4:n0014:n005",
       "edge:4:n0024:n003",
       "edge:4:n0034:n004",
       "edge:4:n0054:n006",
       "edge:4:n0064:n007",
-      "edge:4:n0094:n008",
-      "edge:4:n0094:n035"
+      "edge:4:n0094:n008"
+    ]
+  },
+  {
+    "chapterId": "ch002",
+    "distinctHadithCount": 2,
+    "isnadPathCount": 2,
+    "narratorIds": [
+      "n004",
+      "n062",
+      "n063",
+      "n064",
+      "n067",
+      "n068",
+      "n069",
+      "n070",
+      "n071"
+    ],
+    "companionIds": [
+      "n064",
+      "n071"
+    ],
+    "edgeIds": [
+      "edge:15:virtual:prophet4:n064",
+      "edge:15:virtual:prophet4:n071",
+      "edge:4:n0624:n004",
+      "edge:4:n0634:n062",
+      "edge:4:n0644:n063",
+      "edge:4:n0684:n067",
+      "edge:4:n0694:n068",
+      "edge:4:n0704:n069",
+      "edge:4:n0714:n070"
+    ],
+    "pathIds": [
+      "h015:h015-i01",
+      "h017:h017-i01"
+    ],
+    "frequentNarratorIds": [
+      "n004",
+      "n062",
+      "n063",
+      "n064",
+      "n067",
+      "n068",
+      "n069",
+      "n070",
+      "n071"
+    ],
+    "frequentEdgeIds": [
+      "edge:15:virtual:prophet4:n064",
+      "edge:15:virtual:prophet4:n071",
+      "edge:4:n0624:n004",
+      "edge:4:n0634:n062",
+      "edge:4:n0644:n063",
+      "edge:4:n0684:n067",
+      "edge:4:n0694:n068",
+      "edge:4:n0704:n069",
+      "edge:4:n0714:n070"
     ]
   }
 ]

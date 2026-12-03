@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
   "generatorVersion": 3,
-  "generatedAt": "2026-12-02T18:43:19.767Z",
-  "sourceHash": "sha256:049560f01e4e8d4a8d159ef09cfd89f72ad80d89e09a86b24857cf6e95d23105",
-  "hadithCount": 9,
-  "narratorCount": 40,
-  "chapterCount": 1,
-  "isnadCount": 12
+  "generatedAt": "2026-12-03T08:48:52.125Z",
+  "sourceHash": "sha256:9f28d92443936acd865f9a5401133c4a7189d74679e5acb3fcfca6288f26b94c",
+  "hadithCount": 16,
+  "narratorCount": 75,
+  "chapterCount": 2,
+  "isnadCount": 20
 }
