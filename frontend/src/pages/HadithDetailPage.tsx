@@ -113,7 +113,7 @@ export function HadithDetailPage() {
           <>
             <Button
               variant="outlined"
-              startIcon={<ArrowBackIcon />}
+              startIcon={<ArrowForwardIcon />}
               disabled={!previous}
               onClick={() => previous && navigate(`/hadiths/${previous.id}`)}
             >
@@ -121,7 +121,7 @@ export function HadithDetailPage() {
             </Button>
             <Button
               variant="outlined"
-              endIcon={<ArrowForwardIcon />}
+              endIcon={<ArrowBackIcon/>}
               disabled={!next}
               onClick={() => next && navigate(`/hadiths/${next.id}`)}
             >
@@ -185,21 +185,25 @@ export function HadithDetailPage() {
 
             <Divider sx={{ mb: 2 }} />
 
-            <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>
-              نص الإسناد الأصلي كما ورد
-            </Typography>
-            <Typography
-              variant="body2"
-              sx={{
-                whiteSpace: "pre-wrap",
-                bgcolor: "rgba(17,92,76,0.035)",
-                borderRadius: 2,
-                p: 1.5,
-                fontFamily: '"Noto Sans Arabic Variable", serif',
-              }}
-            >
-              {hadith.originalIsnadText.trim() || "لم يُدخل نص الإسناد الأصلي."}
-            </Typography>
+            {hadith.originalIsnadText.trim().length > 0 && (
+              <>
+                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>
+                  نص الإسناد الأصلي كما ورد
+                </Typography>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    whiteSpace: "pre-wrap",
+                    bgcolor: "rgba(17,92,76,0.035)",
+                    borderRadius: 2,
+                    p: 1.5,
+                    fontFamily: '"Noto Sans Arabic Variable", serif',
+                  }}
+                >
+                  {hadith.originalIsnadText.trim() || "لم يُدخل نص الإسناد الأصلي."}
+                </Typography>
+              </>
+            )}
 
             {hadith.notes ? (
               <>
@@ -319,41 +323,8 @@ export function HadithDetailPage() {
                 value={hadith.source.page !== null ? String(hadith.source.page) : "—"}
               />
               <InfoRow label="الباب" value={chapter ? `${chapter.number}. ${chapter.name}` : "—"} />
-              <InfoRow label="الحالة" value={<StatusChip status={hadith.status} />} />
             </Stack>
             <Divider sx={{ my: 2 }} />
-            <Typography variant="caption" color="text.secondary">
-              الحالة تعبّر عن مرحلة تحريرية في هذا التطبيق فقط. التحقق النهائي من النصوص
-              والأسانيد مسؤولية بشرية.
-            </Typography>
-          </Paper>
-
-          <Paper sx={{ p: 2.5 }}>
-            <Typography variant="h6" sx={{ mb: 1.5 }}>
-              التنقل داخل الكتاب
-            </Typography>
-            <Stack spacing={1}>
-              <Button
-                fullWidth
-                variant="outlined"
-                startIcon={<ArrowBackIcon />}
-                disabled={!previous}
-                onClick={() => previous && navigate(`/hadiths/${previous.id}`)}
-                sx={{ justifyContent: "flex-start" }}
-              >
-                {previous ? `الحديث السابق (${previous.number})` : "لا يوجد سابق"}
-              </Button>
-              <Button
-                fullWidth
-                variant="outlined"
-                endIcon={<ArrowForwardIcon />}
-                disabled={!next}
-                onClick={() => next && navigate(`/hadiths/${next.id}`)}
-                sx={{ justifyContent: "flex-start" }}
-              >
-                {next ? `الحديث التالي (${next.number})` : "لا يوجد تالٍ"}
-              </Button>
-            </Stack>
           </Paper>
         </Stack>
       </Box>

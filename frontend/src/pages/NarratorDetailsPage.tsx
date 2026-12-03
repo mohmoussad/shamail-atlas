@@ -343,7 +343,6 @@ export function NarratorDetailsPage() {
                   <TableCell>رقم الحديث</TableCell>
                   <TableCell>الباب</TableCell>
                   <TableCell>النص</TableCell>
-                  <TableCell>الحالة</TableCell>
                   <TableCell>طرق الإسناد</TableCell>
                 </TableRow>
               </TableHead>
@@ -365,9 +364,6 @@ export function NarratorDetailsPage() {
                       <Typography variant="body2">
                         {hadith.textPreview || "بدون نص بعد"}
                       </Typography>
-                    </TableCell>
-                    <TableCell>
-                      <StatusChip status={hadith.status} />
                     </TableCell>
                     <TableCell>{hadith.isnadCount}</TableCell>
                   </TableRow>

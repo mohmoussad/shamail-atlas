@@ -205,23 +205,6 @@ export function HadithsPage() {
                 </MenuItem>
               ))}
             </TextField>
-            <TextField
-              select
-              label="الحالة"
-              value={status}
-              onChange={(event) => {
-                setStatus(event.target.value as HadithStatus | "");
-                setPage(0);
-              }}
-              sx={{ minWidth: 170 }}
-            >
-              <MenuItem value="">كل الحالات</MenuItem>
-              {HADITH_STATUSES.map((item) => (
-                <MenuItem key={item} value={item}>
-                  {HADITH_STATUS_LABELS[item]}
-                </MenuItem>
-              ))}
-            </TextField>
           </Stack>
 
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
@@ -283,7 +266,6 @@ export function HadithsPage() {
                   <TableCell>الباب</TableCell>
                   <TableCell>النص</TableCell>
                   <TableCell width={90}>الطرق</TableCell>
-                  <TableCell width={130}>الحالة</TableCell>
                   {canManage ? (
                     <TableCell align="left" width={130}>إجراءات</TableCell>
                   ) : null}
@@ -328,9 +310,6 @@ export function HadithsPage() {
                         size="small"
                         variant="outlined"
                       />
-                    </TableCell>
-                    <TableCell>
-                      <StatusChip status={hadith.status} />
                     </TableCell>
                     {canManage ? (
                       <TableCell align="left">
