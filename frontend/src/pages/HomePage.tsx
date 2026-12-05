@@ -14,7 +14,7 @@ const contents = [
 
 export function HomePage() {
   useDocumentTitle();
-  return <Stack spacing={4} sx={{ maxWidth: 1120, mx: "auto", py: { xs: 3, md: 7 } }}>
+  return <Stack spacing={4} sx={{ maxWidth: 1120, mx: "auto", py: { xs: 3, md: 6 } }}>
     <Box sx={{ maxWidth: 850 }}>
       <Typography sx={{ color: "secondary.dark", fontWeight: 700, mb: 1 }}>أطلس الشمائل</Typography>
       <Typography component="h1" sx={{ fontSize: { xs: "2.2rem", md: "3.5rem" }, fontWeight: 800, lineHeight: 1.35, color: "primary.dark" }}>
@@ -25,7 +25,7 @@ export function HomePage() {
       </Typography>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 4, alignItems: "flex-start" }}>
         <Button component={RouterLink} to="/graph" variant="contained" size="large" endIcon={<ArrowBackOutlinedIcon />}>استكشف شبكة الأسانيد</Button>
-        <Button component={RouterLink} to="/methodology" variant="outlined" size="large">عن المشروع ومنهجيته</Button>
+        <Button component={RouterLink} to="/methodology" variant="outlined" size="large">عن المشروع</Button>
       </Stack>
     </Box>
 

@@ -32,12 +32,12 @@ const drawerWidth = 272;
 
 const navigation = [
   { path: "/", label: "الرئيسية", icon: <HomeOutlinedIcon />, exact: true },
-  { path: "/graph", label: "خريطة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
+  { path: "/graph", label: "شبكة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
   { path: "/analytics/narrators", label: "إحصائيات الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
   { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/chapters", label: "الأبواب", icon: <MenuBookOutlinedIcon /> },
-  { path: "/methodology", label: "كيف بُنيت الخريطة؟", icon: <InfoOutlinedIcon /> },
+  { path: "/methodology", label: "عن المشروع", icon: <InfoOutlinedIcon /> },
   { path: "/dashboard", label: "لوحة التحكم", icon: <DashboardOutlinedIcon />, adminOnly: true, },
   {
     path: "/data",
