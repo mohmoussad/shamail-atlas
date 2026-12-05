@@ -266,14 +266,19 @@ export function GraphPage() {
         instance.on("zoom pan", () => setAnchor(null));
         instance.on("tap", "node, edge", (event) => {
           const id = event.target.id() as string;
+          const selected =
+            visible.nodes.find((n) => n.id === id) ??
+            visible.edges.find((e) => e.id === id) ??
+            null;
+          if (!selected || selected.type === "prophet") {
+            setSelection(null);
+            setAnchor(null);
+            return;
+          }
           const rect = host.current?.getBoundingClientRect();
           if (!rect) return;
           const point = event.renderedPosition;
-          setSelection(
-            visible.nodes.find((n) => n.id === id) ??
-              visible.edges.find((e) => e.id === id) ??
-              null,
-          );
+          setSelection(selected);
           setAnchor({ left: rect.left + point.x, top: rect.top + point.y });
         });
         instance.on("tap", (event) => {
@@ -580,9 +585,7 @@ export function GraphPage() {
             {"narratorId" in selection ? (
               <>
                 <Typography>
-                  {selection.type === "prophet"
-                    ? "موضوع الوصف أو مصدر القول المنسوب إليه"
-                    : `التصنيف: ${GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}`}
+                  التصنيف: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
                 </Typography>
                 {selection.narratorId && (
                   <>
