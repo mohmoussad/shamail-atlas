@@ -187,10 +187,11 @@
   },
   {
     "chapterId": "ch002",
-    "distinctHadithCount": 2,
-    "isnadPathCount": 2,
+    "distinctHadithCount": 5,
+    "isnadPathCount": 5,
     "narratorIds": [
       "n004",
+      "n008",
       "n062",
       "n063",
       "n064",
@@ -198,29 +199,62 @@
       "n068",
       "n069",
       "n070",
-      "n071"
+      "n071",
+      "n076",
+      "n077",
+      "n078",
+      "n079",
+      "n080",
+      "n081",
+      "n082",
+      "n083",
+      "n084",
+      "n085",
+      "n086",
+      "n087",
+      "n088"
     ],
     "companionIds": [
       "n064",
-      "n071"
+      "n071",
+      "n080",
+      "n084",
+      "n088"
     ],
     "edgeIds": [
       "edge:15:virtual:prophet4:n064",
       "edge:15:virtual:prophet4:n071",
+      "edge:15:virtual:prophet4:n080",
+      "edge:15:virtual:prophet4:n088",
       "edge:4:n0624:n004",
       "edge:4:n0634:n062",
       "edge:4:n0644:n063",
       "edge:4:n0684:n067",
       "edge:4:n0694:n068",
       "edge:4:n0704:n069",
-      "edge:4:n0714:n070"
+      "edge:4:n0714:n070",
+      "edge:4:n0774:n076",
+      "edge:4:n0784:n077",
+      "edge:4:n0794:n078",
+      "edge:4:n0804:n079",
+      "edge:4:n0814:n008",
+      "edge:4:n0824:n081",
+      "edge:4:n0834:n082",
+      "edge:4:n0844:n083",
+      "edge:4:n0864:n085",
+      "edge:4:n0874:n086",
+      "edge:4:n0884:n087"
     ],
     "pathIds": [
       "h015:h015-i01",
-      "h017:h017-i01"
+      "h017:h017-i01",
+      "h020:h020-i01",
+      "h021:h021-i01",
+      "h022:h022-i01"
     ],
     "frequentNarratorIds": [
       "n004",
+      "n008",
       "n062",
       "n063",
       "n064",
@@ -233,13 +267,14 @@
     "frequentEdgeIds": [
       "edge:15:virtual:prophet4:n064",
       "edge:15:virtual:prophet4:n071",
+      "edge:15:virtual:prophet4:n080",
+      "edge:15:virtual:prophet4:n088",
       "edge:4:n0624:n004",
       "edge:4:n0634:n062",
       "edge:4:n0644:n063",
       "edge:4:n0684:n067",
       "edge:4:n0694:n068",
-      "edge:4:n0704:n069",
-      "edge:4:n0714:n070"
+      "edge:4:n0704:n069"
     ]
   }
 ]

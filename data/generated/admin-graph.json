@@ -1,5 +1,5 @@
 {
-  "sourceHash": "sha256:9f28d92443936acd865f9a5401133c4a7189d74679e5acb3fcfca6288f26b94c",
+  "sourceHash": "sha256:deb601940e1a89f77f7819daa3e5f7039012944424d4406a4c8f11bf7be3e36d",
   "graph": {
     "version": 2,
     "nodes": [
@@ -79,9 +79,9 @@
         "label": "محمد بن بشار",
         "type": "narrator",
         "generation": "later",
-        "distinctHadithCount": 3,
-        "isnadPathCount": 3,
-        "occurrenceCount": 3
+        "distinctHadithCount": 4,
+        "isnadPathCount": 4,
+        "occurrenceCount": 4
       },
       {
         "id": "n009",
@@ -754,14 +754,144 @@
         "occurrenceCount": 1
       },
       {
+        "id": "n076",
+        "narratorId": "n076",
+        "label": "أبو عمار",
+        "type": "narrator",
+        "generation": "later",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n077",
+        "narratorId": "n077",
+        "label": "علي بن حسين ابن واقد",
+        "type": "narrator",
+        "generation": "later",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n078",
+        "narratorId": "n078",
+        "label": "الحسين بن واقد المروزي",
+        "type": "narrator",
+        "generation": "tabi_al_tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n079",
+        "narratorId": "n079",
+        "label": "عبد الله بن بريدة",
+        "type": "narrator",
+        "generation": "tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n080",
+        "narratorId": "n080",
+        "label": "بريدة",
+        "type": "narrator",
+        "generation": "companion",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n081",
+        "narratorId": "n081",
+        "label": "بشر بن الوضاح",
+        "type": "narrator",
+        "generation": "later",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n082",
+        "narratorId": "n082",
+        "label": "أبو عقيل الدورقي",
+        "type": "narrator",
+        "generation": "tabi_al_tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n083",
+        "narratorId": "n083",
+        "label": "أبو نضرة",
+        "type": "narrator",
+        "generation": "tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n084",
+        "narratorId": "n084",
+        "label": "أبو سعيد الخدري",
+        "type": "narrator",
+        "generation": "companion",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n085",
+        "narratorId": "n085",
+        "label": "أحمد بن المقدام",
+        "type": "narrator",
+        "generation": "later",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n086",
+        "narratorId": "n086",
+        "label": "حماد بن زيد",
+        "type": "narrator",
+        "generation": "tabi_al_tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n087",
+        "narratorId": "n087",
+        "label": "عاصم الأحول",
+        "type": "narrator",
+        "generation": "tabii",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "n088",
+        "narratorId": "n088",
+        "label": "عبد الله بن سرجس",
+        "type": "narrator",
+        "generation": "companion",
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
         "id": "virtual:prophet",
         "narratorId": null,
         "label": "النبي ﷺ",
         "type": "prophet",
         "generation": null,
-        "distinctHadithCount": 18,
-        "isnadPathCount": 21,
-        "occurrenceCount": 21
+        "distinctHadithCount": 20,
+        "isnadPathCount": 23,
+        "occurrenceCount": 23
       }
     ],
     "edges": [
@@ -820,6 +950,36 @@
         ],
         "hadithIds": [
           "h019"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:15:virtual:prophet4:n080",
+        "source": "virtual:prophet",
+        "target": "n080",
+        "type": "transmission",
+        "pathIds": [
+          "h020:h020-i01"
+        ],
+        "hadithIds": [
+          "h020"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:15:virtual:prophet4:n088",
+        "source": "virtual:prophet",
+        "target": "n088",
+        "type": "transmission",
+        "pathIds": [
+          "h022:h022-i01"
+        ],
+        "hadithIds": [
+          "h022"
         ],
         "distinctHadithCount": 1,
         "isnadPathCount": 1,
@@ -1948,6 +2108,171 @@
         "occurrenceCount": 1
       },
       {
+        "id": "edge:4:n0774:n076",
+        "source": "n077",
+        "target": "n076",
+        "type": "transmission",
+        "pathIds": [
+          "h020:h020-i01"
+        ],
+        "hadithIds": [
+          "h020"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0784:n077",
+        "source": "n078",
+        "target": "n077",
+        "type": "transmission",
+        "pathIds": [
+          "h020:h020-i01"
+        ],
+        "hadithIds": [
+          "h020"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0794:n078",
+        "source": "n079",
+        "target": "n078",
+        "type": "transmission",
+        "pathIds": [
+          "h020:h020-i01"
+        ],
+        "hadithIds": [
+          "h020"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0804:n079",
+        "source": "n080",
+        "target": "n079",
+        "type": "transmission",
+        "pathIds": [
+          "h020:h020-i01"
+        ],
+        "hadithIds": [
+          "h020"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0814:n008",
+        "source": "n081",
+        "target": "n008",
+        "type": "transmission",
+        "pathIds": [
+          "h021:h021-i01"
+        ],
+        "hadithIds": [
+          "h021"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0824:n081",
+        "source": "n082",
+        "target": "n081",
+        "type": "transmission",
+        "pathIds": [
+          "h021:h021-i01"
+        ],
+        "hadithIds": [
+          "h021"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0834:n082",
+        "source": "n083",
+        "target": "n082",
+        "type": "transmission",
+        "pathIds": [
+          "h021:h021-i01"
+        ],
+        "hadithIds": [
+          "h021"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0844:n083",
+        "source": "n084",
+        "target": "n083",
+        "type": "transmission",
+        "pathIds": [
+          "h021:h021-i01"
+        ],
+        "hadithIds": [
+          "h021"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0864:n085",
+        "source": "n086",
+        "target": "n085",
+        "type": "transmission",
+        "pathIds": [
+          "h022:h022-i01"
+        ],
+        "hadithIds": [
+          "h022"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0874:n086",
+        "source": "n087",
+        "target": "n086",
+        "type": "transmission",
+        "pathIds": [
+          "h022:h022-i01"
+        ],
+        "hadithIds": [
+          "h022"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "edge:4:n0884:n087",
+        "source": "n088",
+        "target": "n087",
+        "type": "transmission",
+        "pathIds": [
+          "h022:h022-i01"
+        ],
+        "hadithIds": [
+          "h022"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
         "id": "descriptive:n001",
         "source": "virtual:prophet",
         "target": "n001",
@@ -2735,6 +3060,91 @@
           "n075"
         ],
         "originalIsnadText": ""
+      },
+      {
+        "id": "h020:h020-i01",
+        "hadithId": "h020",
+        "isnadId": "h020-i01",
+        "chapterId": "ch002",
+        "nodeIds": [
+          "virtual:prophet",
+          "n080",
+          "n079",
+          "n078",
+          "n077",
+          "n076"
+        ],
+        "edgeIds": [
+          "edge:15:virtual:prophet4:n080",
+          "edge:4:n0804:n079",
+          "edge:4:n0794:n078",
+          "edge:4:n0784:n077",
+          "edge:4:n0774:n076"
+        ],
+        "termination": "prophet",
+        "writtenNarratorIds": [
+          "n076",
+          "n077",
+          "n078",
+          "n079",
+          "n080"
+        ],
+        "originalIsnadText": ""
+      },
+      {
+        "id": "h021:h021-i01",
+        "hadithId": "h021",
+        "isnadId": "h021-i01",
+        "chapterId": "ch002",
+        "nodeIds": [
+          "n084",
+          "n083",
+          "n082",
+          "n081",
+          "n008"
+        ],
+        "edgeIds": [
+          "edge:4:n0844:n083",
+          "edge:4:n0834:n082",
+          "edge:4:n0824:n081",
+          "edge:4:n0814:n008"
+        ],
+        "termination": "unknown",
+        "writtenNarratorIds": [
+          "n008",
+          "n081",
+          "n082",
+          "n083",
+          "n084"
+        ],
+        "originalIsnadText": ""
+      },
+      {
+        "id": "h022:h022-i01",
+        "hadithId": "h022",
+        "isnadId": "h022-i01",
+        "chapterId": "ch002",
+        "nodeIds": [
+          "virtual:prophet",
+          "n088",
+          "n087",
+          "n086",
+          "n085"
+        ],
+        "edgeIds": [
+          "edge:15:virtual:prophet4:n088",
+          "edge:4:n0884:n087",
+          "edge:4:n0874:n086",
+          "edge:4:n0864:n085"
+        ],
+        "termination": "prophet",
+        "writtenNarratorIds": [
+          "n085",
+          "n086",
+          "n087",
+          "n088"
+        ],
+        "originalIsnadText": ""
       }
     ],
     "hadithToPaths": {
@@ -2798,6 +3208,15 @@
       ],
       "h019": [
         "h019:h019-i01"
+      ],
+      "h020": [
+        "h020:h020-i01"
+      ],
+      "h021": [
+        "h021:h021-i01"
+      ],
+      "h022": [
+        "h022:h022-i01"
       ]
     },
     "narratorToPaths": {
@@ -2847,7 +3266,8 @@
       "n008": [
         "h003:h003-i01",
         "h013:h013-i01",
-        "h019:h019-i01"
+        "h019:h019-i01",
+        "h021:h021-i01"
       ],
       "n015": [
         "h004:h004-i01"
@@ -3065,6 +3485,45 @@
       ],
       "n072": [
         "h019:h019-i01"
+      ],
+      "n080": [
+        "h020:h020-i01"
+      ],
+      "n079": [
+        "h020:h020-i01"
+      ],
+      "n078": [
+        "h020:h020-i01"
+      ],
+      "n077": [
+        "h020:h020-i01"
+      ],
+      "n076": [
+        "h020:h020-i01"
+      ],
+      "n084": [
+        "h021:h021-i01"
+      ],
+      "n083": [
+        "h021:h021-i01"
+      ],
+      "n082": [
+        "h021:h021-i01"
+      ],
+      "n081": [
+        "h021:h021-i01"
+      ],
+      "n088": [
+        "h022:h022-i01"
+      ],
+      "n087": [
+        "h022:h022-i01"
+      ],
+      "n086": [
+        "h022:h022-i01"
+      ],
+      "n085": [
+        "h022:h022-i01"
       ]
     },
     "chapterToPaths": {
@@ -3093,7 +3552,10 @@
         "h016:h016-i01",
         "h017:h017-i01",
         "h018:h018-i01",
-        "h019:h019-i01"
+        "h019:h019-i01",
+        "h020:h020-i01",
+        "h021:h021-i01",
+        "h022:h022-i01"
       ]
     },
     "warnings": []
@@ -3285,8 +3747,8 @@
         "h012:h012-i01",
         "h015:h015-i01"
       ],
-      "rankByHadith": 2,
-      "rankByPath": 6
+      "rankByHadith": 3,
+      "rankByPath": 7
     },
     {
       "narratorId": "n005",
@@ -3412,13 +3874,14 @@
     },
     {
       "narratorId": "n008",
-      "distinctHadithCount": 3,
-      "isnadPathCount": 3,
-      "occurrenceCount": 3,
+      "distinctHadithCount": 4,
+      "isnadPathCount": 4,
+      "occurrenceCount": 4,
       "hadithIds": [
         "h003",
         "h013",
-        "h019"
+        "h019",
+        "h021"
       ],
       "chapterIds": [
         "ch001",
@@ -3427,7 +3890,8 @@
       "teacherIds": [
         "n009",
         "n052",
-        "n072"
+        "n072",
+        "n081"
       ],
       "studentIds": [],
       "teachers": [
@@ -3451,21 +3915,30 @@
           "distinctHadithCount": 1,
           "isnadPathCount": 1,
           "occurrenceCount": 1
+        },
+        {
+          "edgeId": "edge:4:n0814:n008",
+          "otherNarratorId": "n081",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
         }
       ],
       "students": [],
       "companionIds": [
         "n012",
         "n054",
-        "n075"
+        "n075",
+        "n084"
       ],
       "pathIds": [
         "h003:h003-i01",
         "h013:h013-i01",
-        "h019:h019-i01"
+        "h019:h019-i01",
+        "h021:h021-i01"
       ],
-      "rankByHadith": 3,
-      "rankByPath": 7
+      "rankByHadith": 1,
+      "rankByPath": 2
     },
     {
       "narratorId": "n009",
@@ -3657,8 +4130,8 @@
         "h009:h009-i01",
         "h010:h010-i01"
       ],
-      "rankByHadith": 1,
-      "rankByPath": 2
+      "rankByHadith": 2,
+      "rankByPath": 3
     },
     {
       "narratorId": "n012",
@@ -4333,7 +4806,7 @@
         "h018:h018-i01"
       ],
       "rankByHadith": 14,
-      "rankByPath": 3
+      "rankByPath": 4
     },
     {
       "narratorId": "n027",
@@ -4382,7 +4855,7 @@
         "h018:h018-i01"
       ],
       "rankByHadith": 15,
-      "rankByPath": 4
+      "rankByPath": 5
     },
     {
       "narratorId": "n028",
@@ -4431,7 +4904,7 @@
         "h018:h018-i01"
       ],
       "rankByHadith": 16,
-      "rankByPath": 5
+      "rankByPath": 6
     },
     {
       "narratorId": "n029",
@@ -6403,6 +6876,528 @@
       ],
       "rankByHadith": 75,
       "rankByPath": 75
+    },
+    {
+      "narratorId": "n076",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h020"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n077"
+      ],
+      "studentIds": [],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0774:n076",
+          "otherNarratorId": "n077",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [],
+      "companionIds": [
+        "n080"
+      ],
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "rankByHadith": 76,
+      "rankByPath": 76
+    },
+    {
+      "narratorId": "n077",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h020"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n078"
+      ],
+      "studentIds": [
+        "n076"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0784:n077",
+          "otherNarratorId": "n078",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0774:n076",
+          "otherNarratorId": "n076",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n080"
+      ],
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "rankByHadith": 77,
+      "rankByPath": 77
+    },
+    {
+      "narratorId": "n078",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h020"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n079"
+      ],
+      "studentIds": [
+        "n077"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0794:n078",
+          "otherNarratorId": "n079",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0784:n077",
+          "otherNarratorId": "n077",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n080"
+      ],
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "rankByHadith": 78,
+      "rankByPath": 78
+    },
+    {
+      "narratorId": "n079",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h020"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n080"
+      ],
+      "studentIds": [
+        "n078"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0804:n079",
+          "otherNarratorId": "n080",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0794:n078",
+          "otherNarratorId": "n078",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n080"
+      ],
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "rankByHadith": 79,
+      "rankByPath": 79
+    },
+    {
+      "narratorId": "n080",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h020"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [],
+      "studentIds": [
+        "n079"
+      ],
+      "teachers": [],
+      "students": [
+        {
+          "edgeId": "edge:4:n0804:n079",
+          "otherNarratorId": "n079",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n080"
+      ],
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "rankByHadith": 80,
+      "rankByPath": 80
+    },
+    {
+      "narratorId": "n081",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h021"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n082"
+      ],
+      "studentIds": [
+        "n008"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0824:n081",
+          "otherNarratorId": "n082",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0814:n008",
+          "otherNarratorId": "n008",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n084"
+      ],
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "rankByHadith": 81,
+      "rankByPath": 81
+    },
+    {
+      "narratorId": "n082",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h021"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n083"
+      ],
+      "studentIds": [
+        "n081"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0834:n082",
+          "otherNarratorId": "n083",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0824:n081",
+          "otherNarratorId": "n081",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n084"
+      ],
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "rankByHadith": 82,
+      "rankByPath": 82
+    },
+    {
+      "narratorId": "n083",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h021"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n084"
+      ],
+      "studentIds": [
+        "n082"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0844:n083",
+          "otherNarratorId": "n084",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0834:n082",
+          "otherNarratorId": "n082",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n084"
+      ],
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "rankByHadith": 83,
+      "rankByPath": 83
+    },
+    {
+      "narratorId": "n084",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h021"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [],
+      "studentIds": [
+        "n083"
+      ],
+      "teachers": [],
+      "students": [
+        {
+          "edgeId": "edge:4:n0844:n083",
+          "otherNarratorId": "n083",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n084"
+      ],
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "rankByHadith": 84,
+      "rankByPath": 84
+    },
+    {
+      "narratorId": "n085",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h022"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n086"
+      ],
+      "studentIds": [],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0864:n085",
+          "otherNarratorId": "n086",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [],
+      "companionIds": [
+        "n088"
+      ],
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "rankByHadith": 85,
+      "rankByPath": 85
+    },
+    {
+      "narratorId": "n086",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h022"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n087"
+      ],
+      "studentIds": [
+        "n085"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0874:n086",
+          "otherNarratorId": "n087",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0864:n085",
+          "otherNarratorId": "n085",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n088"
+      ],
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "rankByHadith": 86,
+      "rankByPath": 86
+    },
+    {
+      "narratorId": "n087",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h022"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [
+        "n088"
+      ],
+      "studentIds": [
+        "n086"
+      ],
+      "teachers": [
+        {
+          "edgeId": "edge:4:n0884:n087",
+          "otherNarratorId": "n088",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "students": [
+        {
+          "edgeId": "edge:4:n0874:n086",
+          "otherNarratorId": "n086",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n088"
+      ],
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "rankByHadith": 87,
+      "rankByPath": 87
+    },
+    {
+      "narratorId": "n088",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1,
+      "hadithIds": [
+        "h022"
+      ],
+      "chapterIds": [
+        "ch002"
+      ],
+      "teacherIds": [],
+      "studentIds": [
+        "n087"
+      ],
+      "teachers": [],
+      "students": [
+        {
+          "edgeId": "edge:4:n0884:n087",
+          "otherNarratorId": "n087",
+          "distinctHadithCount": 1,
+          "isnadPathCount": 1,
+          "occurrenceCount": 1
+        }
+      ],
+      "companionIds": [
+        "n088"
+      ],
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "rankByHadith": 88,
+      "rankByPath": 88
     }
   ],
   "chapters": [
@@ -6594,8 +7589,8 @@
     },
     {
       "chapterId": "ch002",
-      "distinctHadithCount": 5,
-      "isnadPathCount": 5,
+      "distinctHadithCount": 8,
+      "isnadPathCount": 8,
       "narratorIds": [
         "n004",
         "n008",
@@ -6620,19 +7615,37 @@
         "n072",
         "n073",
         "n074",
-        "n075"
+        "n075",
+        "n076",
+        "n077",
+        "n078",
+        "n079",
+        "n080",
+        "n081",
+        "n082",
+        "n083",
+        "n084",
+        "n085",
+        "n086",
+        "n087",
+        "n088"
       ],
       "companionIds": [
         "n021",
         "n037",
         "n064",
         "n071",
-        "n075"
+        "n075",
+        "n080",
+        "n084",
+        "n088"
       ],
       "edgeIds": [
         "edge:15:virtual:prophet4:n064",
         "edge:15:virtual:prophet4:n071",
         "edge:15:virtual:prophet4:n075",
+        "edge:15:virtual:prophet4:n080",
+        "edge:15:virtual:prophet4:n088",
         "edge:4:n0214:n028",
         "edge:4:n0244:n023",
         "edge:4:n0264:n024",
@@ -6651,18 +7664,32 @@
         "edge:4:n0724:n008",
         "edge:4:n0734:n072",
         "edge:4:n0744:n073",
-        "edge:4:n0754:n074"
+        "edge:4:n0754:n074",
+        "edge:4:n0774:n076",
+        "edge:4:n0784:n077",
+        "edge:4:n0794:n078",
+        "edge:4:n0804:n079",
+        "edge:4:n0814:n008",
+        "edge:4:n0824:n081",
+        "edge:4:n0834:n082",
+        "edge:4:n0844:n083",
+        "edge:4:n0864:n085",
+        "edge:4:n0874:n086",
+        "edge:4:n0884:n087"
       ],
       "pathIds": [
         "h015:h015-i01",
         "h016:h016-i01",
         "h017:h017-i01",
         "h018:h018-i01",
-        "h019:h019-i01"
+        "h019:h019-i01",
+        "h020:h020-i01",
+        "h021:h021-i01",
+        "h022:h022-i01"
       ],
       "frequentNarratorIds": [
-        "n004",
         "n008",
+        "n004",
         "n021",
         "n023",
         "n024",
@@ -6676,24 +7703,24 @@
         "edge:15:virtual:prophet4:n064",
         "edge:15:virtual:prophet4:n071",
         "edge:15:virtual:prophet4:n075",
+        "edge:15:virtual:prophet4:n080",
+        "edge:15:virtual:prophet4:n088",
         "edge:4:n0214:n028",
         "edge:4:n0244:n023",
         "edge:4:n0264:n024",
         "edge:4:n0274:n026",
-        "edge:4:n0284:n027",
-        "edge:4:n0364:n066",
-        "edge:4:n0374:n036"
+        "edge:4:n0284:n027"
       ]
     }
   ],
   "summary": {
-    "totalNodes": 76,
-    "totalEdges": 77,
-    "totalPaths": 23,
-    "representedNarrators": 75,
-    "representedCompanions": 13,
+    "totalNodes": 89,
+    "totalEdges": 90,
+    "totalPaths": 26,
+    "representedNarrators": 88,
+    "representedCompanions": 16,
     "hadithsWithMultiplePaths": 3,
-    "averageIsnadLength": 5,
+    "averageIsnadLength": 4.961538461538462,
     "minimumIsnadLength": 4,
     "maximumIsnadLength": 7
   }

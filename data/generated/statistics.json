@@ -1,27 +1,54 @@
 {
   "graph": {
-    "totalNodes": 70,
-    "totalEdges": 69,
-    "totalPaths": 20,
-    "representedNarrators": 69,
-    "representedCompanions": 12,
+    "totalNodes": 83,
+    "totalEdges": 82,
+    "totalPaths": 23,
+    "representedNarrators": 82,
+    "representedCompanions": 15,
     "hadithsWithMultiplePaths": 3,
-    "averageIsnadLength": 5,
+    "averageIsnadLength": 4.956521739130435,
     "minimumIsnadLength": 4,
     "maximumIsnadLength": 7
   },
   "totals": {
-    "hadiths": 16,
-    "narrators": 75,
+    "hadiths": 19,
+    "narrators": 88,
     "chapters": 2,
-    "isnads": 20
+    "isnads": 23
   },
   "statusCounts": {
     "draft": 0,
     "reviewed": 0,
-    "verified": 16
+    "verified": 19
   },
   "recentHadiths": [
+    {
+      "id": "h022",
+      "number": 22,
+      "chapterId": "ch002",
+      "chapterName": "باب ما جاء في خاتم النبوة",
+      "status": "verified",
+      "textPreview": "عن عبد الله بن سرجس، رضي الله عنه، قال: أتيت رسول الله، صلى الله عليه وسلم، وهو في ناس من أصحابه، فدرت هكذا من خلفه، فعر…",
+      "isnadCount": 1
+    },
+    {
+      "id": "h021",
+      "number": 21,
+      "chapterId": "ch002",
+      "chapterName": "باب ما جاء في خاتم النبوة",
+      "status": "verified",
+      "textPreview": "عن أبي نضرة قال: سألت أبا سعيد الخدري - رضي الله عنه - عن خاتم رسول الله، صلى الله عليه وسلم؟ يعني: خاتم النبوة، فقال: ك…",
+      "isnadCount": 1
+    },
+    {
+      "id": "h020",
+      "number": 20,
+      "chapterId": "ch002",
+      "chapterName": "باب ما جاء في خاتم النبوة",
+      "status": "verified",
+      "textPreview": "حدثنا أبو عمار: الحسين بن حريث الخزاعي، أخبرنا علي بن حسين ابن واقد، حدثنا أبي، حدثنا عبد الله [بن بريدة] قال: سمعت أبي:…",
+      "isnadCount": 1
+    },
     {
       "id": "h017",
       "number": 17,
@@ -48,40 +75,13 @@
       "status": "verified",
       "textPreview": "عن ابن عباس، رضي الله عنهما، قال: كان رسول الله - صلى الله عليه وسلم - أفلج الثنيتين، إذا تكلم رئي كالنور يخرج من بين ثن…",
       "isnadCount": 1
-    },
-    {
-      "id": "h013",
-      "number": 13,
-      "chapterId": "ch001",
-      "chapterName": "باب صفة النبي",
-      "status": "verified",
-      "textPreview": "سمعت أبا الطفيل يقول: رأيت النبي، صلى الله عليه وسلم، وما بقي على وجه الأرض أحد رآه غيري. قلت: صفه لي. قال: كان أبيض، مل…",
-      "isnadCount": 2
-    },
-    {
-      "id": "h012",
-      "number": 12,
-      "chapterId": "ch001",
-      "chapterName": "باب صفة النبي",
-      "status": "verified",
-      "textPreview": "عن جابر بن عبد الله، رضي الله عنه؛ أن رسول الله - صلى الله عليه وسلم - قال: \"عرض علي الأنبياء، فإذا موسى ضرب من الرجال ك…",
-      "isnadCount": 1
-    },
-    {
-      "id": "h011",
-      "number": 11,
-      "chapterId": "ch001",
-      "chapterName": "باب صفة النبي",
-      "status": "verified",
-      "textPreview": "عن أبي هريرة قال: كان رسول الله - صلى الله عليه وسلم - أبيض، كأنما صيغ من فضة، رجل الشعر.",
-      "isnadCount": 1
     }
   ],
   "recentNarrators": [
     {
-      "id": "n075",
-      "name": "أبو زيد",
-      "fullName": "عمرو بن أخطب الأنصاري",
+      "id": "n088",
+      "name": "عبد الله بن سرجس",
+      "fullName": "عبد الله بن سرجس",
       "aliases": [],
       "generation": "companion",
       "tabaqa": null,
@@ -94,9 +94,9 @@
       "notes": ""
     },
     {
-      "id": "n074",
-      "name": "علباء بن أحمر",
-      "fullName": "",
+      "id": "n087",
+      "name": "عاصم الأحول",
+      "fullName": "عاصم بن سليمان الأحول",
       "aliases": [],
       "generation": "tabii",
       "tabaqa": null,
@@ -109,24 +109,9 @@
       "notes": ""
     },
     {
-      "id": "n073",
-      "name": "عزرة بن ثابت",
-      "fullName": "عزرة بن ثابت",
-      "aliases": [],
-      "generation": "tabii",
-      "tabaqa": null,
-      "birthYear": null,
-      "deathYear": null,
-      "birthPlace": null,
-      "residence": [],
-      "biography": "",
-      "references": [],
-      "notes": ""
-    },
-    {
-      "id": "n072",
-      "name": "أبو عاصم",
-      "fullName": "الضحاك بن مخلد الشيباني، المعروف بالنبيل",
+      "id": "n086",
+      "name": "حماد بن زيد",
+      "fullName": "حماد بن زيد",
       "aliases": [],
       "generation": "tabi_al_tabii",
       "tabaqa": null,
@@ -139,9 +124,24 @@
       "notes": ""
     },
     {
-      "id": "n071",
-      "name": "رميثة",
-      "fullName": "رميثة بنت عمرو الأنصارية",
+      "id": "n085",
+      "name": "أحمد بن المقدام",
+      "fullName": "أحمد بن المقدام العجلي، أبو الأشعث",
+      "aliases": [],
+      "generation": "later",
+      "tabaqa": null,
+      "birthYear": null,
+      "deathYear": null,
+      "birthPlace": null,
+      "residence": [],
+      "biography": "",
+      "references": [],
+      "notes": ""
+    },
+    {
+      "id": "n084",
+      "name": "أبو سعيد الخدري",
+      "fullName": "سعد بن مالك بن سنان الخدري",
       "aliases": [],
       "generation": "companion",
       "tabaqa": null,
@@ -154,9 +154,9 @@
       "notes": ""
     },
     {
-      "id": "n070",
-      "name": "عاصم بن عمر بن قتادة",
-      "fullName": "عاصم بن عمر بن قتادة",
+      "id": "n083",
+      "name": "أبو نضرة",
+      "fullName": "المنذر بن مالك بن قطعة العبدي",
       "aliases": [],
       "generation": "tabii",
       "tabaqa": null,

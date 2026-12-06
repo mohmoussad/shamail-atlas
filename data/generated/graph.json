@@ -77,9 +77,9 @@
       "label": "محمد بن بشار",
       "type": "narrator",
       "generation": "later",
-      "distinctHadithCount": 2,
-      "isnadPathCount": 2,
-      "occurrenceCount": 2
+      "distinctHadithCount": 3,
+      "isnadPathCount": 3,
+      "occurrenceCount": 3
     },
     {
       "id": "n009",
@@ -692,14 +692,144 @@
       "occurrenceCount": 1
     },
     {
+      "id": "n076",
+      "narratorId": "n076",
+      "label": "أبو عمار",
+      "type": "narrator",
+      "generation": "later",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n077",
+      "narratorId": "n077",
+      "label": "علي بن حسين ابن واقد",
+      "type": "narrator",
+      "generation": "later",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n078",
+      "narratorId": "n078",
+      "label": "الحسين بن واقد المروزي",
+      "type": "narrator",
+      "generation": "tabi_al_tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n079",
+      "narratorId": "n079",
+      "label": "عبد الله بن بريدة",
+      "type": "narrator",
+      "generation": "tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n080",
+      "narratorId": "n080",
+      "label": "بريدة",
+      "type": "narrator",
+      "generation": "companion",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n081",
+      "narratorId": "n081",
+      "label": "بشر بن الوضاح",
+      "type": "narrator",
+      "generation": "later",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n082",
+      "narratorId": "n082",
+      "label": "أبو عقيل الدورقي",
+      "type": "narrator",
+      "generation": "tabi_al_tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n083",
+      "narratorId": "n083",
+      "label": "أبو نضرة",
+      "type": "narrator",
+      "generation": "tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n084",
+      "narratorId": "n084",
+      "label": "أبو سعيد الخدري",
+      "type": "narrator",
+      "generation": "companion",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n085",
+      "narratorId": "n085",
+      "label": "أحمد بن المقدام",
+      "type": "narrator",
+      "generation": "later",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n086",
+      "narratorId": "n086",
+      "label": "حماد بن زيد",
+      "type": "narrator",
+      "generation": "tabi_al_tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n087",
+      "narratorId": "n087",
+      "label": "عاصم الأحول",
+      "type": "narrator",
+      "generation": "tabii",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "n088",
+      "narratorId": "n088",
+      "label": "عبد الله بن سرجس",
+      "type": "narrator",
+      "generation": "companion",
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
       "id": "virtual:prophet",
       "narratorId": null,
       "label": "النبي ﷺ",
       "type": "prophet",
       "generation": null,
-      "distinctHadithCount": 16,
-      "isnadPathCount": 19,
-      "occurrenceCount": 19
+      "distinctHadithCount": 18,
+      "isnadPathCount": 21,
+      "occurrenceCount": 21
     }
   ],
   "edges": [
@@ -743,6 +873,36 @@
       ],
       "hadithIds": [
         "h017"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:15:virtual:prophet4:n080",
+      "source": "virtual:prophet",
+      "target": "n080",
+      "type": "transmission",
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "hadithIds": [
+        "h020"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:15:virtual:prophet4:n088",
+      "source": "virtual:prophet",
+      "target": "n088",
+      "type": "transmission",
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "hadithIds": [
+        "h022"
       ],
       "distinctHadithCount": 1,
       "isnadPathCount": 1,
@@ -1756,6 +1916,171 @@
       "occurrenceCount": 1
     },
     {
+      "id": "edge:4:n0774:n076",
+      "source": "n077",
+      "target": "n076",
+      "type": "transmission",
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "hadithIds": [
+        "h020"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0784:n077",
+      "source": "n078",
+      "target": "n077",
+      "type": "transmission",
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "hadithIds": [
+        "h020"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0794:n078",
+      "source": "n079",
+      "target": "n078",
+      "type": "transmission",
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "hadithIds": [
+        "h020"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0804:n079",
+      "source": "n080",
+      "target": "n079",
+      "type": "transmission",
+      "pathIds": [
+        "h020:h020-i01"
+      ],
+      "hadithIds": [
+        "h020"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0814:n008",
+      "source": "n081",
+      "target": "n008",
+      "type": "transmission",
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "hadithIds": [
+        "h021"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0824:n081",
+      "source": "n082",
+      "target": "n081",
+      "type": "transmission",
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "hadithIds": [
+        "h021"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0834:n082",
+      "source": "n083",
+      "target": "n082",
+      "type": "transmission",
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "hadithIds": [
+        "h021"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0844:n083",
+      "source": "n084",
+      "target": "n083",
+      "type": "transmission",
+      "pathIds": [
+        "h021:h021-i01"
+      ],
+      "hadithIds": [
+        "h021"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0864:n085",
+      "source": "n086",
+      "target": "n085",
+      "type": "transmission",
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "hadithIds": [
+        "h022"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0874:n086",
+      "source": "n087",
+      "target": "n086",
+      "type": "transmission",
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "hadithIds": [
+        "h022"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
+      "id": "edge:4:n0884:n087",
+      "source": "n088",
+      "target": "n087",
+      "type": "transmission",
+      "pathIds": [
+        "h022:h022-i01"
+      ],
+      "hadithIds": [
+        "h022"
+      ],
+      "distinctHadithCount": 1,
+      "isnadPathCount": 1,
+      "occurrenceCount": 1
+    },
+    {
       "id": "descriptive:n001",
       "source": "virtual:prophet",
       "target": "n001",
@@ -2455,6 +2780,91 @@
         "n071"
       ],
       "originalIsnadText": ""
+    },
+    {
+      "id": "h020:h020-i01",
+      "hadithId": "h020",
+      "isnadId": "h020-i01",
+      "chapterId": "ch002",
+      "nodeIds": [
+        "virtual:prophet",
+        "n080",
+        "n079",
+        "n078",
+        "n077",
+        "n076"
+      ],
+      "edgeIds": [
+        "edge:15:virtual:prophet4:n080",
+        "edge:4:n0804:n079",
+        "edge:4:n0794:n078",
+        "edge:4:n0784:n077",
+        "edge:4:n0774:n076"
+      ],
+      "termination": "prophet",
+      "writtenNarratorIds": [
+        "n076",
+        "n077",
+        "n078",
+        "n079",
+        "n080"
+      ],
+      "originalIsnadText": ""
+    },
+    {
+      "id": "h021:h021-i01",
+      "hadithId": "h021",
+      "isnadId": "h021-i01",
+      "chapterId": "ch002",
+      "nodeIds": [
+        "n084",
+        "n083",
+        "n082",
+        "n081",
+        "n008"
+      ],
+      "edgeIds": [
+        "edge:4:n0844:n083",
+        "edge:4:n0834:n082",
+        "edge:4:n0824:n081",
+        "edge:4:n0814:n008"
+      ],
+      "termination": "unknown",
+      "writtenNarratorIds": [
+        "n008",
+        "n081",
+        "n082",
+        "n083",
+        "n084"
+      ],
+      "originalIsnadText": ""
+    },
+    {
+      "id": "h022:h022-i01",
+      "hadithId": "h022",
+      "isnadId": "h022-i01",
+      "chapterId": "ch002",
+      "nodeIds": [
+        "virtual:prophet",
+        "n088",
+        "n087",
+        "n086",
+        "n085"
+      ],
+      "edgeIds": [
+        "edge:15:virtual:prophet4:n088",
+        "edge:4:n0884:n087",
+        "edge:4:n0874:n086",
+        "edge:4:n0864:n085"
+      ],
+      "termination": "prophet",
+      "writtenNarratorIds": [
+        "n085",
+        "n086",
+        "n087",
+        "n088"
+      ],
+      "originalIsnadText": ""
     }
   ],
   "hadithToPaths": {
@@ -2509,6 +2919,15 @@
     ],
     "h017": [
       "h017:h017-i01"
+    ],
+    "h020": [
+      "h020:h020-i01"
+    ],
+    "h021": [
+      "h021:h021-i01"
+    ],
+    "h022": [
+      "h022:h022-i01"
     ]
   },
   "narratorToPaths": {
@@ -2557,7 +2976,8 @@
     ],
     "n008": [
       "h003:h003-i01",
-      "h013:h013-i01"
+      "h013:h013-i01",
+      "h021:h021-i01"
     ],
     "n015": [
       "h004:h004-i01"
@@ -2749,6 +3169,45 @@
     ],
     "n067": [
       "h017:h017-i01"
+    ],
+    "n080": [
+      "h020:h020-i01"
+    ],
+    "n079": [
+      "h020:h020-i01"
+    ],
+    "n078": [
+      "h020:h020-i01"
+    ],
+    "n077": [
+      "h020:h020-i01"
+    ],
+    "n076": [
+      "h020:h020-i01"
+    ],
+    "n084": [
+      "h021:h021-i01"
+    ],
+    "n083": [
+      "h021:h021-i01"
+    ],
+    "n082": [
+      "h021:h021-i01"
+    ],
+    "n081": [
+      "h021:h021-i01"
+    ],
+    "n088": [
+      "h022:h022-i01"
+    ],
+    "n087": [
+      "h022:h022-i01"
+    ],
+    "n086": [
+      "h022:h022-i01"
+    ],
+    "n085": [
+      "h022:h022-i01"
     ]
   },
   "chapterToPaths": {
@@ -2774,7 +3233,10 @@
     ],
     "ch002": [
       "h015:h015-i01",
-      "h017:h017-i01"
+      "h017:h017-i01",
+      "h020:h020-i01",
+      "h021:h021-i01",
+      "h022:h022-i01"
     ]
   },
   "warnings": []
