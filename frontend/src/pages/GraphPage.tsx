@@ -584,18 +584,18 @@ export function GraphPage() {
             </Stack>
             {"narratorId" in selection ? (
               <>
-                <Typography>
-                  التصنيف: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
+                <Typography dir="rtl">
+                {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
                 </Typography>
                 {selection.narratorId && (
                   <>
-                    <Typography>
-                      الأحاديث: {selection.distinctHadithCount} · الطرق:{" "}
-                      {selection.isnadPathCount} · مرات الورود:{" "}
+                    <Typography dir="rtl">
+                      <strong>الأحاديث</strong>: {selection.distinctHadithCount} · <strong>الطرق</strong>:{" "}
+                      {selection.isnadPathCount} · <strong>مرات الورود</strong>:{" "}
                       {selection.occurrenceCount}
                     </Typography>
-                    <Typography>
-                      الشيوخ المباشرون:{" "}
+                    <Typography dir="rtl">
+                      <strong>الشيوخ المباشرون</strong>:{" "}
                       {visible.edges
                         .filter(
                           (edge) =>
@@ -606,8 +606,8 @@ export function GraphPage() {
                         .map((edge) => label(edge.source))
                         .join("، ") || "لا يوجد"}
                     </Typography>
-                    <Typography>
-                      التلاميذ المباشرون:{" "}
+                    <Typography dir="rtl">
+                      <strong>التلاميذ المباشرون</strong>:{" "}
                       {visible.edges
                         .filter(
                           (edge) =>
