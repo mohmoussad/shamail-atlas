@@ -15,14 +15,14 @@ import {
 } from "@mui/material";
 import { Link, useSearchParams } from "react-router-dom";
 import type { GraphData, GraphEdge, GraphNode } from "@shamail/shared";
-import type { Core, LayoutOptions } from "cytoscape";
+import type { Core, LayoutOptions, NodeSingular } from "cytoscape";
 import { GENERATION_LABELS, matchesArabicQuery } from "@shamail/shared";
 import { useAppMode } from "../data/context";
 
 type Bundle = { graph: GraphData | null; stale?: boolean };
 type Mode = "all" | "companion" | "narrator" | "hadith" | "chapter" | "routes";
 const modes: Record<Mode, string> = {
-  all: "شبكة الأسانيد الكاملة",
+  all: "خريطة الأسانيد الكاملة",
   companion: "أسانيد الصحابي",
   narrator: "شبكة الراوي",
   hadith: "أسانيد الحديث",
@@ -30,6 +30,40 @@ const modes: Record<Mode, string> = {
   routes: "أبرز طرق الرواية",
 };
 const dataUrl = `${import.meta.env.BASE_URL}data/graph.json`;
+
+function balanceLayers(instance: Core) {
+  const rows: NodeSingular[][] = [];
+  const nodes = instance.nodes().toArray().sort((a, b) => a.position("y") - b.position("y"));
+  if (!nodes.length) return;
+  const prophet = instance.getElementById("virtual:prophet");
+  const bounds = instance.nodes().boundingBox();
+  const centerX = prophet.nonempty()
+    ? prophet.position("x")
+    : (bounds.x1 + bounds.x2) / 2;
+  for (const node of nodes) {
+    const row = rows.find(
+      (group) => Math.abs(group[0].position("y") - node.position("y")) < 45,
+    );
+    if (row) row.push(node);
+    else rows.push([node]);
+  }
+  instance.batch(() => {
+    for (const row of rows) {
+      const left = Math.min(...row.map((node) => node.position("x")));
+      const right = Math.max(...row.map((node) => node.position("x")));
+      const offset = Math.max(
+        -80,
+        Math.min(80, (centerX - (left + right) / 2) * 0.5),
+      );
+      for (const node of row) node.position("x", node.position("x") + offset);
+    }
+  });
+}
+
+function fitGraph(instance: Core) {
+  instance.resize();
+  instance.fit(undefined, 55);
+}
 
 export function GraphPage() {
   const appMode = useAppMode();
@@ -245,7 +279,7 @@ export function GraphPage() {
           ],
           layout: {
             name: "elk",
-            fit: true,
+            fit: false,
             padding: 55,
             elk: {
               algorithm: "layered",
@@ -257,11 +291,8 @@ export function GraphPage() {
           } as LayoutOptions,
         });
         instance.on("layoutstop", () => {
-          if (instance.zoom() > 1.2) instance.zoom(1.2);
-          if (instance.zoom() < 0.8) {
-            instance.zoom(0.8);
-            instance.center();
-          }
+          balanceLayers(instance);
+          fitGraph(instance);
         });
         instance.on("zoom pan", () => setAnchor(null));
         instance.on("tap", "node, edge", (event) => {
@@ -458,7 +489,7 @@ export function GraphPage() {
         <Button onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}>
           تصغير
         </Button>
-        <Button onClick={() => cy.current?.fit()}>ملاءمة</Button>
+        <Button onClick={() => cy.current && fitGraph(cy.current)}>ملاءمة</Button>
       </Stack>
       <Box
         ref={host}
