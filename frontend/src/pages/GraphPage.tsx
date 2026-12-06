@@ -504,24 +504,6 @@ export function GraphPage() {
       {!paths.length && (
         <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
       )}
-      <Stack direction="row" spacing={1}>
-        <Button
-          onClick={() => {
-            if (cy.current) {
-              const anchor = document.createElement("a");
-              anchor.href = cy.current.png({
-                output: "base64uri",
-                full: false,
-              });
-              anchor.download = "isnad-graph.png";
-              anchor.click();
-            }
-          }}
-        >
-          تصدير PNG
-        </Button>
-        <Button onClick={exportJson}>تصدير JSON</Button>
-      </Stack>
       <FormControl size="small">
         <InputLabel>الطريق الأصلي</InputLabel>
         <Select
