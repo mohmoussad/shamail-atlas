@@ -7,7 +7,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const contents = [
-  { icon: <AccountTreeOutlinedIcon />, title: "شبكة الأسانيد", text: "تتبّع مسارات الرواية عبر طبقات الرواة، بدءًا من الإمام الترمذي وصولًا إلى النبي ﷺ." },
+  { icon: <AccountTreeOutlinedIcon />, title: "خريطة الأسانيد", text: "تتبّع مسارات الرواية عبر طبقات الرواة، بدءًا من الإمام الترمذي وصولًا إلى النبي ﷺ." },
   { icon: <PeopleOutlineIcon />, title: "الرواة", text: "تعرّف على رواة الشمائل، وطبقاتهم، وصلاتهم، ومدى ورودهم في أسانيد الكتاب." },
   { icon: <MenuBookOutlinedIcon />, title: "الأحاديث", text: "تصفّح أحاديث الكتاب مرتبة على أبوابها، واطّلع على أسانيد كل حديث وطرقه المختلفة." },
 ];
@@ -24,7 +24,7 @@ export function HomePage() {
         رحلة في أسانيد كتاب الشمائل المحمدية للإمام الترمذي، نستكشف فيها رواته، ونتأمل ما بينها من اشتراك وتفرّع، من خلال خرائط تفاعلية وإحصاءات مستمدة من أسانيد الكتاب.
       </Typography>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 4, alignItems: "flex-start" }}>
-        <Button component={RouterLink} to="/graph" variant="contained" size="large" endIcon={<ArrowBackOutlinedIcon />}>استكشف شبكة الأسانيد</Button>
+        <Button component={RouterLink} to="/graph" variant="contained" size="large" endIcon={<ArrowBackOutlinedIcon />}>استكشف خريطة الأسانيد</Button>
         <Button component={RouterLink} to="/methodology" variant="outlined" size="large">عن المشروع</Button>
       </Stack>
     </Box>

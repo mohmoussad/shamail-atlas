@@ -32,7 +32,7 @@ const drawerWidth = 272;
 
 const navigation = [
   { path: "/", label: "الرئيسية", icon: <HomeOutlinedIcon />, exact: true },
-  { path: "/graph", label: "شبكة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
+  { path: "/graph", label: "خريطة الأسانيد", icon: <AutoStoriesOutlinedIcon /> },
   { path: "/analytics/narrators", label: "إحصائيات الرواة", icon: <PeopleOutlineIcon /> },
   { path: "/hadiths", label: "الأحاديث والأسانيد", icon: <ArticleOutlinedIcon /> },
   { path: "/narrators", label: "الرواة", icon: <PeopleOutlineIcon /> },
