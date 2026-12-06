@@ -7,6 +7,7 @@ import {
   IconButton,
   InputLabel,
   MenuItem,
+  Paper,
   Popover,
   Select,
   Stack,
@@ -14,10 +15,11 @@ import {
   Typography,
 } from "@mui/material";
 import { Link, useSearchParams } from "react-router-dom";
-import type { GraphData, GraphEdge, GraphNode } from "@shamail/shared";
+import type { GraphData, GraphNode } from "@shamail/shared";
 import type { Core, LayoutOptions, NodeSingular } from "cytoscape";
 import { GENERATION_LABELS, matchesArabicQuery } from "@shamail/shared";
 import { useAppMode } from "../data/context";
+import { useHadiths } from "../data/hooks";
 
 type Bundle = { graph: GraphData | null; stale?: boolean };
 type Mode = "all" | "companion" | "narrator" | "hadith" | "chapter" | "routes";
@@ -65,6 +67,27 @@ function fitGraph(instance: Core) {
   instance.fit(undefined, 55);
 }
 
+function sizeLabelsForZoom(instance: Core) {
+  const zoom = instance.zoom();
+  instance.nodes().style({
+    "font-size": Math.max(14, 11 / zoom),
+    "text-max-width": Math.max(125, 62 / zoom),
+    "text-margin-y": Math.max(9, 8 / zoom),
+  });
+}
+
+function highlightHadith(instance: Core, paths: GraphData["paths"], hadithId: string) {
+  instance.elements().removeClass("dim highlight");
+  const selectedPaths = paths.filter((path) => path.hadithId === hadithId);
+  if (!selectedPaths.length) return;
+  instance.elements().addClass("dim");
+  for (const path of selectedPaths) {
+    for (const id of [...path.nodeIds, ...path.edgeIds]) {
+      instance.getElementById(id).removeClass("dim").addClass("highlight");
+    }
+  }
+}
+
 export function GraphPage() {
   const appMode = useAppMode();
   const [params, setParams] = useSearchParams();
@@ -74,19 +97,28 @@ export function GraphPage() {
   const [selectedId, setSelectedId] = useState(params.get("id") || "");
   const [search, setSearch] = useState("");
   const [minimumCount, setMinimumCount] = useState(2);
-  const [metric, setMetric] = useState<
-    "distinctHadithCount" | "isnadPathCount"
-  >("distinctHadithCount");
-  const [pathId, setPathId] = useState("");
-  const [selection, setSelection] = useState<GraphNode | GraphEdge | null>(
-    null,
-  );
+  const metric = "distinctHadithCount";
+  const [hadithSearch, setHadithSearch] = useState("");
+  const [selectedHadithId, setSelectedHadithId] = useState("");
+  const [selection, setSelection] = useState<GraphNode | null>(null);
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(
     null,
   );
   const host = useRef<HTMLDivElement>(null);
   const cy = useRef<Core | null>(null);
   const graph = bundle?.graph;
+  const hadithsQuery = useHadiths();
+  const hadithMatches = useMemo(() => {
+    const query = hadithSearch.trim();
+    if (!query) return [];
+    return (hadithsQuery.data ?? []).filter(
+      (hadith) =>
+        String(hadith.number).includes(query) ||
+        matchesArabicQuery(hadith.text, query),
+    );
+  }, [hadithSearch, hadithsQuery.data]);
+  const selectedHadith = hadithsQuery.data?.find((hadith) => hadith.id === selectedHadithId);
+  const selectedHadithPaths = graph?.paths.filter((path) => path.hadithId === selectedHadithId) ?? [];
   useEffect(() => {
     const url = appMode === "admin" ? "/api/graph" : dataUrl;
     fetch(url)
@@ -285,22 +317,22 @@ export function GraphPage() {
               algorithm: "layered",
               "elk.direction": "DOWN",
               "elk.spacing.nodeNode": "110",
-              "elk.layered.spacing.nodeNodeBetweenLayers": "75",
-              "elk.layered.spacing.edgeNodeBetweenLayers": "45",
+              "elk.layered.spacing.nodeNodeBetweenLayers": "125",
+              "elk.layered.spacing.edgeNodeBetweenLayers": "60",
             },
           } as LayoutOptions,
         });
         instance.on("layoutstop", () => {
           balanceLayers(instance);
           fitGraph(instance);
+          sizeLabelsForZoom(instance);
+          highlightHadith(instance, paths, selectedHadithId);
         });
+        instance.on("zoom", () => sizeLabelsForZoom(instance));
         instance.on("zoom pan", () => setAnchor(null));
-        instance.on("tap", "node, edge", (event) => {
+        instance.on("tap", "node", (event) => {
           const id = event.target.id() as string;
-          const selected =
-            visible.nodes.find((n) => n.id === id) ??
-            visible.edges.find((e) => e.id === id) ??
-            null;
+          const selected = visible.nodes.find((n) => n.id === id) ?? null;
           if (!selected || selected.type === "prophet") {
             setSelection(null);
             setAnchor(null);
@@ -326,14 +358,16 @@ export function GraphPage() {
       cy.current?.destroy();
       cy.current = null;
     };
-  }, [graph, visible, bundle?.stale, metric]);
+  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId]);
   useEffect(() => {
     setSelection(null);
     setAnchor(null);
   }, [mode, selectedId, search, minimumCount]);
   useEffect(() => {
-    if (pathId && !paths.some((path) => path.id === pathId)) setPathId("");
-  }, [pathId, paths]);
+    if (selectedHadithId && !graph?.paths.some((path) => path.hadithId === selectedHadithId)) {
+      setSelectedHadithId("");
+    }
+  }, [selectedHadithId, graph]);
   useEffect(() => {
     if (!anchor) return;
     const closeOutside = (event: MouseEvent) => {
@@ -356,17 +390,8 @@ export function GraphPage() {
   useEffect(() => {
     const instance = cy.current;
     if (!instance) return;
-    instance.elements().removeClass("dim highlight");
-    if (pathId) {
-      const path = graph?.paths.find((p) => p.id === pathId);
-      if (path) {
-        instance.elements().addClass("dim");
-        [...path.nodeIds, ...path.edgeIds].forEach((id) =>
-          instance.getElementById(id).removeClass("dim").addClass("highlight"),
-        );
-      }
-    }
-  }, [pathId, graph, visible]);
+    highlightHadith(instance, paths, selectedHadithId);
+  }, [selectedHadithId, paths, visible]);
   const options =
     mode === "hadith"
       ? Object.keys(graph?.hadithToPaths ?? {})
@@ -381,32 +406,6 @@ export function GraphPage() {
             .map((n) => n.id);
   const label = (id: string) =>
     graph?.nodes.find((n) => n.id === id)?.label ?? id;
-  const exportFile = (name: string, content: string, mime: string) => {
-    const anchor = document.createElement("a");
-    const url = URL.createObjectURL(new Blob([content], { type: mime }));
-    anchor.href = url;
-    anchor.download = name;
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  const exportJson = () =>
-    exportFile(
-      "isnad-graph.json",
-      JSON.stringify(
-        {
-          scope: appMode,
-          mode,
-          selectedId,
-          paths,
-          nodes: visible.nodes,
-          edges: visible.edges,
-        },
-        null,
-        2,
-      ),
-      "application/json",
-    );
-
   
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
   if (!bundle) return <Typography>جار تحميل الخريطة…</Typography>;
@@ -435,7 +434,6 @@ export function GraphPage() {
             onChange={(e) => {
               setMode(e.target.value as Mode);
               setSelectedId("");
-              setPathId("");
               setParams({ mode: e.target.value });
             }}
           >
@@ -504,30 +502,61 @@ export function GraphPage() {
       {!paths.length && (
         <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
       )}
-      <FormControl size="small">
-        <InputLabel>الطريق الأصلي</InputLabel>
-        <Select
-          label="الطريق الأصلي"
-          value={pathId}
-          onChange={(e) => setPathId(e.target.value)}
-        >
-          <MenuItem value="">لا شيء</MenuItem>
-          {paths.map((p) => (
-            <MenuItem key={p.id} value={p.id}>
-              {p.hadithId} — {p.isnadId}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-      {pathId && (
-        <Typography>
-          {graph?.paths.find((p) => p.id === pathId)?.originalIsnadText ||
-            graph?.paths
-              .find((p) => p.id === pathId)
-              ?.writtenNarratorIds.map(label)
-              .join(" ← ")}
-        </Typography>
-      )}
+      <Stack spacing={1.5}>
+        <TextField
+          label="بحث عن حديث"
+          placeholder="ابحث برقم الحديث أو جزء من متنه"
+          value={hadithSearch}
+          onChange={(event) => {
+            setHadithSearch(event.target.value);
+            setSelectedHadithId("");
+          }}
+          fullWidth
+        />
+        {hadithSearch.trim() && !selectedHadithId && (
+          <Paper sx={{ p: 1.5, maxHeight: 240, overflowY: "auto" }}>
+            {hadithsQuery.loading && <Typography>جار تحميل الأحاديث…</Typography>}
+            {Boolean(hadithsQuery.error) && <Alert severity="error">تعذر تحميل الأحاديث.</Alert>}
+            {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && (
+              <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>
+            )}
+            {hadithMatches.map((hadith) => (
+              <Button
+                key={hadith.id}
+                onClick={() => {
+                  setSelectedHadithId(hadith.id);
+                  setMode("hadith");
+                  setSelectedId(hadith.id);
+                  setParams({ mode: "hadith", id: hadith.id });
+                }}
+                sx={{ display: "block", width: "100%", textAlign: "right", whiteSpace: "normal" }}
+              >
+                حديث {hadith.number} — {hadith.text.slice(0, 110)}{hadith.text.length > 110 ? "…" : ""}
+              </Button>
+            ))}
+          </Paper>
+        )}
+        {selectedHadith && (
+          <Stack spacing={1.5}>
+            <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
+              <Typography fontWeight={700}>متن الحديث {selectedHadith.number}</Typography>
+              <Typography sx={{ mt: 0.5 }}>{selectedHadith.text}</Typography>
+            </Paper>
+            <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
+              <Typography variant="h6">أسانيد الحديث</Typography>
+              <Stack spacing={1.5} sx={{ mt: 1 }}>
+              {selectedHadithPaths.map((path, index) => (
+                <Box key={path.id} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 1.5 }}>
+                  <Typography fontWeight={700}>السند {index + 1}</Typography>
+                  <Typography>{path.originalIsnadText || path.writtenNarratorIds.map(label).join(" ← ")}</Typography>
+                </Box>
+              ))}
+              {!selectedHadithPaths.length && <Typography color="text.secondary">لا توجد أسانيد مرسومة لهذا الحديث.</Typography>}
+              </Stack>
+            </Paper>
+          </Stack>
+        )}
+      </Stack>
       <Popover
         open={Boolean(selection && anchor)}
         anchorReference="anchorPosition"
@@ -581,9 +610,7 @@ export function GraphPage() {
               alignItems="flex-start"
             >
               <Typography variant="h6">
-                {"label" in selection
-                  ? selection.label
-                  : `${label(selection.source)} ← ${label(selection.target)}`}
+                {selection.label}
               </Typography>
               <IconButton
                 aria-label="إغلاق التفاصيل"
@@ -595,10 +622,9 @@ export function GraphPage() {
                 ×
               </IconButton>
             </Stack>
-            {"narratorId" in selection ? (
-              <>
+            <>
                 <Typography dir="rtl">
-                {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
+                  {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
                 </Typography>
                 {selection.narratorId && (
                   <>
@@ -650,23 +676,7 @@ export function GraphPage() {
                     </Button>
                   </>
                 )}
-              </>
-            ) : (
-              <>
-                <Typography>
-                  {selection.type === "descriptive"
-                    ? "هذه علاقة وصف للنبي ﷺ من الراوي، وليست نقلًا مباشرًا ولا تثبت علاقة شيخ وتلميذ."
-                    : "اتجاه النقل المسجل من المصدر إلى الراوي التالي."}
-                </Typography>
-                {selection.type === "transmission" && (
-                  <Typography>
-                    الأحاديث: {selection.distinctHadithCount} · الطرق:{" "}
-                    {selection.isnadPathCount} · مرات الورود:{" "}
-                    {selection.occurrenceCount}
-                  </Typography>
-                )}
-              </>
-            )}
+            </>
           </Stack>
         )}
       </Popover>
