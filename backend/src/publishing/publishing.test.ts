@@ -259,11 +259,12 @@ describe("public data preparation", () => {
     await fs.mkdir(path.join(dist, "data"), { recursive: true });
     await fs.mkdir(path.join(dist, "assets"));
     await fs.writeFile(path.join(dist, "index.html"), "<html></html>");
+    await fs.writeFile(path.join(dist, "favicon.svg"), "<svg></svg>");
     for (const file of ["chapters", "hadiths", "narrators", "statistics", "metadata", "graph", "narrator-statistics", "chapter-statistics"]) {
       await fs.writeFile(path.join(dist, "data", `${file}.json`), "[]");
     }
     await fs.writeFile(path.join(dist, "assets", "index-abcdefgh.js"), "");
-    expect(await verifyPublicArtifact(dist)).toHaveLength(10);
+    expect(await verifyPublicArtifact(dist)).toHaveLength(11);
     await fs.writeFile(path.join(dist, ".env"), "SECRET=example");
     await expect(verifyPublicArtifact(dist)).rejects.toThrow(/Unapproved/);
   });

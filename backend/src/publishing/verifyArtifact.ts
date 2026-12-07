@@ -17,11 +17,12 @@ export async function verifyPublicArtifact(distDir: string): Promise<string[]> {
   }
   await walk(distDir);
   const expectedData = PUBLIC_DATA_FILES.map((name) => `data/${name}`);
-  for (const required of ["index.html", ...expectedData]) {
+  for (const required of ["index.html", "favicon.svg", ...expectedData]) {
     if (!files.includes(required)) throw new Error(`Public artifact is missing ${required}`);
   }
   const unexpected = files.filter((name) =>
     name !== "index.html" &&
+    name !== "favicon.svg" &&
     !expectedData.includes(name as (typeof expectedData)[number]) &&
     !(name.startsWith("assets/") && !name.slice(7).includes("/") && assetName.test(name)),
   );
