@@ -37,7 +37,7 @@ const generationLegend = [
   { label: "النبي ﷺ", color: "#0b6b3a" },
   { label: "الصحابة", color: "#278a55" },
   { label: "التابعون", color: "#4f9d72" },
-  { label: "تبع التابعين", color: "#77ad8e" },
+  { label: "تابعون التابعين", color: "#77ad8e" },
   { label: "المتأخرون", color: "#7b8580" },
   { label: "غير محدد", color: "#aab1ad" },
 ];

@@ -25,7 +25,7 @@ export type IsnadTermination = (typeof ISNAD_TERMINATIONS)[number];
 export const GENERATION_LABELS: Record<Generation, string> = {
   companion: "صحابي",
   tabii: "تابعي",
-  tabi_al_tabii: "تبع التابعين",
+  tabi_al_tabii: "تابع تابعي",
   later: "متأخر",
   unknown: "غير محدد",
 };
