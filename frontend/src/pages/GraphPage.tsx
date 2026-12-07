@@ -108,13 +108,13 @@ export function GraphPage() {
   const [selectedHadithId, setSelectedHadithId] = useState("");
   const [matnCardOpen, setMatnCardOpen] = useState(true);
   const [graphPercent, setGraphPercent] = useState(50);
-  const [isResizing, setIsResizing] = useState(false);
   const [selection, setSelection] = useState<GraphNode | null>(null);
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(
     null,
   );
   const host = useRef<HTMLDivElement>(null);
   const splitHost = useRef<HTMLDivElement>(null);
+  const dragPercent = useRef(50);
   const cy = useRef<Core | null>(null);
   const graph = bundle?.graph;
   const hadithsQuery = useHadiths();
@@ -218,7 +218,6 @@ export function GraphPage() {
     if (!host.current || !graph || bundle?.stale) return;
     let active = true;
     let resizeObserver: ResizeObserver | null = null;
-    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     Promise.all([import("cytoscape"), import("cytoscape-elk")])
       .then(([cytoscapeModule, elkModule]) => {
         if (!active || !host.current) return;
@@ -346,7 +345,7 @@ export function GraphPage() {
             elk: {
               algorithm: "layered",
               "elk.direction": "DOWN",
-              "elk.spacing.nodeNode": "110",
+              "elk.spacing.nodeNode": "180",
               "elk.layered.spacing.nodeNodeBetweenLayers": "125",
               "elk.layered.spacing.edgeNodeBetweenLayers": "60",
             },
@@ -393,13 +392,10 @@ export function GraphPage() {
         });
         cy.current = instance;
         resizeObserver = new ResizeObserver(() => {
-          if (resizeTimer) clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(() => {
-            if (active && cy.current === instance) {
-              fitGraph(instance);
-              showSelectedNarrator();
-            }
-          }, 120);
+          if (active && cy.current === instance) {
+            fitGraph(instance);
+            showSelectedNarrator();
+          }
         });
         resizeObserver.observe(host.current);
       })
@@ -407,7 +403,6 @@ export function GraphPage() {
     return () => {
       active = false;
       resizeObserver?.disconnect();
-      if (resizeTimer) clearTimeout(resizeTimer);
       cy.current?.destroy();
       cy.current = null;
     };
@@ -498,8 +493,8 @@ export function GraphPage() {
           </span>
         </Tooltip>
       </Stack>
-      <Box ref={splitHost} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? `minmax(0, ${graphPercent}fr) 16px minmax(0, ${100 - graphPercent}fr)` : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: isResizing ? "none" : "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
-        <Box sx={{ position: "relative", minWidth: 0 }}>
+      <Box ref={splitHost} sx={{ display: "grid", "--graph-fr": `${graphPercent}fr`, "--results-fr": `${100 - graphPercent}fr`, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? "minmax(0, var(--graph-fr)) 16px minmax(0, var(--results-fr))" : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
+        <Box sx={{ position: "relative", minWidth: 0, overflow: "hidden", borderRadius: 2 }}>
           <Box
             ref={host}
             aria-label="رسم الأسانيد"
@@ -535,24 +530,36 @@ export function GraphPage() {
         <Box role="separator" aria-label="تغيير عرض الخريطة والنتائج" aria-orientation="vertical"
           aria-valuemin={25} aria-valuemax={75} aria-valuenow={graphPercent} tabIndex={search.trim() ? 0 : -1}
           onKeyDown={(event) => {
-            if (event.key === "ArrowLeft") { event.preventDefault(); setGraphPercent((value) => Math.min(75, value + 10)); }
-            if (event.key === "ArrowRight") { event.preventDefault(); setGraphPercent((value) => Math.max(25, value - 10)); }
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const next = Math.max(25, Math.min(75, graphPercent + (event.key === "ArrowLeft" ? 10 : -10)));
+            splitHost.current?.style.setProperty("--graph-fr", `${next}fr`);
+            splitHost.current?.style.setProperty("--results-fr", `${100 - next}fr`);
+            setGraphPercent(next);
           }}
           onPointerDown={(event) => {
             if (event.button !== 0) return;
             event.preventDefault();
             event.currentTarget.setPointerCapture(event.pointerId);
-            setIsResizing(true);
+            dragPercent.current = graphPercent;
+            if (splitHost.current) splitHost.current.style.transition = "none";
           }}
           onPointerMove={(event) => {
             if (!event.currentTarget.hasPointerCapture(event.pointerId) || !splitHost.current) return;
             const rect = splitHost.current.getBoundingClientRect();
             const percent = ((rect.right - event.clientX - 8) / (rect.width - 16)) * 100;
-            setGraphPercent(Math.max(25, Math.min(75, Math.round(percent))));
+            dragPercent.current = Math.max(25, Math.min(75, Math.round(percent)));
+            splitHost.current.style.setProperty("--graph-fr", `${dragPercent.current}fr`);
+            splitHost.current.style.setProperty("--results-fr", `${100 - dragPercent.current}fr`);
+            event.currentTarget.setAttribute("aria-valuenow", String(dragPercent.current));
           }}
-          onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); setIsResizing(false); }}
-          onPointerCancel={() => setIsResizing(false)}
-          onLostPointerCapture={() => setIsResizing(false)}
+          onPointerUp={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+            setGraphPercent(dragPercent.current);
+            if (splitHost.current) splitHost.current.style.removeProperty("transition");
+          }}
+          onPointerCancel={() => { if (splitHost.current) splitHost.current.style.removeProperty("transition"); }}
+          onLostPointerCapture={() => { if (splitHost.current) splitHost.current.style.removeProperty("transition"); }}
           title="اسحب الخط يمينًا أو شمالًا لتغيير المساحة"
           sx={{ display: { xs: "none", md: "block" }, visibility: search.trim() ? "visible" : "hidden", pointerEvents: search.trim() ? "auto" : "none", position: "relative", height: "75vh", cursor: "col-resize", touchAction: "none", userSelect: "none", "&::before": { content: '""', position: "absolute", top: 0, bottom: 0, left: "calc(50% - 1px)", width: 2, borderRadius: 1, bgcolor: "divider", transition: "background-color 150ms ease, width 150ms ease" }, "&:hover::before, &:focus-visible::before": { width: 4, bgcolor: "primary.main" } }} />
           <Stack dir="rtl" spacing={1.5} aria-hidden={!search.trim()} sx={{ minWidth: 0, maxHeight: search.trim() ? { xs: "2000px", md: "75vh" } : 0, opacity: search.trim() ? 1 : 0, transform: search.trim() ? "translateX(0)" : "translateX(-12px)", overflow: "hidden", pointerEvents: search.trim() ? "auto" : "none", visibility: search.trim() ? "visible" : "hidden", transition: "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
