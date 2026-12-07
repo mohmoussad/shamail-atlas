@@ -539,7 +539,7 @@ export function GraphPage() {
               <Typography variant="caption">{item.label}</Typography>
             </Box>)}
           </Paper>
-          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "grid", gridTemplateColumns: "repeat(3, 36px)", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
+          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "grid", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
             <Tooltip title="تكبير الخريطة"><IconButton size="small" aria-label="تكبير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}><ZoomInIcon /></IconButton></Tooltip>
             <Tooltip title="تصغير الخريطة"><IconButton size="small" aria-label="تصغير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}><ZoomOutIcon /></IconButton></Tooltip>
             <Tooltip title="ملاءمة الخريطة داخل المساحة"><IconButton size="small" aria-label="ملاءمة الخريطة" onClick={() => cy.current && fitGraph(cy.current)}><CenterFocusStrongIcon /></IconButton></Tooltip>
