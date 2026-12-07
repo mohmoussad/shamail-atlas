@@ -440,6 +440,16 @@ export function GraphPage() {
   }, [selectedHadithId, paths, visible]);
   const label = (id: string) =>
     graph?.nodes.find((n) => n.id === id)?.label ?? id;
+  const directTeachers = selection
+    ? [...new Set(visible.edges
+        .filter((edge) => edge.type === "transmission" && edge.target === selection.id && edge.source !== "virtual:prophet")
+        .map((edge) => label(edge.source)))]
+    : [];
+  const directStudents = selection
+    ? [...new Set(visible.edges
+        .filter((edge) => edge.type === "transmission" && edge.source === selection.id)
+        .map((edge) => label(edge.target)))]
+    : [];
   const resetSearch = () => {
     setSearch("");
     setSelectedNarratorId("");
@@ -697,30 +707,12 @@ export function GraphPage() {
                     <Typography dir="rtl">
                       <strong>الأحاديث</strong>: {selection.distinctHadithCount}
                     </Typography>
-                    {}
-                    <Typography dir="rtl">
-                      <strong>الشيوخ المباشرون</strong>:{" "}
-                      {visible.edges
-                        .filter(
-                          (edge) =>
-                            edge.type === "transmission" &&
-                            edge.target === selection.id &&
-                            edge.source !== "virtual:prophet",
-                        )
-                        .map((edge) => label(edge.source))
-                        .join("، ") || "لا يوجد"}
-                    </Typography>
-                    <Typography dir="rtl">
-                      <strong>التلاميذ المباشرون</strong>:{" "}
-                      {visible.edges
-                        .filter(
-                          (edge) =>
-                            edge.type === "transmission" &&
-                            edge.source === selection.id,
-                        )
-                        .map((edge) => label(edge.target))
-                        .join("، ") || "لا يوجد"}
-                    </Typography>
+                    {directTeachers.length > 0 && <Typography dir="rtl">
+                      <strong>الشيوخ المباشرون</strong>: {directTeachers.join("، ")}
+                    </Typography>}
+                    {directStudents.length > 0 && <Typography dir="rtl">
+                      <strong>التلاميذ المباشرون</strong>: {directStudents.join("، ")}
+                    </Typography>}
                     <Button
                       component={Link}
                       to={`/narrators/${selection.narratorId}`}
