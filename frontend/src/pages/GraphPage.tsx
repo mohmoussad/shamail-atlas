@@ -21,6 +21,8 @@ import TextIncreaseIcon from "@mui/icons-material/TextIncrease";
 import TextDecreaseIcon from "@mui/icons-material/TextDecrease";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import CloseIcon from "@mui/icons-material/Close";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import { Link, useSearchParams } from "react-router-dom";
 import type { GraphData, GraphNode } from "@shamail/shared";
 import type { Core, LayoutOptions, NodeSingular } from "cytoscape";
@@ -716,12 +718,14 @@ export function GraphPage() {
                     <Button
                       component={Link}
                       to={`/narrators/${selection.narratorId}`}
+                      startIcon={<PersonOutlineIcon />}
                     >
                       عرض صفحة الراوي
                     </Button>
                     <Button
                       component={Link}
                       to={`/hadiths?narrator=${selection.narratorId}`}
+                      startIcon={<MenuBookOutlinedIcon />}
                     >
                       عرض أحاديث الراوي
                     </Button>
