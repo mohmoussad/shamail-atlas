@@ -17,6 +17,8 @@ import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
 import ZoomInIcon from "@mui/icons-material/ZoomIn";
 import ZoomOutIcon from "@mui/icons-material/ZoomOut";
 import CenterFocusStrongIcon from "@mui/icons-material/CenterFocusStrong";
+import TextIncreaseIcon from "@mui/icons-material/TextIncrease";
+import TextDecreaseIcon from "@mui/icons-material/TextDecrease";
 import RestartAltIcon from "@mui/icons-material/RestartAlt";
 import CloseIcon from "@mui/icons-material/Close";
 import { Link, useSearchParams } from "react-router-dom";
@@ -72,12 +74,12 @@ function fitGraph(instance: Core) {
   instance.fit(undefined, 55);
 }
 
-function sizeLabelsForZoom(instance: Core) {
+function sizeLabelsForZoom(instance: Core, scale: number) {
   const zoom = instance.zoom();
   instance.nodes().style({
-    "font-size": Math.max(14, 11 / zoom),
-    "text-max-width": Math.max(125, 62 / zoom),
-    "text-margin-y": Math.max(9, 8 / zoom),
+    "font-size": Math.max(14, 11 / zoom) * scale,
+    "text-max-width": Math.max(125, 62 / zoom) * scale,
+    "text-margin-y": Math.max(9, 8 / zoom) * scale,
   });
 }
 
@@ -116,6 +118,7 @@ export function GraphPage() {
   const splitHost = useRef<HTMLDivElement>(null);
   const dragPercent = useRef(50);
   const cy = useRef<Core | null>(null);
+  const labelScale = useRef(1);
   const graph = bundle?.graph;
   const hadithsQuery = useHadiths();
   const hadithMatches = useMemo(() => {
@@ -363,11 +366,11 @@ export function GraphPage() {
         instance.on("layoutstop", () => {
           balanceLayers(instance);
           fitGraph(instance);
-          sizeLabelsForZoom(instance);
+          sizeLabelsForZoom(instance, labelScale.current);
           highlightHadith(instance, paths, selectedHadithId);
           showSelectedNarrator();
         });
-        instance.on("zoom", () => sizeLabelsForZoom(instance));
+        instance.on("zoom", () => sizeLabelsForZoom(instance, labelScale.current));
         instance.on("zoom pan", () => setAnchor(null));
         instance.on("tap", "node", (event) => {
           const id = event.target.id() as string;
@@ -447,6 +450,10 @@ export function GraphPage() {
     setAnchor(null);
     setParams({});
   };
+  const changeLabelScale = (step: number) => {
+    labelScale.current = Math.max(0.7, Math.min(1.6, Math.round((labelScale.current + step) * 100) / 100));
+    if (cy.current) sizeLabelsForZoom(cy.current, labelScale.current);
+  };
   
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
   if (!bundle) return <Typography>جار تحميل الخريطة…</Typography>;
@@ -520,10 +527,12 @@ export function GraphPage() {
               <Typography variant="caption">{item.label}</Typography>
             </Box>)}
           </Paper>
-          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "flex", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
+          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "grid", gridTemplateColumns: "repeat(3, 36px)", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
             <Tooltip title="تكبير الخريطة"><IconButton size="small" aria-label="تكبير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}><ZoomInIcon /></IconButton></Tooltip>
             <Tooltip title="تصغير الخريطة"><IconButton size="small" aria-label="تصغير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}><ZoomOutIcon /></IconButton></Tooltip>
             <Tooltip title="ملاءمة الخريطة داخل المساحة"><IconButton size="small" aria-label="ملاءمة الخريطة" onClick={() => cy.current && fitGraph(cy.current)}><CenterFocusStrongIcon /></IconButton></Tooltip>
+            <Tooltip title="تكبير خط أسماء الرواة"><IconButton size="small" aria-label="تكبير خط أسماء الرواة" onClick={() => changeLabelScale(0.15)}><TextIncreaseIcon /></IconButton></Tooltip>
+            <Tooltip title="تصغير خط أسماء الرواة"><IconButton size="small" aria-label="تصغير خط أسماء الرواة" onClick={() => changeLabelScale(-0.15)}><TextDecreaseIcon /></IconButton></Tooltip>
           </Paper>
         </Box>
         <Box role="separator" aria-label="تغيير عرض الخريطة والنتائج" aria-orientation="vertical"
