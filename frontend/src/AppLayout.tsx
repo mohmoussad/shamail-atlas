@@ -24,11 +24,14 @@ import MenuBookOutlinedIcon from "@mui/icons-material/MenuBookOutlined";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import BackupOutlinedIcon from "@mui/icons-material/BackupOutlined";
 import MenuIcon from "@mui/icons-material/Menu";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import AutoStoriesOutlinedIcon from "@mui/icons-material/AutoStoriesOutlined";
 import CloudOffOutlinedIcon from "@mui/icons-material/CloudOffOutlined";
 import { useAppMode } from "./data/context";
 
 const drawerWidth = 272;
+const collapsedDrawerWidth = 76;
 
 const navigation = [
   { path: "/", label: "الرئيسية", icon: <HomeOutlinedIcon />, exact: true },
@@ -47,7 +50,7 @@ const navigation = [
   },
 ];
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarContent({ onNavigate, collapsed = false, onToggle }: { onNavigate?: () => void; collapsed?: boolean; onToggle?: () => void }) {
   const location = useLocation();
   const mode = useAppMode();
   const visibleNavigation = navigation.filter(
@@ -55,8 +58,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
   return (
     <Box sx={{ display: "flex", flexDirection: "column", height: "100%" }}>
-      <Box sx={{ px: 2.5, py: 3 }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+      <Box sx={{ px: collapsed ? 1.5 : 2.5, py: 3 }}>
+        <Box sx={{ display: "flex", flexDirection: collapsed ? "column" : "row", alignItems: "center", justifyContent: collapsed ? "center" : "space-between", gap: 1.5 }}>
           <Box
             sx={{
               width: 42,
@@ -70,7 +73,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           >
             <AutoStoriesOutlinedIcon />
           </Box>
-          <Box>
+          {!collapsed && <Box>
             <Typography
               sx={{
                 color: "#f4efe4",
@@ -81,13 +84,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             >
               أطلس الشمائل
             </Typography>
-          </Box>
+          </Box>}
+          {onToggle && <Tooltip title={collapsed ? "توسيع القائمة" : "طي القائمة"}>
+            <IconButton onClick={onToggle} aria-label={collapsed ? "توسيع القائمة" : "طي القائمة"} sx={{ color: "#e5c693" }}>
+              {collapsed ? <ChevronLeftIcon /> : <ChevronRightIcon />}
+            </IconButton>
+          </Tooltip>}
         </Box>
       </Box>
 
       <Divider sx={{ borderColor: "rgba(255,255,255,0.09)", mx: 2 }} />
 
-      <List sx={{ px: 1.5, py: 2 }}>
+      <List sx={{ px: collapsed ? 1 : 1.5, py: 2 }}>
         {visibleNavigation.map((item) => {
           const isActive = item.exact
             ? location.pathname === item.path
@@ -99,35 +107,37 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               to={item.path}
               end={item.exact}
               onClick={onNavigate}
+              title={collapsed ? item.label : undefined}
               sx={{
                 borderRadius: 2,
                 mb: 0.5,
+                justifyContent: collapsed ? "center" : undefined,
                 color: isActive ? "#ffffff" : "rgba(244, 239, 228, 0.72)",
                 bgcolor: isActive ? "rgba(255,255,255,0.1)" : "transparent",
                 "&:hover": { bgcolor: "rgba(255,255,255,0.07)" },
                 "& .MuiListItemIcon-root": {
                   color: isActive ? "#e5c693" : "rgba(244, 239, 228, 0.55)",
-                  minWidth: 38,
+                  minWidth: collapsed ? 0 : 38,
                 },
               }}
             >
               <ListItemIcon>{item.icon}</ListItemIcon>
-              <ListItemText
+              {!collapsed && <ListItemText
                 primary={item.label}
                 primaryTypographyProps={{ fontSize: "0.94rem", fontWeight: isActive ? 700 : 500 }}
-              />
+              />}
             </ListItemButton>
           );
         })}
       </List>
 
-      <Box sx={{ mt: "auto", p: 2 }}>
+      {!collapsed && <Box sx={{ mt: "auto", p: 2 }}>
         <Typography
           sx={{ color: "rgba(244,239,228,0.38)", fontSize: "0.7rem", mt: 1.5, px: 0.5 }}
         >
           أطلس الشمائل · نسخة تجريبية
         </Typography>
-      </Box>
+      </Box>}
     </Box>
   );
 }
@@ -136,6 +146,7 @@ export function AppLayout() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const location = useLocation();
 
   return (
@@ -152,17 +163,19 @@ export function AppLayout() {
           anchor="left"
           open
           sx={{
-            width: drawerWidth,
+            width: sidebarCollapsed ? collapsedDrawerWidth : drawerWidth,
             flexShrink: 0,
+            transition: theme.transitions.create("width"),
             "& .MuiDrawer-paper": {
-              width: drawerWidth,
+              width: sidebarCollapsed ? collapsedDrawerWidth : drawerWidth,
+              transition: theme.transitions.create("width"),
               boxSizing: "border-box",
               bgcolor: "#103f35",
               border: "none",
             },
           }}
         >
-          <SidebarContent />
+          <SidebarContent collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed((value) => !value)} />
         </Drawer>
       ) : (
         <>

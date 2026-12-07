@@ -19,17 +19,14 @@ import type { GraphData, GraphNode } from "@shamail/shared";
 import type { Core, LayoutOptions, NodeSingular } from "cytoscape";
 import { GENERATION_LABELS, matchesArabicQuery } from "@shamail/shared";
 import { useAppMode } from "../data/context";
-import { useHadiths } from "../data/hooks";
+import { useChapters, useHadiths } from "../data/hooks";
 
 type Bundle = { graph: GraphData | null; stale?: boolean };
-type Mode = "all" | "companion" | "narrator" | "hadith" | "chapter" | "routes";
+type Mode = "all" | "companion" | "chapter";
 const modes: Record<Mode, string> = {
   all: "خريطة الأسانيد الكاملة",
   companion: "أسانيد الصحابي",
-  narrator: "شبكة الراوي",
-  hadith: "أسانيد الحديث",
   chapter: "أسانيد الباب",
-  routes: "أبرز طرق الرواية",
 };
 const dataUrl = `${import.meta.env.BASE_URL}data/graph.json`;
 
@@ -93,10 +90,12 @@ export function GraphPage() {
   const [params, setParams] = useSearchParams();
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [error, setError] = useState("");
-  const [mode, setMode] = useState<Mode>((params.get("mode") as Mode) || "all");
+  const [mode, setMode] = useState<Mode>(() => {
+    const requestedMode = params.get("mode");
+    return requestedMode && requestedMode in modes ? requestedMode as Mode : "all";
+  });
   const [selectedId, setSelectedId] = useState(params.get("id") || "");
   const [search, setSearch] = useState("");
-  const [minimumCount, setMinimumCount] = useState(2);
   const metric = "distinctHadithCount";
   const [hadithSearch, setHadithSearch] = useState("");
   const [selectedHadithId, setSelectedHadithId] = useState("");
@@ -108,6 +107,7 @@ export function GraphPage() {
   const cy = useRef<Core | null>(null);
   const graph = bundle?.graph;
   const hadithsQuery = useHadiths();
+  const chaptersQuery = useChapters();
   const hadithMatches = useMemo(() => {
     const query = hadithSearch.trim();
     if (!query) return [];
@@ -135,29 +135,20 @@ export function GraphPage() {
   }, [appMode]);
   useEffect(() => {
     const requestedMode = params.get("mode");
-    if (requestedMode && requestedMode in modes) setMode(requestedMode as Mode);
+    setMode(requestedMode && requestedMode in modes ? requestedMode as Mode : "all");
     setSelectedId(params.get("id") || "");
   }, [params]);
   const paths = useMemo(() => {
     if (!graph) return [];
-    const scoped =
-      mode === "all"
+    const scoped = selectedHadithId
+      ? graph.paths.filter((p) => p.hadithId === selectedHadithId)
+      : mode === "all"
         ? graph.paths
-        : mode === "routes"
-          ? graph.paths.filter((p) =>
-              p.edgeIds.some(
-                (id) =>
-                  (graph.edges.find((e) => e.id === id)?.distinctHadithCount ??
-                    0) >= minimumCount,
-              ),
-            )
-          : graph.paths.filter((p) =>
-              mode === "hadith"
-                ? p.hadithId === selectedId
-                : mode === "chapter"
-                  ? p.chapterId === selectedId
-                  : p.nodeIds.includes(selectedId),
-            );
+        : graph.paths.filter((p) =>
+            mode === "chapter"
+              ? p.chapterId === selectedId
+              : p.nodeIds.includes(selectedId),
+          );
     return search
       ? scoped.filter((p) =>
           p.nodeIds.some((id) =>
@@ -167,7 +158,7 @@ export function GraphPage() {
           ),
         )
       : scoped;
-  }, [graph, mode, selectedId, search, minimumCount]);
+  }, [graph, mode, selectedId, search, selectedHadithId]);
   const visible = useMemo(() => {
     const nodeIds = new Set(paths.flatMap((p) => p.nodeIds));
     const edgeIds = new Set(paths.flatMap((p) => p.edgeIds));
@@ -208,6 +199,8 @@ export function GraphPage() {
   useEffect(() => {
     if (!host.current || !graph || bundle?.stale) return;
     let active = true;
+    let resizeObserver: ResizeObserver | null = null;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     Promise.all([import("cytoscape"), import("cytoscape-elk")])
       .then(([cytoscapeModule, elkModule]) => {
         if (!active || !host.current) return;
@@ -351,10 +344,19 @@ export function GraphPage() {
           }
         });
         cy.current = instance;
+        resizeObserver = new ResizeObserver(() => {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (active && cy.current === instance) fitGraph(instance);
+          }, 120);
+        });
+        resizeObserver.observe(host.current);
       })
       .catch((e: Error) => setError(e.message));
     return () => {
       active = false;
+      resizeObserver?.disconnect();
+      if (resizeTimer) clearTimeout(resizeTimer);
       cy.current?.destroy();
       cy.current = null;
     };
@@ -362,7 +364,7 @@ export function GraphPage() {
   useEffect(() => {
     setSelection(null);
     setAnchor(null);
-  }, [mode, selectedId, search, minimumCount]);
+  }, [mode, selectedId, search]);
   useEffect(() => {
     if (selectedHadithId && !graph?.paths.some((path) => path.hadithId === selectedHadithId)) {
       setSelectedHadithId("");
@@ -393,11 +395,9 @@ export function GraphPage() {
     highlightHadith(instance, paths, selectedHadithId);
   }, [selectedHadithId, paths, visible]);
   const options =
-    mode === "hadith"
-      ? Object.keys(graph?.hadithToPaths ?? {})
-      : mode === "chapter"
-        ? Object.keys(graph?.chapterToPaths ?? {})
-        : (graph?.nodes ?? [])
+    mode === "chapter"
+      ? Object.keys(graph?.chapterToPaths ?? {})
+      : (graph?.nodes ?? [])
             .filter(
               (n) =>
                 n.narratorId &&
@@ -406,6 +406,10 @@ export function GraphPage() {
             .map((n) => n.id);
   const label = (id: string) =>
     graph?.nodes.find((n) => n.id === id)?.label ?? id;
+  const chapterLabel = (id: string) => {
+    const chapter = chaptersQuery.data?.find((item) => item.id === id);
+    return chapter ? `${chapter.number} — ${chapter.name}` : id;
+  };
   
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
   if (!bundle) return <Typography>جار تحميل الخريطة…</Typography>;
@@ -425,7 +429,7 @@ export function GraphPage() {
           حدّث الصفحة.
         </Alert>
       )}
-      <Stack direction={{ xs: "column", md: "row" }} spacing={1}>
+      <Stack direction={{ xs: "column", md: "row" }} spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
         <FormControl sx={{ minWidth: 220 }} size="small">
           <InputLabel>وضع الخريطة</InputLabel>
           <Select
@@ -434,6 +438,8 @@ export function GraphPage() {
             onChange={(e) => {
               setMode(e.target.value as Mode);
               setSelectedId("");
+              setSelectedHadithId("");
+              setHadithSearch("");
               setParams({ mode: e.target.value });
             }}
           >
@@ -444,7 +450,7 @@ export function GraphPage() {
             ))}
           </Select>
         </FormControl>
-        {mode !== "all" && mode !== "routes" && (
+        {mode !== "all" && (
           <FormControl sx={{ minWidth: 220 }} size="small">
             <InputLabel>اختر</InputLabel>
             <Select
@@ -452,12 +458,14 @@ export function GraphPage() {
               value={selectedId}
               onChange={(e) => {
                 setSelectedId(e.target.value);
+                setSelectedHadithId("");
+                setHadithSearch("");
                 setParams({ mode, id: e.target.value });
               }}
             >
               {options.map((id) => (
                 <MenuItem key={id} value={id}>
-                  {label(id)}
+                  {mode === "chapter" ? chapterLabel(id) : label(id)}
                 </MenuItem>
               ))}
             </Select>
@@ -469,18 +477,43 @@ export function GraphPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        {mode === "routes" && (
+        <Box sx={{ position: "relative", minWidth: { md: 260 }, flex: 1 }}>
           <TextField
-            size="small"
-            type="number"
-            label="الحد الأدنى للأحاديث"
-            value={minimumCount}
-            onChange={(e) =>
-              setMinimumCount(Math.max(1, Number(e.target.value) || 1))
-            }
-            sx={{ width: 170 }}
+            label="بحث عن حديث"
+            placeholder="رقم الحديث أو جزء من متنه"
+            value={hadithSearch}
+            onChange={(event) => {
+              setHadithSearch(event.target.value);
+              setSelectedHadithId("");
+            }}
+            fullWidth
+            inputProps={{ dir: "rtl" }}
           />
-        )}
+          {hadithSearch.trim() && !selectedHadithId && (
+            <Paper
+              dir="rtl"
+              sx={{ position: "absolute", top: "100%", right: 0, left: 0, zIndex: 10, p: 1, maxHeight: 260, overflowY: "auto", boxShadow: 4 }}
+            >
+              {hadithsQuery.loading && <Typography>جار تحميل الأحاديث…</Typography>}
+              {Boolean(hadithsQuery.error) && <Alert severity="error">تعذر تحميل الأحاديث.</Alert>}
+              {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && (
+                <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>
+              )}
+              {hadithMatches.map((hadith) => (
+                <Button
+                  key={hadith.id}
+                  onClick={() => {
+                    setSearch("");
+                    setSelectedHadithId(hadith.id);
+                  }}
+                  sx={{ display: "block", width: "100%", textAlign: "right", whiteSpace: "normal", direction: "rtl" }}
+                >
+                  حديث {hadith.number} — {hadith.text.slice(0, 110)}{hadith.text.length > 110 ? "…" : ""}
+                </Button>
+              ))}
+            </Paper>
+          )}
+        </Box>
         <Button onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}>
           تكبير
         </Button>
@@ -489,55 +522,20 @@ export function GraphPage() {
         </Button>
         <Button onClick={() => cy.current && fitGraph(cy.current)}>ملاءمة</Button>
       </Stack>
-      <Box
-        ref={host}
-        aria-label="رسم الأسانيد"
-        sx={{
-          height: { xs: 480, md: "75vh" },
-          bgcolor: "#faf9f5",
-          border: "1px solid #ddd",
-          borderRadius: 2,
-        }}
-      />
-      {!paths.length && (
-        <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
-      )}
-      <Stack spacing={1.5}>
-        <TextField
-          label="بحث عن حديث"
-          placeholder="ابحث برقم الحديث أو جزء من متنه"
-          value={hadithSearch}
-          onChange={(event) => {
-            setHadithSearch(event.target.value);
-            setSelectedHadithId("");
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: selectedHadith ? "minmax(0, 1fr) minmax(0, 1fr)" : "1fr" }, gap: 2, alignItems: "start" }}>
+        <Box
+          ref={host}
+          aria-label="رسم الأسانيد"
+          sx={{
+            minWidth: 0,
+            height: { xs: 480, md: "75vh" },
+            bgcolor: "#faf9f5",
+            border: "1px solid #ddd",
+            borderRadius: 2,
           }}
-          fullWidth
         />
-        {hadithSearch.trim() && !selectedHadithId && (
-          <Paper sx={{ p: 1.5, maxHeight: 240, overflowY: "auto" }}>
-            {hadithsQuery.loading && <Typography>جار تحميل الأحاديث…</Typography>}
-            {Boolean(hadithsQuery.error) && <Alert severity="error">تعذر تحميل الأحاديث.</Alert>}
-            {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && (
-              <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>
-            )}
-            {hadithMatches.map((hadith) => (
-              <Button
-                key={hadith.id}
-                onClick={() => {
-                  setSelectedHadithId(hadith.id);
-                  setMode("hadith");
-                  setSelectedId(hadith.id);
-                  setParams({ mode: "hadith", id: hadith.id });
-                }}
-                sx={{ display: "block", width: "100%", textAlign: "right", whiteSpace: "normal" }}
-              >
-                حديث {hadith.number} — {hadith.text.slice(0, 110)}{hadith.text.length > 110 ? "…" : ""}
-              </Button>
-            ))}
-          </Paper>
-        )}
         {selectedHadith && (
-          <Stack spacing={1.5}>
+          <Stack spacing={1.5} sx={{ minWidth: 0, maxHeight: { md: "75vh" }, overflowY: "auto" }}>
             <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
               <Typography fontWeight={700}>متن الحديث {selectedHadith.number}</Typography>
               <Typography sx={{ mt: 0.5 }}>{selectedHadith.text}</Typography>
@@ -545,18 +543,21 @@ export function GraphPage() {
             <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
               <Typography variant="h6">أسانيد الحديث</Typography>
               <Stack spacing={1.5} sx={{ mt: 1 }}>
-              {selectedHadithPaths.map((path, index) => (
-                <Box key={path.id} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 1.5 }}>
-                  <Typography fontWeight={700}>السند {index + 1}</Typography>
-                  <Typography>{path.originalIsnadText || path.writtenNarratorIds.map(label).join(" ← ")}</Typography>
-                </Box>
-              ))}
-              {!selectedHadithPaths.length && <Typography color="text.secondary">لا توجد أسانيد مرسومة لهذا الحديث.</Typography>}
+                {selectedHadithPaths.map((path, index) => (
+                  <Box key={path.id} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 1.5 }}>
+                    <Typography fontWeight={700}>السند {index + 1}</Typography>
+                    <Typography>{path.originalIsnadText || path.writtenNarratorIds.map(label).join(" ← ")}</Typography>
+                  </Box>
+                ))}
+                {!selectedHadithPaths.length && <Typography color="text.secondary">لا توجد أسانيد مرسومة لهذا الحديث.</Typography>}
               </Stack>
             </Paper>
           </Stack>
         )}
-      </Stack>
+      </Box>
+      {!paths.length && (
+        <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
+      )}
       <Popover
         open={Boolean(selection && anchor)}
         anchorReference="anchorPosition"
@@ -664,12 +665,6 @@ export function GraphPage() {
                     </Button>
                     <Button
                       component={Link}
-                      to={`/graph?mode=narrator&id=${selection.narratorId}`}
-                    >
-                      عرض شبكة الراوي
-                    </Button>
-                    <Button
-                      component={Link}
                       to={`/hadiths?narrator=${selection.narratorId}`}
                     >
                       عرض أحاديث الراوي
@@ -680,10 +675,6 @@ export function GraphPage() {
           </Stack>
         )}
       </Popover>
-      <Typography color="text.secondary">
-        الإحصاءات تصف السجلات الحالية فقط؛ كثرة الرواية لا تثبت توثيق الراوي أو
-        صحة الحديث. علاقات الشيوخ والتلاميذ محصورة في الأسانيد المسجلة.
-      </Typography>
     </Stack>
   );
 }
