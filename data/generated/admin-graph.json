@@ -1,5 +1,5 @@
 {
-  "sourceHash": "sha256:deb601940e1a89f77f7819daa3e5f7039012944424d4406a4c8f11bf7be3e36d",
+  "sourceHash": "sha256:97e119a2c6768c6213ee33ed868edc45c4347c74ab3d6272d63e8c77a2c1e8fd",
   "graph": {
     "version": 2,
     "nodes": [
@@ -889,9 +889,9 @@
         "label": "النبي ﷺ",
         "type": "prophet",
         "generation": null,
-        "distinctHadithCount": 20,
-        "isnadPathCount": 23,
-        "occurrenceCount": 23
+        "distinctHadithCount": 21,
+        "isnadPathCount": 25,
+        "occurrenceCount": 25
       }
     ],
     "edges": [
@@ -2316,6 +2316,7 @@
         "pathIds": [
           "h005:h005-i01",
           "h005:h005-i02",
+          "h006:h006-i01",
           "h006:h006-i02",
           "h006:h006-i03"
         ],
@@ -2324,8 +2325,8 @@
           "h006"
         ],
         "distinctHadithCount": 2,
-        "isnadPathCount": 4,
-        "occurrenceCount": 4
+        "isnadPathCount": 5,
+        "occurrenceCount": 5
       },
       {
         "id": "descriptive:n034",
@@ -2402,6 +2403,21 @@
         ],
         "hadithIds": [
           "h014"
+        ],
+        "distinctHadithCount": 1,
+        "isnadPathCount": 1,
+        "occurrenceCount": 1
+      },
+      {
+        "id": "descriptive:n084",
+        "source": "virtual:prophet",
+        "target": "n084",
+        "type": "descriptive",
+        "pathIds": [
+          "h021:h021-i01"
+        ],
+        "hadithIds": [
+          "h021"
         ],
         "distinctHadithCount": 1,
         "isnadPathCount": 1,
@@ -2595,7 +2611,7 @@
           "edge:4:n0274:n026",
           "edge:4:n0264:n023"
         ],
-        "termination": "unknown",
+        "termination": "companion",
         "writtenNarratorIds": [
           "n023",
           "n026",
@@ -3109,7 +3125,7 @@
           "edge:4:n0824:n081",
           "edge:4:n0814:n008"
         ],
-        "termination": "unknown",
+        "termination": "companion",
         "writtenNarratorIds": [
           "n008",
           "n081",
