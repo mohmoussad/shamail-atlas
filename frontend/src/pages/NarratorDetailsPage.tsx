@@ -35,7 +35,7 @@ import { PageHeader } from "../components/PageHeader";
 import { LoadingState } from "../components/LoadingState";
 import { ErrorAlert } from "../components/ErrorAlert";
 import { StatCard } from "../components/StatCard";
-import { GenerationChip, StatusChip } from "../components/Chips";
+import { GenerationChip } from "../components/Chips";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Notification } from "../components/Notification";
 import { formatYear } from "../utils/format";
@@ -90,7 +90,7 @@ export function NarratorDetailsPage() {
 
   return (
     <>
-      <Button component={RouterLink} to={`/graph?mode=narrator&id=${id}`}>عرض شبكة الراوي</Button>
+      <Button component={RouterLink} to={`/graph?narrator=${id}`}>عرض شبكة الراوي</Button>
       <Button
         startIcon={<ArrowForwardIcon />}
         onClick={() => navigate("/narrators")}

@@ -101,13 +101,12 @@ function SidebarContent({ onNavigate, collapsed = false, onToggle }: { onNavigat
             ? location.pathname === item.path
             : location.pathname.startsWith(item.path);
           return (
+            <Tooltip key={item.path} title={item.label} placement="left" arrow>
             <ListItemButton
-              key={item.path}
               component={NavLink}
               to={item.path}
               end={item.exact}
               onClick={onNavigate}
-              title={collapsed ? item.label : undefined}
               sx={{
                 borderRadius: 2,
                 mb: 0.5,
@@ -127,6 +126,7 @@ function SidebarContent({ onNavigate, collapsed = false, onToggle }: { onNavigat
                 primaryTypographyProps={{ fontSize: "0.94rem", fontWeight: isActive ? 700 : 500 }}
               />}
             </ListItemButton>
+            </Tooltip>
           );
         })}
       </List>
@@ -146,7 +146,7 @@ export function AppLayout() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"));
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const location = useLocation();
 
   return (

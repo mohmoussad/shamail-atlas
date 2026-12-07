@@ -3,32 +3,40 @@ import {
   Alert,
   Box,
   Button,
-  FormControl,
   IconButton,
-  InputLabel,
-  MenuItem,
+  Pagination,
   Paper,
   Popover,
-  Select,
   Stack,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
+import ZoomInIcon from "@mui/icons-material/ZoomIn";
+import ZoomOutIcon from "@mui/icons-material/ZoomOut";
+import CenterFocusStrongIcon from "@mui/icons-material/CenterFocusStrong";
+import RestartAltIcon from "@mui/icons-material/RestartAlt";
+import CloseIcon from "@mui/icons-material/Close";
 import { Link, useSearchParams } from "react-router-dom";
 import type { GraphData, GraphNode } from "@shamail/shared";
 import type { Core, LayoutOptions, NodeSingular } from "cytoscape";
 import { GENERATION_LABELS, matchesArabicQuery } from "@shamail/shared";
 import { useAppMode } from "../data/context";
-import { useChapters, useHadiths } from "../data/hooks";
+import { useHadiths } from "../data/hooks";
 
 type Bundle = { graph: GraphData | null; stale?: boolean };
-type Mode = "all" | "companion" | "chapter";
-const modes: Record<Mode, string> = {
-  all: "خريطة الأسانيد الكاملة",
-  companion: "أسانيد الصحابي",
-  chapter: "أسانيد الباب",
-};
 const dataUrl = `${import.meta.env.BASE_URL}data/graph.json`;
+const SEARCH_PAGE_SIZE = 4;
+const generationLegend = [
+  { label: "النبي ﷺ", color: "#0b6b3a" },
+  { label: "الصحابة", color: "#278a55" },
+  { label: "التابعون", color: "#4f9d72" },
+  { label: "تبع التابعين", color: "#77ad8e" },
+  { label: "المتأخرون", color: "#7b8580" },
+  { label: "غير محدد", color: "#aab1ad" },
+];
 
 function balanceLayers(instance: Core) {
   const rows: NodeSingular[][] = [];
@@ -88,37 +96,65 @@ function highlightHadith(instance: Core, paths: GraphData["paths"], hadithId: st
 export function GraphPage() {
   const appMode = useAppMode();
   const [params, setParams] = useSearchParams();
+  const linkedHadithId = params.get("hadith") ?? "";
+  const linkedNarratorId = params.get("narrator") ?? "";
   const [bundle, setBundle] = useState<Bundle | null>(null);
   const [error, setError] = useState("");
-  const [mode, setMode] = useState<Mode>(() => {
-    const requestedMode = params.get("mode");
-    return requestedMode && requestedMode in modes ? requestedMode as Mode : "all";
-  });
-  const [selectedId, setSelectedId] = useState(params.get("id") || "");
   const [search, setSearch] = useState("");
+  const [narratorPage, setNarratorPage] = useState(1);
+  const [hadithPage, setHadithPage] = useState(1);
+  const [selectedNarratorId, setSelectedNarratorId] = useState("");
   const metric = "distinctHadithCount";
-  const [hadithSearch, setHadithSearch] = useState("");
   const [selectedHadithId, setSelectedHadithId] = useState("");
+  const [matnCardOpen, setMatnCardOpen] = useState(true);
+  const [graphPercent, setGraphPercent] = useState(50);
+  const [isResizing, setIsResizing] = useState(false);
   const [selection, setSelection] = useState<GraphNode | null>(null);
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(
     null,
   );
   const host = useRef<HTMLDivElement>(null);
+  const splitHost = useRef<HTMLDivElement>(null);
   const cy = useRef<Core | null>(null);
   const graph = bundle?.graph;
   const hadithsQuery = useHadiths();
-  const chaptersQuery = useChapters();
   const hadithMatches = useMemo(() => {
-    const query = hadithSearch.trim();
+    const query = search.trim();
     if (!query) return [];
-    return (hadithsQuery.data ?? []).filter(
+    const matches = (hadithsQuery.data ?? []).filter(
       (hadith) =>
         String(hadith.number).includes(query) ||
         matchesArabicQuery(hadith.text, query),
     );
-  }, [hadithSearch, hadithsQuery.data]);
+    return [...new Map(matches.map((hadith) => [hadith.id, hadith])).values()];
+  }, [search, hadithsQuery.data]);
+  const narratorMatches = useMemo(() => {
+    const query = search.trim();
+    if (!query) return [];
+    const matches = (graph?.nodes ?? []).filter(
+      (node) => node.narratorId && matchesArabicQuery(node.label, query),
+    );
+    return [...new Map(matches.map((node) => [node.narratorId, node])).values()];
+  }, [search, graph]);
   const selectedHadith = hadithsQuery.data?.find((hadith) => hadith.id === selectedHadithId);
-  const selectedHadithPaths = graph?.paths.filter((path) => path.hadithId === selectedHadithId) ?? [];
+  useEffect(() => {
+    if (linkedHadithId) {
+      const hadith = hadithsQuery.data?.find((item) => item.id === linkedHadithId);
+      if (hadith) {
+        setSearch(String(hadith.number));
+        setSelectedHadithId(hadith.id);
+        setMatnCardOpen(true);
+        setSelectedNarratorId("");
+      }
+    } else if (linkedNarratorId) {
+      const narrator = graph?.nodes.find((node) => node.narratorId === linkedNarratorId);
+      if (narrator) {
+        setSearch(narrator.label);
+        setSelectedNarratorId(narrator.id);
+        setSelectedHadithId("");
+      }
+    }
+  }, [linkedHadithId, linkedNarratorId, hadithsQuery.data, graph]);
   useEffect(() => {
     const url = appMode === "admin" ? "/api/graph" : dataUrl;
     fetch(url)
@@ -133,32 +169,14 @@ export function GraphPage() {
       )
       .catch((e: Error) => setError(e.message));
   }, [appMode]);
-  useEffect(() => {
-    const requestedMode = params.get("mode");
-    setMode(requestedMode && requestedMode in modes ? requestedMode as Mode : "all");
-    setSelectedId(params.get("id") || "");
-  }, [params]);
   const paths = useMemo(() => {
     if (!graph) return [];
-    const scoped = selectedHadithId
+    return selectedHadithId
       ? graph.paths.filter((p) => p.hadithId === selectedHadithId)
-      : mode === "all"
-        ? graph.paths
-        : graph.paths.filter((p) =>
-            mode === "chapter"
-              ? p.chapterId === selectedId
-              : p.nodeIds.includes(selectedId),
-          );
-    return search
-      ? scoped.filter((p) =>
-          p.nodeIds.some((id) =>
-            graph.nodes.some(
-              (n) => n.id === id && matchesArabicQuery(n.label, search),
-            ),
-          ),
-        )
-      : scoped;
-  }, [graph, mode, selectedId, search, selectedHadithId]);
+      : selectedNarratorId
+        ? graph.paths.filter((p) => p.nodeIds.includes(selectedNarratorId))
+        : graph.paths;
+  }, [graph, selectedNarratorId, selectedHadithId]);
   const visible = useMemo(() => {
     const nodeIds = new Set(paths.flatMap((p) => p.nodeIds));
     const edgeIds = new Set(paths.flatMap((p) => p.edgeIds));
@@ -209,12 +227,15 @@ export function GraphPage() {
         cy.current?.destroy();
         const instance = cytoscape({
           container: host.current,
+          autoungrabify: true,
           elements: [
             ...visible.nodes.map((n) => ({
               data: {
                 id: n.id,
                 label: n.label,
-                weight: n[metric],
+                size: n.type === "prophet"
+                  ? 48
+                  : Math.min(76, 24 + 7 * Math.sqrt(graph.nodes.find((node) => node.id === n.id)?.isnadPathCount ?? 1)),
                 kind: n.type,
                 generation: n.generation,
               },
@@ -240,7 +261,7 @@ export function GraphPage() {
               selector: "node",
               style: {
                 label: "data(label)",
-                "background-color": "#497766",
+                "background-color": "#7b8580",
                 color: "#19382f",
                 "font-size": 14,
                 "font-family": "Tahoma, Arial, sans-serif",
@@ -248,17 +269,33 @@ export function GraphPage() {
                 "text-max-width": "125px",
                 "text-valign": "bottom",
                 "text-margin-y": 9,
-                width: "mapData(weight, 0, 20, 24, 60)",
-                height: "mapData(weight, 0, 20, 24, 60)",
+                width: "data(size)",
+                height: "data(size)",
               },
             },
             {
               selector: "node[generation = 'companion']",
-              style: { "background-color": "#c19a52" },
+              style: { "background-color": "#278a55" },
+            },
+            {
+              selector: "node[generation = 'tabii']",
+              style: { "background-color": "#4f9d72" },
+            },
+            {
+              selector: "node[generation = 'tabi_al_tabii']",
+              style: { "background-color": "#77ad8e" },
+            },
+            {
+              selector: "node[generation = 'later']",
+              style: { "background-color": "#7b8580" },
+            },
+            {
+              selector: "node[generation = 'unknown']",
+              style: { "background-color": "#aab1ad" },
             },
             {
               selector: "node[kind = 'prophet']",
-              style: { "background-color": "#265c75" },
+              style: { "background-color": "#0b6b3a" },
             },
             {
               selector: "node:selected",
@@ -315,11 +352,22 @@ export function GraphPage() {
             },
           } as LayoutOptions,
         });
+        const showSelectedNarrator = () => {
+          if (!selectedNarratorId || !host.current) return;
+          const node = visible.nodes.find((item) => item.id === selectedNarratorId);
+          const element = instance.getElementById(selectedNarratorId);
+          if (!node || element.empty()) return;
+          const rect = host.current.getBoundingClientRect();
+          const position = element.renderedPosition();
+          setSelection(node);
+          setAnchor({ left: rect.left + position.x, top: rect.top + position.y });
+        };
         instance.on("layoutstop", () => {
           balanceLayers(instance);
           fitGraph(instance);
           sizeLabelsForZoom(instance);
           highlightHadith(instance, paths, selectedHadithId);
+          showSelectedNarrator();
         });
         instance.on("zoom", () => sizeLabelsForZoom(instance));
         instance.on("zoom pan", () => setAnchor(null));
@@ -347,7 +395,10 @@ export function GraphPage() {
         resizeObserver = new ResizeObserver(() => {
           if (resizeTimer) clearTimeout(resizeTimer);
           resizeTimer = setTimeout(() => {
-            if (active && cy.current === instance) fitGraph(instance);
+            if (active && cy.current === instance) {
+              fitGraph(instance);
+              showSelectedNarrator();
+            }
           }, 120);
         });
         resizeObserver.observe(host.current);
@@ -360,11 +411,7 @@ export function GraphPage() {
       cy.current?.destroy();
       cy.current = null;
     };
-  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId]);
-  useEffect(() => {
-    setSelection(null);
-    setAnchor(null);
-  }, [mode, selectedId, search]);
+  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId, selectedNarratorId]);
   useEffect(() => {
     if (selectedHadithId && !graph?.paths.some((path) => path.hadithId === selectedHadithId)) {
       setSelectedHadithId("");
@@ -394,21 +441,17 @@ export function GraphPage() {
     if (!instance) return;
     highlightHadith(instance, paths, selectedHadithId);
   }, [selectedHadithId, paths, visible]);
-  const options =
-    mode === "chapter"
-      ? Object.keys(graph?.chapterToPaths ?? {})
-      : (graph?.nodes ?? [])
-            .filter(
-              (n) =>
-                n.narratorId &&
-                (mode !== "companion" || n.generation === "companion"),
-            )
-            .map((n) => n.id);
   const label = (id: string) =>
     graph?.nodes.find((n) => n.id === id)?.label ?? id;
-  const chapterLabel = (id: string) => {
-    const chapter = chaptersQuery.data?.find((item) => item.id === id);
-    return chapter ? `${chapter.number} — ${chapter.name}` : id;
+  const resetSearch = () => {
+    setSearch("");
+    setSelectedNarratorId("");
+    setSelectedHadithId("");
+    setNarratorPage(1);
+    setHadithPage(1);
+    setSelection(null);
+    setAnchor(null);
+    setParams({});
   };
   
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
@@ -421,7 +464,7 @@ export function GraphPage() {
       </Alert>
     );
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} dir="rtl">
       <Typography variant="h4">خريطة الأسانيد</Typography>
       {bundle.stale && (
         <Alert severity="warning">
@@ -430,130 +473,142 @@ export function GraphPage() {
         </Alert>
       )}
       <Stack direction={{ xs: "column", md: "row" }} spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
-        <FormControl sx={{ minWidth: 220 }} size="small">
-          <InputLabel>وضع الخريطة</InputLabel>
-          <Select
-            label="وضع الخريطة"
-            value={mode}
-            onChange={(e) => {
-              setMode(e.target.value as Mode);
-              setSelectedId("");
-              setSelectedHadithId("");
-              setHadithSearch("");
-              setParams({ mode: e.target.value });
-            }}
-          >
-            {Object.entries(modes).map(([key, value]) => (
-              <MenuItem key={key} value={key}>
-                {value}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        {mode !== "all" && (
-          <FormControl sx={{ minWidth: 220 }} size="small">
-            <InputLabel>اختر</InputLabel>
-            <Select
-              label="اختر"
-              value={selectedId}
-              onChange={(e) => {
-                setSelectedId(e.target.value);
-                setSelectedHadithId("");
-                setHadithSearch("");
-                setParams({ mode, id: e.target.value });
-              }}
-            >
-              {options.map((id) => (
-                <MenuItem key={id} value={id}>
-                  {mode === "chapter" ? chapterLabel(id) : label(id)}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
-        )}
         <TextField
-          size="small"
-          label="بحث عن راوٍ"
+          label="بحث عن راوٍ أو حديث"
+          placeholder="اسم الراوي أو رقم الحديث أو جزء من متنه"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(event) => {
+            setSearch(event.target.value);
+            setSelectedHadithId("");
+            setSelectedNarratorId("");
+            setSelection(null);
+            setAnchor(null);
+            setNarratorPage(1);
+            setHadithPage(1);
+          }}
+          sx={{ minWidth: { md: 300 }, flex: 1 }}
+          inputProps={{ dir: "rtl" }}
         />
-        <Box sx={{ position: "relative", minWidth: { md: 260 }, flex: 1 }}>
-          <TextField
-            label="بحث عن حديث"
-            placeholder="رقم الحديث أو جزء من متنه"
-            value={hadithSearch}
-            onChange={(event) => {
-              setHadithSearch(event.target.value);
-              setSelectedHadithId("");
+        <Tooltip title="مسح البحث والعودة إلى الخريطة الكاملة">
+          <span>
+            <IconButton onClick={resetSearch} disabled={!search && !selectedNarratorId && !selectedHadithId}
+              aria-label="مسح البحث والعودة إلى الخريطة الكاملة" color="primary">
+              <RestartAltIcon />
+            </IconButton>
+          </span>
+        </Tooltip>
+      </Stack>
+      <Box ref={splitHost} sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? `minmax(0, ${graphPercent}fr) 16px minmax(0, ${100 - graphPercent}fr)` : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: isResizing ? "none" : "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
+        <Box sx={{ position: "relative", minWidth: 0 }}>
+          <Box
+            ref={host}
+            aria-label="رسم الأسانيد"
+            sx={{
+              minWidth: 0,
+              height: { xs: 480, md: "75vh" },
+              bgcolor: "#faf9f5",
+              border: "1px solid #ddd",
+              borderRadius: 2,
+              cursor: "grab",
+              "&:active": { cursor: "grabbing" },
             }}
-            fullWidth
-            inputProps={{ dir: "rtl" }}
           />
-          {hadithSearch.trim() && !selectedHadithId && (
-            <Paper
-              dir="rtl"
-              sx={{ position: "absolute", top: "100%", right: 0, left: 0, zIndex: 10, p: 1, maxHeight: 260, overflowY: "auto", boxShadow: 4 }}
-            >
+          {selectedHadith && matnCardOpen && <Paper sx={{ position: "absolute", top: 12, insetInlineStart: 12, width: "min(380px, calc(100% - 24px))", maxHeight: "60vh", overflowY: "auto", p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 5, zIndex: 1, direction: "rtl" }}>
+            <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
+              <Typography variant="h6" sx={{ textAlign: "right" }}>متن الحديث {selectedHadith.number}</Typography>
+              <IconButton size="small" aria-label="إغلاق متن الحديث" onClick={() => setMatnCardOpen(false)} sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}><CloseIcon fontSize="small" /></IconButton>
+            </Box>
+            <Typography variant="body2">{selectedHadith.text}</Typography>
+          </Paper>}
+          <Paper sx={{ position: "absolute", insetInlineEnd: 12, bottom: 12, p: 1, maxWidth: { xs: "calc(100% - 170px)", sm: 310 }, display: "flex", flexDirection: { xs: "row", md: search.trim() ? "column" : "row" }, alignItems: "flex-start", flexWrap: { xs: "wrap", md: search.trim() ? "nowrap" : "wrap" }, gap: 0.75, border: "1px solid", borderColor: "divider", boxShadow: 2, zIndex: 1 }}>
+            {generationLegend.map((item) => <Box key={item.label} sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+              <Box aria-hidden="true" sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: item.color, flexShrink: 0 }} />
+              <Typography variant="caption">{item.label}</Typography>
+            </Box>)}
+          </Paper>
+          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "flex", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
+            <Tooltip title="تكبير الخريطة"><IconButton size="small" aria-label="تكبير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}><ZoomInIcon /></IconButton></Tooltip>
+            <Tooltip title="تصغير الخريطة"><IconButton size="small" aria-label="تصغير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}><ZoomOutIcon /></IconButton></Tooltip>
+            <Tooltip title="ملاءمة الخريطة داخل المساحة"><IconButton size="small" aria-label="ملاءمة الخريطة" onClick={() => cy.current && fitGraph(cy.current)}><CenterFocusStrongIcon /></IconButton></Tooltip>
+          </Paper>
+        </Box>
+        <Box role="separator" aria-label="تغيير عرض الخريطة والنتائج" aria-orientation="vertical"
+          aria-valuemin={25} aria-valuemax={75} aria-valuenow={graphPercent} tabIndex={search.trim() ? 0 : -1}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") { event.preventDefault(); setGraphPercent((value) => Math.min(75, value + 10)); }
+            if (event.key === "ArrowRight") { event.preventDefault(); setGraphPercent((value) => Math.max(25, value - 10)); }
+          }}
+          onPointerDown={(event) => {
+            if (event.button !== 0) return;
+            event.preventDefault();
+            event.currentTarget.setPointerCapture(event.pointerId);
+            setIsResizing(true);
+          }}
+          onPointerMove={(event) => {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId) || !splitHost.current) return;
+            const rect = splitHost.current.getBoundingClientRect();
+            const percent = ((rect.right - event.clientX - 8) / (rect.width - 16)) * 100;
+            setGraphPercent(Math.max(25, Math.min(75, Math.round(percent))));
+          }}
+          onPointerUp={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); setIsResizing(false); }}
+          onPointerCancel={() => setIsResizing(false)}
+          onLostPointerCapture={() => setIsResizing(false)}
+          title="اسحب الخط يمينًا أو شمالًا لتغيير المساحة"
+          sx={{ display: { xs: "none", md: "block" }, visibility: search.trim() ? "visible" : "hidden", pointerEvents: search.trim() ? "auto" : "none", position: "relative", height: "75vh", cursor: "col-resize", touchAction: "none", userSelect: "none", "&::before": { content: '""', position: "absolute", top: 0, bottom: 0, left: "calc(50% - 1px)", width: 2, borderRadius: 1, bgcolor: "divider", transition: "background-color 150ms ease, width 150ms ease" }, "&:hover::before, &:focus-visible::before": { width: 4, bgcolor: "primary.main" } }} />
+          <Stack dir="rtl" spacing={1.5} aria-hidden={!search.trim()} sx={{ minWidth: 0, maxHeight: search.trim() ? { xs: "2000px", md: "75vh" } : 0, opacity: search.trim() ? 1 : 0, transform: search.trim() ? "translateX(0)" : "translateX(-12px)", overflow: "hidden", pointerEvents: search.trim() ? "auto" : "none", visibility: search.trim() ? "visible" : "hidden", transition: "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
+            <Paper component="section" aria-label="نتائج الرواة" sx={{ p: 2, border: "1px solid", borderColor: "divider", maxHeight: { md: "36vh" }, overflowY: "auto" }}>
+              <Typography variant="h6">الرواة ({narratorMatches.length})</Typography>
+              {!narratorMatches.length && <Typography color="text.secondary">لا يوجد رواة مطابقون.</Typography>}
+              {narratorMatches.slice((narratorPage - 1) * SEARCH_PAGE_SIZE, narratorPage * SEARCH_PAGE_SIZE).map((node) => (
+                <Stack key={node.narratorId} direction="row" alignItems="center" spacing={0.5}
+                  sx={{ py: 0.75, borderBottom: "1px solid", borderColor: "divider" }}>
+                  <Typography fontWeight={600} sx={{ flex: 1, minWidth: 0 }}>{node.label}</Typography>
+                  <Tooltip title={selectedNarratorId === node.id ? "الراوي معروض على الخريطة" : "عرض أسانيد الراوي على الخريطة"}>
+                    <IconButton size="small" color={selectedNarratorId === node.id ? "secondary" : "primary"}
+                      aria-label={`عرض أسانيد ${node.label} على الخريطة`} aria-pressed={selectedNarratorId === node.id}
+                      onClick={() => { setSelection(null); setAnchor(null); setSelectedNarratorId(node.id); setSelectedHadithId(""); }}>
+                      <AccountTreeOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title="فتح صفحة الراوي في تبويب جديد">
+                    <IconButton component={Link} to={`/narrators/${node.narratorId}`} target="_blank" rel="noopener noreferrer" size="small"
+                      aria-label={`فتح صفحة الراوي ${node.label}`} color="primary">
+                      <OpenInNewOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
+              ))}
+              {narratorMatches.length > SEARCH_PAGE_SIZE && <Pagination page={narratorPage} count={Math.ceil(narratorMatches.length / SEARCH_PAGE_SIZE)} onChange={(_, page) => setNarratorPage(page)} sx={{ mt: 1 }} />}
+            </Paper>
+            <Paper component="section" aria-label="نتائج الأحاديث" sx={{ p: 2, border: "1px solid", borderColor: "divider", maxHeight: { md: "37vh" }, overflowY: "auto" }}>
+              <Typography variant="h6">الأحاديث ({hadithMatches.length})</Typography>
               {hadithsQuery.loading && <Typography>جار تحميل الأحاديث…</Typography>}
               {Boolean(hadithsQuery.error) && <Alert severity="error">تعذر تحميل الأحاديث.</Alert>}
-              {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && (
-                <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>
-              )}
-              {hadithMatches.map((hadith) => (
-                <Button
-                  key={hadith.id}
-                  onClick={() => {
-                    setSearch("");
-                    setSelectedHadithId(hadith.id);
-                  }}
-                  sx={{ display: "block", width: "100%", textAlign: "right", whiteSpace: "normal", direction: "rtl" }}
-                >
-                  حديث {hadith.number} — {hadith.text.slice(0, 110)}{hadith.text.length > 110 ? "…" : ""}
-                </Button>
+              {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>}
+              {hadithMatches.slice((hadithPage - 1) * SEARCH_PAGE_SIZE, hadithPage * SEARCH_PAGE_SIZE).map((hadith) => (
+                <Stack key={hadith.id} direction="row" alignItems="center" spacing={0.5}
+                  sx={{ py: 0.75, borderBottom: "1px solid", borderColor: "divider" }}>
+                  <Typography fontWeight={600} sx={{ flex: 1, minWidth: 0 }}>
+                    حديث {hadith.number} — {hadith.text.slice(0, 90)}{hadith.text.length > 90 ? "…" : ""}
+                  </Typography>
+                  <Tooltip title={selectedHadithId === hadith.id ? "الحديث معروض على الخريطة" : "عرض أسانيد الحديث على الخريطة"}>
+                    <IconButton size="small" color={selectedHadithId === hadith.id ? "secondary" : "primary"}
+                      aria-label={`عرض أسانيد الحديث ${hadith.number} على الخريطة`} aria-pressed={selectedHadithId === hadith.id}
+                      onClick={() => { setSelection(null); setAnchor(null); setSelectedHadithId(hadith.id); setMatnCardOpen(true); setSelectedNarratorId(""); }}>
+                      <AccountTreeOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                  <Tooltip title="فتح صفحة الحديث في تبويب جديد">
+                    <IconButton component={Link} to={`/hadiths/${hadith.id}`} target="_blank" rel="noopener noreferrer" size="small"
+                      aria-label={`فتح صفحة الحديث ${hadith.number}`} color="primary">
+                      <OpenInNewOutlinedIcon fontSize="small" />
+                    </IconButton>
+                  </Tooltip>
+                </Stack>
               ))}
-            </Paper>
-          )}
-        </Box>
-        <Button onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}>
-          تكبير
-        </Button>
-        <Button onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}>
-          تصغير
-        </Button>
-        <Button onClick={() => cy.current && fitGraph(cy.current)}>ملاءمة</Button>
-      </Stack>
-      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: selectedHadith ? "minmax(0, 1fr) minmax(0, 1fr)" : "1fr" }, gap: 2, alignItems: "start" }}>
-        <Box
-          ref={host}
-          aria-label="رسم الأسانيد"
-          sx={{
-            minWidth: 0,
-            height: { xs: 480, md: "75vh" },
-            bgcolor: "#faf9f5",
-            border: "1px solid #ddd",
-            borderRadius: 2,
-          }}
-        />
-        {selectedHadith && (
-          <Stack spacing={1.5} sx={{ minWidth: 0, maxHeight: { md: "75vh" }, overflowY: "auto" }}>
-            <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
-              <Typography fontWeight={700}>متن الحديث {selectedHadith.number}</Typography>
-              <Typography sx={{ mt: 0.5 }}>{selectedHadith.text}</Typography>
-            </Paper>
-            <Paper sx={{ p: 2, border: "1px solid", borderColor: "divider" }}>
-              <Typography variant="h6">أسانيد الحديث</Typography>
-              <Stack spacing={1.5} sx={{ mt: 1 }}>
-                {selectedHadithPaths.map((path, index) => (
-                  <Box key={path.id} sx={{ borderTop: "1px solid", borderColor: "divider", pt: 1.5 }}>
-                    <Typography fontWeight={700}>السند {index + 1}</Typography>
-                    <Typography>{path.originalIsnadText || path.writtenNarratorIds.map(label).join(" ← ")}</Typography>
-                  </Box>
-                ))}
-                {!selectedHadithPaths.length && <Typography color="text.secondary">لا توجد أسانيد مرسومة لهذا الحديث.</Typography>}
-              </Stack>
+              {hadithMatches.length > SEARCH_PAGE_SIZE && <Pagination page={hadithPage} count={Math.ceil(hadithMatches.length / SEARCH_PAGE_SIZE)} onChange={(_, page) => setHadithPage(page)} sx={{ mt: 1 }} />}
             </Paper>
           </Stack>
-        )}
       </Box>
       {!paths.length && (
         <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
@@ -605,24 +660,19 @@ export function GraphPage() {
       >
         {selection && (
           <Stack spacing={1}>
-            <Stack
-              direction="row"
-              justifyContent="space-between"
-              alignItems="flex-start"
-            >
-              <Typography variant="h6">
-                {selection.label}
-              </Typography>
+            <Box sx={{ position: "relative", minHeight: 40, pl: 5 }}>
+              <Typography variant="h6" sx={{ textAlign: "right" }}>{selection.label}</Typography>
               <IconButton
                 aria-label="إغلاق التفاصيل"
+                sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}
                 onClick={() => {
                   setAnchor(null);
                   setSelection(null);
                 }}
               >
-                ×
+                <CloseIcon />
               </IconButton>
-            </Stack>
+            </Box>
             <>
                 <Typography dir="rtl">
                   {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
