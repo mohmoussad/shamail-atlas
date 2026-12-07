@@ -36,7 +36,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
-import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
+// import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
 import type { DuplicateGroup, Narrator, Generation, NarratorAnalytic } from "@shamail/shared";
 import {
@@ -133,7 +133,7 @@ export function NarratorsPage() {
         : (analyticsById.get(b.id)?.[sort] ?? 0) - (analyticsById.get(a.id)?.[sort] ?? 0) || a.name.localeCompare(b.name, "ar"));
   }, [narratorsQuery.data, generation, search, sort, analyticsById]);
 
-  const exportCsv = () => {
+  /* const exportCsv = () => {
     const lines = ["id,name,generation,distinctHadithCount,isnadPathCount,occurrenceCount,teacherCount,studentCount,chapterCount",
       ...filtered.map((narrator) => {
         const row = analyticsById.get(narrator.id);
@@ -146,7 +146,7 @@ export function NarratorsPage() {
     link.download = "narrators.csv";
     link.click();
     URL.revokeObjectURL(url);
-  };
+  }; */
 
   const paged = filtered.slice(
     page * rowsPerPage,
@@ -269,7 +269,7 @@ export function NarratorsPage() {
             <MenuItem value="isnadPathCount">عدد الطرق</MenuItem>
           </TextField>
           <FormControlLabel control={<Checkbox checked={showMore} onChange={(event) => setShowMore(event.target.checked)} />} label="إظهار إحصاءات إضافية" />
-          <Button startIcon={<DownloadOutlinedIcon />} onClick={exportCsv} disabled={!filtered.length || analyticsLoading || analyticsError}>تصدير CSV</Button>
+          {/* <Button startIcon={<DownloadOutlinedIcon />} onClick={exportCsv} disabled={!filtered.length || analyticsLoading || analyticsError}>تصدير CSV</Button> */}
         </Stack>
         <Typography
           variant="caption"
@@ -309,10 +309,9 @@ export function NarratorsPage() {
                   <TableCell>الاسم</TableCell>
                   <TableCell>الاسم الكامل</TableCell>
                   <TableCell>الطبقة</TableCell>
-                  <TableCell>الوفاة</TableCell>
                   <TableCell>الأحاديث المرتبطة</TableCell>
                   <TableCell>الطرق</TableCell>
-                  {showMore && <><TableCell>الورود</TableCell><TableCell>الشيوخ</TableCell><TableCell>التلاميذ</TableCell><TableCell>الأبواب</TableCell></>}
+                  {showMore && <><TableCell>الوفاة</TableCell><TableCell>الورود</TableCell><TableCell>الشيوخ</TableCell><TableCell>التلاميذ</TableCell><TableCell>الأبواب</TableCell></>}
                   <TableCell>الخريطة</TableCell>
                   {canManage ? (
                     <TableCell align="left">إجراءات</TableCell>
@@ -370,7 +369,6 @@ export function NarratorsPage() {
                       <TableCell>
                         <GenerationChip generation={narrator.generation} />
                       </TableCell>
-                      <TableCell>{formatYear(narrator.deathYear)}</TableCell>
                       <TableCell>
                         {usage > 0 ? (
                           <Chip
@@ -385,7 +383,7 @@ export function NarratorsPage() {
                         )}
                       </TableCell>
                       <TableCell>{stats?.isnadPathCount ?? 0}</TableCell>
-                      {showMore && <><TableCell>{stats?.occurrenceCount ?? 0}</TableCell><TableCell>{stats?.teacherIds.length ?? 0}</TableCell><TableCell>{stats?.studentIds.length ?? 0}</TableCell><TableCell>{stats?.chapterIds.length ?? 0}</TableCell></>}
+                      {showMore && <><TableCell>{formatYear(narrator.deathYear)}</TableCell><TableCell>{stats?.occurrenceCount ?? 0}</TableCell><TableCell>{stats?.teacherIds.length ?? 0}</TableCell><TableCell>{stats?.studentIds.length ?? 0}</TableCell><TableCell>{stats?.chapterIds.length ?? 0}</TableCell></>}
                       <TableCell><Tooltip title="عرض أسانيد الراوي على الخريطة"><IconButton component={RouterLink} to={`/graph?narrator=${narrator.id}`} size="small" aria-label={`عرض أسانيد ${narrator.name} على الخريطة`}><AccountTreeOutlinedIcon fontSize="small" /></IconButton></Tooltip></TableCell>
                       {canManage ? (
                         <TableCell align="left">
