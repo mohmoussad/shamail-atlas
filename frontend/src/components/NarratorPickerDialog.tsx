@@ -45,7 +45,9 @@ export function NarratorPickerDialog({
             narrator.aliases.some((alias) => matchesArabicQuery(alias, query)),
         )
       : narrators;
-    return [...filtered].sort((a, b) => a.name.localeCompare(b.name, "ar")).slice(0, 80);
+    return [...filtered]
+      .sort((a, b) => a.name.localeCompare(b.name, "ar"))
+      .slice(0, 80);
   }, [input, narrators]);
 
   const handleClose = () => {
@@ -59,7 +61,8 @@ export function NarratorPickerDialog({
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
           <Typography variant="body2" color="text.secondary">
-            ابحث عن راوٍ موجود بالاسم أو الكنى. يمكنك إنشاء راوٍ جديد دون مغادرة الصفحة.
+            ابحث عن راوٍ موجود بالاسم أو الكنى. يمكنك إنشاء راوٍ جديد دون مغادرة
+            الصفحة.
           </Typography>
           <Autocomplete
             openOnFocus
@@ -83,7 +86,9 @@ export function NarratorPickerDialog({
                   </Typography>
                   <Typography variant="caption" color="text.secondary" noWrap>
                     {option.fullName || "لم يُسجل اسم كامل"}
-                    {option.deathYear !== null ? ` · ت ${option.deathYear} هـ` : ""}
+                    {option.deathYear !== null
+                      ? ` · ت ${option.deathYear} هـ`
+                      : ""}
                   </Typography>
                 </Box>
                 <GenerationChip generation={option.generation} />
@@ -117,7 +122,8 @@ export function NarratorPickerDialog({
                 لم تجد الراوي؟
               </Typography>
               <Typography variant="caption" color="text.secondary">
-                أنشئ هوية جديدة الآن{input.trim() ? ` بالاسم «${input.trim()}»` : ""}.
+                أنشئ هوية جديدة الآن
+                {input.trim() ? ` بالاسم «${input.trim()}»` : ""}.
               </Typography>
             </Box>
             <Button

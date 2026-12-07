@@ -40,11 +40,7 @@ import {
   GENERATION_LABELS,
   matchesArabicQuery,
 } from "@shamail/shared";
-import {
-  useDuplicateNarrators,
-  useHadiths,
-  useNarrators,
-} from "../data/hooks";
+import { useDuplicateNarrators, useHadiths, useNarrators } from "../data/hooks";
 import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
@@ -112,7 +108,10 @@ export function NarratorsPage() {
       .sort((a, b) => a.name.localeCompare(b.name, "ar"));
   }, [narratorsQuery.data, generation, search]);
 
-  const paged = filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+  const paged = filtered.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage,
+  );
 
   const refreshAll = () => {
     narratorsQuery.reload();
@@ -176,7 +175,10 @@ export function NarratorsPage() {
       />
 
       {narratorsQuery.error ? (
-        <ErrorAlert error={narratorsQuery.error} onRetry={narratorsQuery.reload} />
+        <ErrorAlert
+          error={narratorsQuery.error}
+          onRetry={narratorsQuery.reload}
+        />
       ) : null}
 
       <Paper sx={{ p: 2, mb: 2.5 }}>
@@ -215,7 +217,11 @@ export function NarratorsPage() {
             ))}
           </TextField>
         </Stack>
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block", mt: 1 }}
+        >
           البحث يتجاهل التشكيل والتطويل وفروق الألف. النص المخزن لا يتغير.
         </Typography>
       </Paper>
@@ -223,7 +229,11 @@ export function NarratorsPage() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<PeopleOutlineIcon />}
-          title={narratorsQuery.data?.length ? "لا توجد نتائج مطابقة" : "لم يُضف أي راوٍ بعد"}
+          title={
+            narratorsQuery.data?.length
+              ? "لا توجد نتائج مطابقة"
+              : "لم يُضف أي راوٍ بعد"
+          }
           description={
             narratorsQuery.data?.length
               ? "جرّب تغيير عبارة البحث أو تصفية الطبقة."
@@ -247,7 +257,9 @@ export function NarratorsPage() {
                   <TableCell>الطبقة</TableCell>
                   <TableCell>الوفاة</TableCell>
                   <TableCell>الأحاديث المرتبطة</TableCell>
-                  {canManage ? <TableCell align="left">إجراءات</TableCell> : null}
+                  {canManage ? (
+                    <TableCell align="left">إجراءات</TableCell>
+                  ) : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -265,7 +277,13 @@ export function NarratorsPage() {
                       }}
                     >
                       <TableCell>
-                        <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                        <Stack
+                          direction="row"
+                          spacing={1}
+                          alignItems="center"
+                          flexWrap="wrap"
+                          useFlexGap
+                        >
                           <Link
                             component={RouterLink}
                             to={`/narrators/${narrator.id}`}
@@ -297,7 +315,11 @@ export function NarratorsPage() {
                       <TableCell>{formatYear(narrator.deathYear)}</TableCell>
                       <TableCell>
                         {usage > 0 ? (
-                          <Chip label={`${usage} حديث`} size="small" variant="outlined" />
+                          <Chip
+                            label={`${usage} حديث`}
+                            size="small"
+                            variant="outlined"
+                          />
                         ) : (
                           <Typography variant="body2" color="text.secondary">
                             غير مستخدم
@@ -309,7 +331,9 @@ export function NarratorsPage() {
                           <Tooltip title="عرض التفاصيل">
                             <IconButton
                               size="small"
-                              onClick={() => navigate(`/narrators/${narrator.id}`)}
+                              onClick={() =>
+                                navigate(`/narrators/${narrator.id}`)
+                              }
                               aria-label="عرض التفاصيل"
                             >
                               <VisibilityOutlinedIcon fontSize="small" />
@@ -318,7 +342,9 @@ export function NarratorsPage() {
                           <Tooltip title="تعديل">
                             <IconButton
                               size="small"
-                              onClick={() => navigate(`/narrators/${narrator.id}/edit`)}
+                              onClick={() =>
+                                navigate(`/narrators/${narrator.id}/edit`)
+                              }
                               aria-label="تعديل"
                             >
                               <EditOutlinedIcon fontSize="small" />
@@ -370,7 +396,11 @@ export function NarratorsPage() {
               `${from}–${to} من ${count !== -1 ? count : `أكثر من ${to}`}`
             }
             getItemAriaLabel={(type) =>
-              type === "next" ? "الصفحة التالية" : type === "previous" ? "الصفحة السابقة" : ""
+              type === "next"
+                ? "الصفحة التالية"
+                : type === "previous"
+                  ? "الصفحة السابقة"
+                  : ""
             }
           />
         </Paper>
@@ -393,7 +423,9 @@ export function NarratorsPage() {
           setDeleteError(null);
         }}
       >
-        {deleteError ? <ErrorAlert error={deleteError} title="تعذر الحذف" /> : null}
+        {deleteError ? (
+          <ErrorAlert error={deleteError} title="تعذر الحذف" />
+        ) : null}
       </ConfirmDialog>
 
       <Dialog
@@ -405,8 +437,8 @@ export function NarratorsPage() {
         <DialogTitle>تنبيهات التشابه المحتمل</DialogTitle>
         <DialogContent>
           <Alert severity="info" sx={{ mb: 2 }}>
-            هذه تنبيهات آلية للمراجعة فقط. قد تكون الأسماء المتشابهة لروايات مختلفة،
-            ولا يقوم التطبيق بدمج الهويات أو تعديلها تلقائيًا.
+            هذه تنبيهات آلية للمراجعة فقط. قد تكون الأسماء المتشابهة لروايات
+            مختلفة، ولا يقوم التطبيق بدمج الهويات أو تعديلها تلقائيًا.
           </Alert>
           <Stack spacing={2}>
             {(duplicatesQuery.data?.groups ?? []).map((group) => (
@@ -431,10 +463,23 @@ export function NarratorsPage() {
 function DuplicateGroupCard({ group }: { group: DuplicateGroup }) {
   return (
     <Paper variant="outlined" sx={{ p: 2 }}>
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }} flexWrap="wrap" useFlexGap>
+      <Stack
+        direction="row"
+        spacing={1}
+        alignItems="center"
+        sx={{ mb: 1 }}
+        flexWrap="wrap"
+        useFlexGap
+      >
         <Typography variant="subtitle2">أسباب التنبيه:</Typography>
         {group.reasons.map((reason) => (
-          <Chip key={reason} label={reason} size="small" color="warning" variant="outlined" />
+          <Chip
+            key={reason}
+            label={reason}
+            size="small"
+            color="warning"
+            variant="outlined"
+          />
         ))}
       </Stack>
       <Divider sx={{ mb: 1.5 }} />
@@ -442,7 +487,12 @@ function DuplicateGroupCard({ group }: { group: DuplicateGroup }) {
         {group.narrators.map((narrator) => (
           <Box
             key={narrator.id}
-            sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}
+            sx={{
+              display: "flex",
+              gap: 1,
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
           >
             <Link
               component={RouterLink}
@@ -467,7 +517,11 @@ function DuplicateGroupCard({ group }: { group: DuplicateGroup }) {
         ))}
       </Stack>
       {group.reasons.some((reason) => reason.includes("تشابه")) ? (
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1.5 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block", mt: 1.5 }}
+        >
           راجع النسب والطبقة والوفاة وسائر المصادر قبل أي دمج يدوي.
         </Typography>
       ) : null}

@@ -8,10 +8,7 @@ import {
   type IsnadTermination,
 } from "@shamail/shared";
 
-const statusColors: Record<
-  HadithStatus,
-  "default" | "warning" | "success"
-> = {
+const statusColors: Record<HadithStatus, "default" | "warning" | "success"> = {
   draft: "default",
   reviewed: "warning",
   verified: "success",

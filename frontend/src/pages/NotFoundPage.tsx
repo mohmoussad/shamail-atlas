@@ -16,7 +16,9 @@ export function NotFoundPage() {
       }}
     >
       <Box>
-        <SearchOffOutlinedIcon sx={{ fontSize: 64, color: "text.disabled", mb: 2 }} />
+        <SearchOffOutlinedIcon
+          sx={{ fontSize: 64, color: "text.disabled", mb: 2 }}
+        />
         <Typography variant="h4" sx={{ mb: 1 }}>
           الصفحة غير موجودة
         </Typography>

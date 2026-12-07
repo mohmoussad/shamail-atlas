@@ -31,10 +31,16 @@ export function EmptyState({
       }}
     >
       <Stack spacing={1.5} alignItems="center">
-        {icon ? <Box sx={{ color: "text.secondary", fontSize: 42 }}>{icon}</Box> : null}
+        {icon ? (
+          <Box sx={{ color: "text.secondary", fontSize: 42 }}>{icon}</Box>
+        ) : null}
         <Typography variant="h6">{title}</Typography>
         {description ? (
-          <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 520 }}>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ maxWidth: 520 }}
+          >
             {description}
           </Typography>
         ) : null}

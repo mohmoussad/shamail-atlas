@@ -30,7 +30,10 @@ export function narratorMap(narrators: Narrator[]): Map<string, Narrator> {
   return new Map(narrators.map((narrator) => [narrator.id, narrator]));
 }
 
-export function chainLabel(ids: string[], narratorById: Map<string, Narrator>): string {
+export function chainLabel(
+  ids: string[],
+  narratorById: Map<string, Narrator>,
+): string {
   if (ids.length === 0) return "إسناد فارغ";
   return ids
     .map((id) => narratorById.get(id)?.name ?? `غير معروف (${id})`)

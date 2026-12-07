@@ -65,7 +65,10 @@ export function NarratorDetailsPage() {
     return (
       <>
         <PageHeader title="بيانات الراوي" />
-        <ErrorAlert error={narratorQuery.error} onRetry={narratorQuery.reload} />
+        <ErrorAlert
+          error={narratorQuery.error}
+          onRetry={narratorQuery.reload}
+        />
       </>
     );
   }
@@ -90,7 +93,9 @@ export function NarratorDetailsPage() {
 
   return (
     <>
-      <Button component={RouterLink} to={`/graph?narrator=${id}`}>عرض شبكة الراوي</Button>
+      <Button component={RouterLink} to={`/graph?narrator=${id}`}>
+        عرض شبكة الراوي
+      </Button>
       <Button
         startIcon={<ArrowForwardIcon />}
         onClick={() => navigate("/narrators")}
@@ -161,7 +166,11 @@ export function NarratorDetailsPage() {
             <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
               <GenerationChip generation={narrator.generation} />
               {narrator.tabaqa !== null ? (
-                <Chip label={`الطبقة: ${narrator.tabaqa}`} size="small" variant="outlined" />
+                <Chip
+                  label={`الطبقة: ${narrator.tabaqa}`}
+                  size="small"
+                  variant="outlined"
+                />
               ) : null}
             </Stack>
 
@@ -170,7 +179,13 @@ export function NarratorDetailsPage() {
                 الأسماء البديلة والكنى
               </Typography>
               {narrator.aliases.length > 0 ? (
-                <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 0.75 }}>
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  flexWrap="wrap"
+                  useFlexGap
+                  sx={{ mt: 0.75 }}
+                >
                   {narrator.aliases.map((alias) => (
                     <Chip key={alias} label={alias} size="small" />
                   ))}
@@ -189,12 +204,25 @@ export function NarratorDetailsPage() {
                 gap: 1.5,
               }}
             >
-              <InfoItem label="سنة الميلاد" value={formatYear(narrator.birthYear)} />
-              <InfoItem label="سنة الوفاة" value={formatYear(narrator.deathYear)} />
-              <InfoItem label="مكان الميلاد" value={narrator.birthPlace || "—"} />
+              <InfoItem
+                label="سنة الميلاد"
+                value={formatYear(narrator.birthYear)}
+              />
+              <InfoItem
+                label="سنة الوفاة"
+                value={formatYear(narrator.deathYear)}
+              />
+              <InfoItem
+                label="مكان الميلاد"
+                value={narrator.birthPlace || "—"}
+              />
               <InfoItem
                 label="أماكن الإقامة"
-                value={narrator.residence.length ? narrator.residence.join("، ") : "—"}
+                value={
+                  narrator.residence.length
+                    ? narrator.residence.join("، ")
+                    : "—"
+                }
               />
             </Box>
 
@@ -202,7 +230,11 @@ export function NarratorDetailsPage() {
               <>
                 <Divider />
                 <Box>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="subtitle2"
+                    color="text.secondary"
+                    sx={{ mb: 0.5 }}
+                  >
                     ترجمة موجزة
                   </Typography>
                   <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
@@ -216,7 +248,11 @@ export function NarratorDetailsPage() {
               <>
                 <Divider />
                 <Box>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="subtitle2"
+                    color="text.secondary"
+                    sx={{ mb: 0.5 }}
+                  >
                     المراجع
                   </Typography>
                   <List dense disablePadding>
@@ -237,7 +273,11 @@ export function NarratorDetailsPage() {
               <>
                 <Divider />
                 <Box>
-                  <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.5 }}>
+                  <Typography
+                    variant="subtitle2"
+                    color="text.secondary"
+                    sx={{ mb: 0.5 }}
+                  >
                     ملاحظات
                   </Typography>
                   <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
@@ -277,9 +317,9 @@ export function NarratorDetailsPage() {
           </Box>
 
           <Alert severity="info">
-            العلاقات التالية مستخرجة فقط من الأسانيد الموجودة في هذه المجموعة، وليست
-            قائمة شاملة بالشيوخ والتلاميذ تاريخيًا. تُعدّ علاقة «شيخ» بين راوٍ ومن يليه
-            في الطريق المخزن، و«تلميذ» بين راوٍ ومن يسبقه.
+            العلاقات التالية مستخرجة فقط من الأسانيد الموجودة في هذه المجموعة،
+            وليست قائمة شاملة بالشيوخ والتلاميذ تاريخيًا. تُعدّ علاقة «شيخ» بين
+            راوٍ ومن يليه في الطريق المخزن، و«تلميذ» بين راوٍ ومن يسبقه.
           </Alert>
 
           <Box
@@ -393,7 +433,9 @@ export function NarratorDetailsPage() {
           setDeleteError(null);
         }}
       >
-        {deleteError ? <ErrorAlert error={deleteError} title="تعذر الحذف" /> : null}
+        {deleteError ? (
+          <ErrorAlert error={deleteError} title="تعذر الحذف" />
+        ) : null}
       </ConfirmDialog>
 
       <Notification
@@ -404,7 +446,10 @@ export function NarratorDetailsPage() {
 
       <Box sx={{ mt: 3, display: "flex", justifyContent: "flex-start" }}>
         <Tooltip title="إحصاءات الراوي">
-          <IconButton onClick={() => statsQuery.reload()} aria-label="تحديث الإحصاءات">
+          <IconButton
+            onClick={() => statsQuery.reload()}
+            aria-label="تحديث الإحصاءات"
+          >
             <NumbersOutlinedIcon fontSize="small" />
           </IconButton>
         </Tooltip>
@@ -464,7 +509,11 @@ function RelationList({
               >
                 {relation.narratorName}
               </Link>
-              <Chip label={`${relation.count} مرة`} size="small" variant="outlined" />
+              <Chip
+                label={`${relation.count} مرة`}
+                size="small"
+                variant="outlined"
+              />
             </Box>
           ))}
         </Stack>

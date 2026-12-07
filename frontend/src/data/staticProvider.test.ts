@@ -95,7 +95,9 @@ describe("StaticDataProvider", () => {
       return fetchImpl(input);
     });
     const provider = new StaticDataProvider({ baseUrl: "/shamail-atlas/" });
-    await expect(provider.reads.getStatistics()).resolves.toEqual(calculateStatistics(dataset));
+    await expect(provider.reads.getStatistics()).resolves.toEqual(
+      calculateStatistics(dataset),
+    );
     expect(calls).toEqual(["/shamail-atlas/data/statistics.json"]);
   });
   it("is read-only and never exposes write capabilities", () => {
@@ -139,7 +141,10 @@ describe("StaticDataProvider", () => {
   });
 
   it("throws a typed request error for records missing from the published data", async () => {
-    const provider = new StaticDataProvider({ baseUrl: "/", fetchImpl: createFetch().fetchImpl });
+    const provider = new StaticDataProvider({
+      baseUrl: "/",
+      fetchImpl: createFetch().fetchImpl,
+    });
 
     await expect(provider.reads.getHadith("h999")).rejects.toMatchObject({
       code: "NOT_FOUND",
@@ -160,9 +165,12 @@ describe("StaticDataProvider", () => {
   });
 
   it("computes narrator statistics locally from the published dataset", async () => {
-    const provider = new StaticDataProvider({ baseUrl: "/", fetchImpl: createFetch().fetchImpl });
-    await expect(
-      provider.reads.getNarratorStatistics("n001"),
-    ).resolves.toEqual(calculateNarratorStatistics(dataset, "n001"));
+    const provider = new StaticDataProvider({
+      baseUrl: "/",
+      fetchImpl: createFetch().fetchImpl,
+    });
+    await expect(provider.reads.getNarratorStatistics("n001")).resolves.toEqual(
+      calculateNarratorStatistics(dataset, "n001"),
+    );
   });
 });

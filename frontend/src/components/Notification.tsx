@@ -20,7 +20,12 @@ export function Notification({
       onClose={onClose}
       anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
     >
-      <Alert severity={severity} onClose={onClose} variant="filled" sx={{ width: "100%" }}>
+      <Alert
+        severity={severity}
+        onClose={onClose}
+        variant="filled"
+        sx={{ width: "100%" }}
+      >
         {message}
       </Alert>
     </Snackbar>

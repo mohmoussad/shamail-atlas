@@ -33,8 +33,13 @@ export function ChainDisplay({
 
   if (narratorIds.length === 0) {
     return (
-      <Paper variant="outlined" sx={{ p: 2, textAlign: "center", color: "text.secondary" }}>
-        <Typography variant="body2">هذا الطريق لا يحتوي على رواة بعد.</Typography>
+      <Paper
+        variant="outlined"
+        sx={{ p: 2, textAlign: "center", color: "text.secondary" }}
+      >
+        <Typography variant="body2">
+          هذا الطريق لا يحتوي على رواة بعد.
+        </Typography>
       </Paper>
     );
   }
@@ -63,7 +68,9 @@ export function ChainDisplay({
                 gap: 1.5,
                 flexWrap: "wrap",
                 borderColor: repeated ? "warning.main" : "divider",
-                bgcolor: repeated ? "rgba(178, 106, 27, 0.04)" : "background.paper",
+                bgcolor: repeated
+                  ? "rgba(178, 106, 27, 0.04)"
+                  : "background.paper",
               }}
             >
               <Tooltip title="الموضع في الترتيب المخزن (من المترجم إلى صاحب الأصل)">
@@ -91,14 +98,25 @@ export function ChainDisplay({
                   </Typography>
                 )}
                 {narrator?.fullName ? (
-                  <Typography variant="caption" color="text.secondary" display="block">
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    display="block"
+                  >
                     {narrator.fullName}
                   </Typography>
                 ) : null}
               </Box>
-              {narrator ? <GenerationChip generation={narrator.generation} /> : null}
+              {narrator ? (
+                <GenerationChip generation={narrator.generation} />
+              ) : null}
               {repeated ? (
-                <Chip label="متكرر في السلسلة" color="warning" size="small" variant="outlined" />
+                <Chip
+                  label="متكرر في السلسلة"
+                  color="warning"
+                  size="small"
+                  variant="outlined"
+                />
               ) : null}
             </Paper>
           </Box>

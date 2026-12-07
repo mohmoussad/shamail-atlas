@@ -53,7 +53,10 @@ export function ChaptersPage() {
   const hadithsQuery = useHadiths();
 
   const [search, setSearch] = useState("");
-  const [dialog, setDialog] = useState<ChapterDialogState>({ open: false, chapter: null });
+  const [dialog, setDialog] = useState<ChapterDialogState>({
+    open: false,
+    chapter: null,
+  });
   const [form, setForm] = useState({ number: "", name: "", notes: "" });
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<unknown>(null);
@@ -84,7 +87,10 @@ export function ChaptersPage() {
   );
 
   const openAdd = () => {
-    const maximum = Math.max(0, ...(chaptersQuery.data ?? []).map((chapter) => chapter.number));
+    const maximum = Math.max(
+      0,
+      ...(chaptersQuery.data ?? []).map((chapter) => chapter.number),
+    );
     setForm({ number: String(maximum + 1), name: "", notes: "" });
     setFormError(null);
     setDialog({ open: true, chapter: null });
@@ -103,7 +109,9 @@ export function ChaptersPage() {
   const handleSave = async () => {
     const number = Number(form.number);
     if (!form.number.trim() || !Number.isInteger(number) || number <= 0) {
-      setFormError(new Error("رقم الباب يجب أن يكون عددًا صحيحًا أكبر من صفر."));
+      setFormError(
+        new Error("رقم الباب يجب أن يكون عددًا صحيحًا أكبر من صفر."),
+      );
       return;
     }
     if (!form.name.trim()) {
@@ -172,7 +180,11 @@ export function ChaptersPage() {
         }
         actions={
           canManage ? (
-            <Button variant="contained" startIcon={<AddIcon />} onClick={openAdd}>
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={openAdd}
+            >
               إضافة باب
             </Button>
           ) : undefined
@@ -180,7 +192,10 @@ export function ChaptersPage() {
       />
 
       {chaptersQuery.error ? (
-        <ErrorAlert error={chaptersQuery.error} onRetry={chaptersQuery.reload} />
+        <ErrorAlert
+          error={chaptersQuery.error}
+          onRetry={chaptersQuery.reload}
+        />
       ) : null}
 
       <Paper sx={{ p: 2, mb: 2.5 }}>
@@ -202,7 +217,11 @@ export function ChaptersPage() {
       {chapters.length === 0 ? (
         <EmptyState
           icon={<MenuBookOutlinedIcon />}
-          title={(chaptersQuery.data?.length ?? 0) > 0 ? "لا توجد أبواب مطابقة" : "لم تُضف أي أبواب بعد"}
+          title={
+            (chaptersQuery.data?.length ?? 0) > 0
+              ? "لا توجد أبواب مطابقة"
+              : "لم تُضف أي أبواب بعد"
+          }
           description={
             (chaptersQuery.data?.length ?? 0) > 0
               ? "جرّب عبارة بحث أخرى."
@@ -227,7 +246,9 @@ export function ChaptersPage() {
                   <TableCell>اسم الباب</TableCell>
                   <TableCell>عدد الأحاديث</TableCell>
                   <TableCell>ملاحظات</TableCell>
-                  {canManage ? <TableCell align="left">إجراءات</TableCell> : null}
+                  {canManage ? (
+                    <TableCell align="left">إجراءات</TableCell>
+                  ) : null}
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -239,11 +260,16 @@ export function ChaptersPage() {
                         <Chip
                           label={chapter.number}
                           size="small"
-                          sx={{ bgcolor: "rgba(17,92,76,0.08)", fontWeight: 700 }}
+                          sx={{
+                            bgcolor: "rgba(17,92,76,0.08)",
+                            fontWeight: 700,
+                          }}
                         />
                       </TableCell>
                       <TableCell>
-                        <Typography sx={{ fontWeight: 600 }}>{chapter.name}</Typography>
+                        <Typography sx={{ fontWeight: 600 }}>
+                          {chapter.name}
+                        </Typography>
                       </TableCell>
                       <TableCell>
                         {count > 0 ? (
@@ -316,20 +342,28 @@ export function ChaptersPage() {
 
       <Dialog
         open={dialog.open}
-        onClose={saving ? undefined : () => setDialog({ open: false, chapter: null })}
+        onClose={
+          saving ? undefined : () => setDialog({ open: false, chapter: null })
+        }
         maxWidth="sm"
         fullWidth
       >
-        <DialogTitle>{dialog.chapter ? "تعديل الباب" : "إضافة باب"}</DialogTitle>
+        <DialogTitle>
+          {dialog.chapter ? "تعديل الباب" : "إضافة باب"}
+        </DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ pt: 1 }}>
-            {formError ? <ErrorAlert error={formError} title="تعذر حفظ الباب" /> : null}
+            {formError ? (
+              <ErrorAlert error={formError} title="تعذر حفظ الباب" />
+            ) : null}
             <Stack direction="row" spacing={2}>
               <TextField
                 label="رقم الباب"
                 required
                 value={form.number}
-                onChange={(event) => setForm({ ...form, number: event.target.value })}
+                onChange={(event) =>
+                  setForm({ ...form, number: event.target.value })
+                }
                 inputProps={{ inputMode: "numeric" }}
                 sx={{ width: 150 }}
                 autoFocus
@@ -339,20 +373,27 @@ export function ChaptersPage() {
                 required
                 fullWidth
                 value={form.name}
-                onChange={(event) => setForm({ ...form, name: event.target.value })}
+                onChange={(event) =>
+                  setForm({ ...form, name: event.target.value })
+                }
               />
             </Stack>
             <TextField
               label="ملاحظات"
               value={form.notes}
-              onChange={(event) => setForm({ ...form, notes: event.target.value })}
+              onChange={(event) =>
+                setForm({ ...form, notes: event.target.value })
+              }
               multiline
               minRows={3}
             />
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
-          <Button onClick={() => setDialog({ open: false, chapter: null })} disabled={saving}>
+          <Button
+            onClick={() => setDialog({ open: false, chapter: null })}
+            disabled={saving}
+          >
             إلغاء
           </Button>
           <Button variant="contained" onClick={handleSave} disabled={saving}>
@@ -378,7 +419,9 @@ export function ChaptersPage() {
           setDeleteError(null);
         }}
       >
-        {deleteError ? <ErrorAlert error={deleteError} title="تعذر الحذف" /> : null}
+        {deleteError ? (
+          <ErrorAlert error={deleteError} title="تعذر الحذف" />
+        ) : null}
       </ConfirmDialog>
 
       <Notification

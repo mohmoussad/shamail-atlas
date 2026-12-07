@@ -45,7 +45,10 @@ const generationLegend = [
 
 function balanceLayers(instance: Core) {
   const rows: NodeSingular[][] = [];
-  const nodes = instance.nodes().toArray().sort((a, b) => a.position("y") - b.position("y"));
+  const nodes = instance
+    .nodes()
+    .toArray()
+    .sort((a, b) => a.position("y") - b.position("y"));
   if (!nodes.length) return;
   const prophet = instance.getElementById("virtual:prophet");
   const bounds = instance.nodes().boundingBox();
@@ -78,7 +81,10 @@ function fitGraph(instance: Core, focusOnMobile = false) {
   if (focusOnMobile) {
     const root = instance.getElementById("virtual:prophet");
     if (root.nonempty()) {
-      const zoom = Math.min(instance.maxZoom(), Math.max(instance.zoom(), 0.45));
+      const zoom = Math.min(
+        instance.maxZoom(),
+        Math.max(instance.zoom(), 0.45),
+      );
       instance.zoom(zoom);
       instance.pan({
         x: instance.width() / 2 - root.position("x") * zoom,
@@ -97,7 +103,11 @@ function sizeLabelsForZoom(instance: Core, scale: number) {
   });
 }
 
-function highlightHadith(instance: Core, paths: GraphData["paths"], hadithId: string) {
+function highlightHadith(
+  instance: Core,
+  paths: GraphData["paths"],
+  hadithId: string,
+) {
   instance.elements().removeClass("dim highlight");
   const selectedPaths = paths.filter((path) => path.hadithId === hadithId);
   if (!selectedPaths.length) return;
@@ -153,12 +163,18 @@ export function GraphPage() {
     const matches = (graph?.nodes ?? []).filter(
       (node) => node.narratorId && matchesArabicQuery(node.label, query),
     );
-    return [...new Map(matches.map((node) => [node.narratorId, node])).values()];
+    return [
+      ...new Map(matches.map((node) => [node.narratorId, node])).values(),
+    ];
   }, [search, graph]);
-  const selectedHadith = hadithsQuery.data?.find((hadith) => hadith.id === selectedHadithId);
+  const selectedHadith = hadithsQuery.data?.find(
+    (hadith) => hadith.id === selectedHadithId,
+  );
   useEffect(() => {
     if (linkedHadithId) {
-      const hadith = hadithsQuery.data?.find((item) => item.id === linkedHadithId);
+      const hadith = hadithsQuery.data?.find(
+        (item) => item.id === linkedHadithId,
+      );
       if (hadith) {
         setSearch(String(hadith.number));
         setSelectedHadithId(hadith.id);
@@ -166,7 +182,9 @@ export function GraphPage() {
         setSelectedNarratorId("");
       }
     } else if (linkedNarratorId) {
-      const narrator = graph?.nodes.find((node) => node.narratorId === linkedNarratorId);
+      const narrator = graph?.nodes.find(
+        (node) => node.narratorId === linkedNarratorId,
+      );
       if (narrator) {
         setSearch(narrator.label);
         setSelectedNarratorId(narrator.id);
@@ -250,9 +268,18 @@ export function GraphPage() {
               data: {
                 id: n.id,
                 label: n.label,
-                size: n.type === "prophet"
-                  ? 48
-                  : Math.min(76, 24 + 7 * Math.sqrt(graph.nodes.find((node) => node.id === n.id)?.isnadPathCount ?? 1)),
+                size:
+                  n.type === "prophet"
+                    ? 48
+                    : Math.min(
+                        76,
+                        24 +
+                          7 *
+                            Math.sqrt(
+                              graph.nodes.find((node) => node.id === n.id)
+                                ?.isnadPathCount ?? 1,
+                            ),
+                      ),
                 kind: n.type,
                 generation: n.generation,
               },
@@ -371,13 +398,18 @@ export function GraphPage() {
         });
         const showSelectedNarrator = () => {
           if (!selectedNarratorId || !host.current) return;
-          const node = visible.nodes.find((item) => item.id === selectedNarratorId);
+          const node = visible.nodes.find(
+            (item) => item.id === selectedNarratorId,
+          );
           const element = instance.getElementById(selectedNarratorId);
           if (!node || element.empty()) return;
           const rect = host.current.getBoundingClientRect();
           const position = element.renderedPosition();
           setSelection(node);
-          setAnchor({ left: rect.left + position.x, top: rect.top + position.y });
+          setAnchor({
+            left: rect.left + position.x,
+            top: rect.top + position.y,
+          });
         };
         instance.on("layoutstop", () => {
           balanceLayers(instance);
@@ -386,7 +418,9 @@ export function GraphPage() {
           highlightHadith(instance, paths, selectedHadithId);
           showSelectedNarrator();
         });
-        instance.on("zoom", () => sizeLabelsForZoom(instance, labelScale.current));
+        instance.on("zoom", () =>
+          sizeLabelsForZoom(instance, labelScale.current),
+        );
         instance.on("zoom pan", () => setAnchor(null));
         instance.on("tap", "node", (event) => {
           const id = event.target.id() as string;
@@ -424,9 +458,21 @@ export function GraphPage() {
       cy.current?.destroy();
       cy.current = null;
     };
-  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId, selectedNarratorId, isMobile]);
+  }, [
+    graph,
+    visible,
+    bundle?.stale,
+    metric,
+    paths,
+    selectedHadithId,
+    selectedNarratorId,
+    isMobile,
+  ]);
   useEffect(() => {
-    if (selectedHadithId && !graph?.paths.some((path) => path.hadithId === selectedHadithId)) {
+    if (
+      selectedHadithId &&
+      !graph?.paths.some((path) => path.hadithId === selectedHadithId)
+    ) {
       setSelectedHadithId("");
     }
   }, [selectedHadithId, graph]);
@@ -457,14 +503,30 @@ export function GraphPage() {
   const label = (id: string) =>
     graph?.nodes.find((n) => n.id === id)?.label ?? id;
   const directTeachers = selection
-    ? [...new Set(visible.edges
-        .filter((edge) => edge.type === "transmission" && edge.target === selection.id && edge.source !== "virtual:prophet")
-        .map((edge) => label(edge.source)))]
+    ? [
+        ...new Set(
+          visible.edges
+            .filter(
+              (edge) =>
+                edge.type === "transmission" &&
+                edge.target === selection.id &&
+                edge.source !== "virtual:prophet",
+            )
+            .map((edge) => label(edge.source)),
+        ),
+      ]
     : [];
   const directStudents = selection
-    ? [...new Set(visible.edges
-        .filter((edge) => edge.type === "transmission" && edge.source === selection.id)
-        .map((edge) => label(edge.target)))]
+    ? [
+        ...new Set(
+          visible.edges
+            .filter(
+              (edge) =>
+                edge.type === "transmission" && edge.source === selection.id,
+            )
+            .map((edge) => label(edge.target)),
+        ),
+      ]
     : [];
   const resetSearch = () => {
     setMobilePane("graph");
@@ -478,24 +540,69 @@ export function GraphPage() {
     setParams({});
   };
   const changeLabelScale = (step: number) => {
-    labelScale.current = Math.max(0.7, Math.min(1.6, Math.round((labelScale.current + step) * 100) / 100));
+    labelScale.current = Math.max(
+      0.7,
+      Math.min(1.6, Math.round((labelScale.current + step) * 100) / 100),
+    );
     if (cy.current) sizeLabelsForZoom(cy.current, labelScale.current);
   };
-  const narratorDetails = selection && <Stack spacing={1}>
-    <Box sx={{ position: "relative", minHeight: 40, pl: 5 }}>
-      <Typography variant="h6" sx={{ textAlign: "right" }}>{selection.label}</Typography>
-      <IconButton aria-label="إغلاق التفاصيل" sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }} onClick={() => { setAnchor(null); setSelection(null); }}><CloseIcon /></IconButton>
-    </Box>
-    <Typography dir="rtl"><strong>الطبقة</strong>: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}</Typography>
-    {selection.narratorId && <>
-      <Typography dir="rtl"><strong>الأحاديث</strong>: {selection.distinctHadithCount}</Typography>
-      {directTeachers.length > 0 && <Typography dir="rtl"><strong>الشيوخ المباشرون</strong>: {directTeachers.join("، ")}</Typography>}
-      {directStudents.length > 0 && <Typography dir="rtl"><strong>التلاميذ المباشرون</strong>: {directStudents.join("، ")}</Typography>}
-      <Button component={Link} to={`/narrators/${selection.narratorId}`} startIcon={<PersonOutlineIcon />}>عرض صفحة الراوي</Button>
-      <Button component={Link} to={`/hadiths?narrator=${selection.narratorId}`} startIcon={<MenuBookOutlinedIcon />}>عرض أحاديث الراوي</Button>
-    </>}
-  </Stack>;
-  
+  const narratorDetails = selection && (
+    <Stack spacing={1}>
+      <Box sx={{ position: "relative", minHeight: 40, pl: 5 }}>
+        <Typography variant="h6" sx={{ textAlign: "right" }}>
+          {selection.label}
+        </Typography>
+        <IconButton
+          aria-label="إغلاق التفاصيل"
+          sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}
+          onClick={() => {
+            setAnchor(null);
+            setSelection(null);
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      </Box>
+      <Typography dir="rtl">
+        <strong>الطبقة</strong>:{" "}
+        {GENERATION_LABELS[
+          selection.generation as keyof typeof GENERATION_LABELS
+        ] ?? "غير محدد"}
+      </Typography>
+      {selection.narratorId && (
+        <>
+          <Typography dir="rtl">
+            <strong>الأحاديث</strong>: {selection.distinctHadithCount}
+          </Typography>
+          {directTeachers.length > 0 && (
+            <Typography dir="rtl">
+              <strong>الشيوخ المباشرون</strong>: {directTeachers.join("، ")}
+            </Typography>
+          )}
+          {directStudents.length > 0 && (
+            <Typography dir="rtl">
+              <strong>التلاميذ المباشرون</strong>: {directStudents.join("، ")}
+            </Typography>
+          )}
+          <Button
+            component={Link}
+            to={`/narrators/${selection.narratorId}`}
+            startIcon={<PersonOutlineIcon />}
+          >
+            عرض صفحة الراوي
+          </Button>
+          <Button
+            component={Link}
+            to={`/hadiths?narrator=${selection.narratorId}`}
+            startIcon={<MenuBookOutlinedIcon />}
+          >
+            عرض أحاديث الراوي
+          </Button>
+        </>
+      )}
+    </Stack>
+  );
+
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
   if (!bundle) return <Typography>جار تحميل الخريطة…</Typography>;
   if (bundle.stale)
@@ -514,7 +621,12 @@ export function GraphPage() {
           حدّث الصفحة.
         </Alert>
       )}
-      <Stack direction="row" spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
+      <Stack
+        direction="row"
+        spacing={1}
+        alignItems="center"
+        sx={{ minWidth: 0 }}
+      >
         <TextField
           label="بحث عن راوٍ أو حديث"
           placeholder="اسم الراوي أو رقم الحديث أو جزء من متنه"
@@ -534,30 +646,116 @@ export function GraphPage() {
         />
         <Tooltip title="مسح البحث والعودة إلى الخريطة الكاملة">
           <span>
-            <IconButton onClick={resetSearch} disabled={!search && !selectedNarratorId && !selectedHadithId}
-              aria-label="مسح البحث والعودة إلى الخريطة الكاملة" color="primary">
+            <IconButton
+              onClick={resetSearch}
+              disabled={!search && !selectedNarratorId && !selectedHadithId}
+              aria-label="مسح البحث والعودة إلى الخريطة الكاملة"
+              color="primary"
+            >
               <RestartAltIcon />
             </IconButton>
           </span>
         </Tooltip>
       </Stack>
-      {search.trim() && <Stack direction="row" spacing={1} sx={{ display: { xs: "flex", md: "none" } }}>
-        <Button fullWidth variant={mobilePane === "results" ? "contained" : "outlined"} onClick={() => setMobilePane("results")}>نتائج البحث</Button>
-        <Button fullWidth variant={mobilePane === "graph" ? "contained" : "outlined"} onClick={() => setMobilePane("graph")}>الخريطة</Button>
-      </Stack>}
-      {isMobile && mobilePane === "graph" && <>
-        {selectedHadith && matnCardOpen && <Paper sx={{ p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 2, direction: "rtl" }}>
-          <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
-            <Typography variant="h6" sx={{ textAlign: "right" }}>متن الحديث {selectedHadith.number}</Typography>
-            <IconButton size="small" aria-label="إغلاق متن الحديث" onClick={() => setMatnCardOpen(false)} sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}><CloseIcon fontSize="small" /></IconButton>
-          </Box>
-          <Typography variant="body2">{selectedHadith.text}</Typography>
-        </Paper>}
-        {narratorDetails && <Paper sx={{ p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 2, direction: "rtl" }}>{narratorDetails}</Paper>}
-      </>}
-      {isMobile && (!search.trim() || mobilePane === "graph") && <Typography variant="caption" color="text.secondary">اسحب الخريطة لاستكشاف بقية الأسانيد، أو اضغط زر الملاءمة لعرضها كاملة.</Typography>}
-      <Box ref={splitHost} sx={{ display: "grid", "--graph-fr": `${graphPercent}fr`, "--results-fr": `${100 - graphPercent}fr`, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? "minmax(0, var(--graph-fr)) 16px minmax(0, var(--results-fr))" : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
-        <Box sx={{ position: "relative", minWidth: 0, overflow: "hidden", borderRadius: 2, display: { xs: search.trim() && mobilePane === "results" ? "none" : "block", md: "block" } }}>
+      {search.trim() && (
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{ display: { xs: "flex", md: "none" } }}
+        >
+          <Button
+            fullWidth
+            variant={mobilePane === "results" ? "contained" : "outlined"}
+            onClick={() => setMobilePane("results")}
+          >
+            نتائج البحث
+          </Button>
+          <Button
+            fullWidth
+            variant={mobilePane === "graph" ? "contained" : "outlined"}
+            onClick={() => setMobilePane("graph")}
+          >
+            الخريطة
+          </Button>
+        </Stack>
+      )}
+      {isMobile && mobilePane === "graph" && (
+        <>
+          {selectedHadith && matnCardOpen && (
+            <Paper
+              sx={{
+                p: 2,
+                border: "1px solid #c7d5ca",
+                borderRadius: 2,
+                boxShadow: 2,
+                direction: "rtl",
+              }}
+            >
+              <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
+                <Typography variant="h6" sx={{ textAlign: "right" }}>
+                  متن الحديث {selectedHadith.number}
+                </Typography>
+                <IconButton
+                  size="small"
+                  aria-label="إغلاق متن الحديث"
+                  onClick={() => setMatnCardOpen(false)}
+                  sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              <Typography variant="body2">{selectedHadith.text}</Typography>
+            </Paper>
+          )}
+          {narratorDetails && (
+            <Paper
+              sx={{
+                p: 2,
+                border: "1px solid #c7d5ca",
+                borderRadius: 2,
+                boxShadow: 2,
+                direction: "rtl",
+              }}
+            >
+              {narratorDetails}
+            </Paper>
+          )}
+        </>
+      )}
+      {isMobile && (!search.trim() || mobilePane === "graph") && (
+        <Typography variant="caption" color="text.secondary">
+          اسحب الخريطة لاستكشاف بقية الأسانيد، أو اضغط زر الملاءمة لعرضها كاملة.
+        </Typography>
+      )}
+      <Box
+        ref={splitHost}
+        sx={{
+          display: "grid",
+          "--graph-fr": `${graphPercent}fr`,
+          "--results-fr": `${100 - graphPercent}fr`,
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            md: search.trim()
+              ? "minmax(0, var(--graph-fr)) 16px minmax(0, var(--results-fr))"
+              : "minmax(0, 1fr) 0px minmax(0, 0fr)",
+          },
+          alignItems: "start",
+          transition: "grid-template-columns 240ms ease",
+          "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+        }}
+      >
+        <Box
+          sx={{
+            position: "relative",
+            minWidth: 0,
+            overflow: "hidden",
+            borderRadius: 2,
+            display: {
+              xs: search.trim() && mobilePane === "results" ? "none" : "block",
+              md: "block",
+            },
+          }}
+        >
           <Box
             ref={host}
             aria-label="رسم الأسانيد"
@@ -572,35 +770,162 @@ export function GraphPage() {
               "&:active": { cursor: "grabbing" },
             }}
           />
-          {!isMobile && selectedHadith && matnCardOpen && <Paper sx={{ position: "absolute", top: 12, insetInlineStart: 12, width: "min(380px, calc(100% - 24px))", maxHeight: "60vh", overflowY: "auto", p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 5, zIndex: 1, direction: "rtl" }}>
-            <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
-              <Typography variant="h6" sx={{ textAlign: "right" }}>متن الحديث {selectedHadith.number}</Typography>
-              <IconButton size="small" aria-label="إغلاق متن الحديث" onClick={() => setMatnCardOpen(false)} sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}><CloseIcon fontSize="small" /></IconButton>
-            </Box>
-            <Typography variant="body2">{selectedHadith.text}</Typography>
-          </Paper>}
-          <Paper sx={{ position: "absolute", insetInlineEnd: 12, bottom: 12, p: 1, maxWidth: { xs: "calc(100% - 170px)", sm: 310 }, display: "flex", flexDirection: { xs: "row", md: search.trim() ? "column" : "row" }, alignItems: "flex-start", flexWrap: { xs: "wrap", md: search.trim() ? "nowrap" : "wrap" }, gap: 0.75, border: "1px solid", borderColor: "divider", boxShadow: 2, zIndex: 1 }}>
-            {generationLegend.map((item) => <Box key={item.label} sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-              <Box aria-hidden="true" sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: item.color, flexShrink: 0 }} />
-              <Typography variant="caption">{item.label}</Typography>
-            </Box>)}
+          {!isMobile && selectedHadith && matnCardOpen && (
+            <Paper
+              sx={{
+                position: "absolute",
+                top: 12,
+                insetInlineStart: 12,
+                width: "min(380px, calc(100% - 24px))",
+                maxHeight: "60vh",
+                overflowY: "auto",
+                p: 2,
+                border: "1px solid #c7d5ca",
+                borderRadius: 2,
+                boxShadow: 5,
+                zIndex: 1,
+                direction: "rtl",
+              }}
+            >
+              <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
+                <Typography variant="h6" sx={{ textAlign: "right" }}>
+                  متن الحديث {selectedHadith.number}
+                </Typography>
+                <IconButton
+                  size="small"
+                  aria-label="إغلاق متن الحديث"
+                  onClick={() => setMatnCardOpen(false)}
+                  sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Box>
+              <Typography variant="body2">{selectedHadith.text}</Typography>
+            </Paper>
+          )}
+          <Paper
+            sx={{
+              position: "absolute",
+              insetInlineEnd: 12,
+              bottom: 12,
+              p: 1,
+              maxWidth: { xs: "calc(100% - 170px)", sm: 310 },
+              display: "flex",
+              flexDirection: {
+                xs: "row",
+                md: search.trim() ? "column" : "row",
+              },
+              alignItems: "flex-start",
+              flexWrap: { xs: "wrap", md: search.trim() ? "nowrap" : "wrap" },
+              gap: 0.75,
+              border: "1px solid",
+              borderColor: "divider",
+              boxShadow: 2,
+              zIndex: 1,
+            }}
+          >
+            {generationLegend.map((item) => (
+              <Box
+                key={item.label}
+                sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+              >
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    bgcolor: item.color,
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography variant="caption">{item.label}</Typography>
+              </Box>
+            ))}
           </Paper>
-          <Paper sx={{ position: "absolute", insetInlineStart: 12, bottom: 12, display: "grid", gap: 0.5, p: 0.5, border: "1px solid", borderColor: "divider", boxShadow: 2 }}>
-            <Tooltip title="تكبير الخريطة"><IconButton size="small" aria-label="تكبير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}><ZoomInIcon /></IconButton></Tooltip>
-            <Tooltip title="تصغير الخريطة"><IconButton size="small" aria-label="تصغير الخريطة" onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}><ZoomOutIcon /></IconButton></Tooltip>
-            <Tooltip title="ملاءمة الخريطة داخل المساحة"><IconButton size="small" aria-label="ملاءمة الخريطة" onClick={() => cy.current && fitGraph(cy.current)}><CenterFocusStrongIcon /></IconButton></Tooltip>
-            <Tooltip title="تكبير خط أسماء الرواة"><IconButton size="small" aria-label="تكبير خط أسماء الرواة" onClick={() => changeLabelScale(0.15)}><TextIncreaseIcon /></IconButton></Tooltip>
-            <Tooltip title="تصغير خط أسماء الرواة"><IconButton size="small" aria-label="تصغير خط أسماء الرواة" onClick={() => changeLabelScale(-0.15)}><TextDecreaseIcon /></IconButton></Tooltip>
+          <Paper
+            sx={{
+              position: "absolute",
+              insetInlineStart: 12,
+              bottom: 12,
+              display: "grid",
+              gap: 0.5,
+              p: 0.5,
+              border: "1px solid",
+              borderColor: "divider",
+              boxShadow: 2,
+            }}
+          >
+            <Tooltip title="تكبير الخريطة">
+              <IconButton
+                size="small"
+                aria-label="تكبير الخريطة"
+                onClick={() => cy.current?.zoom(cy.current.zoom() * 1.25)}
+              >
+                <ZoomInIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="تصغير الخريطة">
+              <IconButton
+                size="small"
+                aria-label="تصغير الخريطة"
+                onClick={() => cy.current?.zoom(cy.current.zoom() / 1.25)}
+              >
+                <ZoomOutIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="ملاءمة الخريطة داخل المساحة">
+              <IconButton
+                size="small"
+                aria-label="ملاءمة الخريطة"
+                onClick={() => cy.current && fitGraph(cy.current)}
+              >
+                <CenterFocusStrongIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="تكبير خط أسماء الرواة">
+              <IconButton
+                size="small"
+                aria-label="تكبير خط أسماء الرواة"
+                onClick={() => changeLabelScale(0.15)}
+              >
+                <TextIncreaseIcon />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="تصغير خط أسماء الرواة">
+              <IconButton
+                size="small"
+                aria-label="تصغير خط أسماء الرواة"
+                onClick={() => changeLabelScale(-0.15)}
+              >
+                <TextDecreaseIcon />
+              </IconButton>
+            </Tooltip>
           </Paper>
         </Box>
-        <Box role="separator" aria-label="تغيير عرض الخريطة والنتائج" aria-orientation="vertical"
-          aria-valuemin={25} aria-valuemax={75} aria-valuenow={graphPercent} tabIndex={search.trim() ? 0 : -1}
+        <Box
+          role="separator"
+          aria-label="تغيير عرض الخريطة والنتائج"
+          aria-orientation="vertical"
+          aria-valuemin={25}
+          aria-valuemax={75}
+          aria-valuenow={graphPercent}
+          tabIndex={search.trim() ? 0 : -1}
           onKeyDown={(event) => {
             if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
             event.preventDefault();
-            const next = Math.max(25, Math.min(75, graphPercent + (event.key === "ArrowLeft" ? 10 : -10)));
+            const next = Math.max(
+              25,
+              Math.min(
+                75,
+                graphPercent + (event.key === "ArrowLeft" ? 10 : -10),
+              ),
+            );
             splitHost.current?.style.setProperty("--graph-fr", `${next}fr`);
-            splitHost.current?.style.setProperty("--results-fr", `${100 - next}fr`);
+            splitHost.current?.style.setProperty(
+              "--results-fr",
+              `${100 - next}fr`,
+            );
             setGraphPercent(next);
           }}
           onPointerDown={(event) => {
@@ -611,77 +936,281 @@ export function GraphPage() {
             if (splitHost.current) splitHost.current.style.transition = "none";
           }}
           onPointerMove={(event) => {
-            if (!event.currentTarget.hasPointerCapture(event.pointerId) || !splitHost.current) return;
+            if (
+              !event.currentTarget.hasPointerCapture(event.pointerId) ||
+              !splitHost.current
+            )
+              return;
             const rect = splitHost.current.getBoundingClientRect();
-            const percent = ((rect.right - event.clientX - 8) / (rect.width - 16)) * 100;
-            dragPercent.current = Math.max(25, Math.min(75, Math.round(percent)));
-            splitHost.current.style.setProperty("--graph-fr", `${dragPercent.current}fr`);
-            splitHost.current.style.setProperty("--results-fr", `${100 - dragPercent.current}fr`);
-            event.currentTarget.setAttribute("aria-valuenow", String(dragPercent.current));
+            const percent =
+              ((rect.right - event.clientX - 8) / (rect.width - 16)) * 100;
+            dragPercent.current = Math.max(
+              25,
+              Math.min(75, Math.round(percent)),
+            );
+            splitHost.current.style.setProperty(
+              "--graph-fr",
+              `${dragPercent.current}fr`,
+            );
+            splitHost.current.style.setProperty(
+              "--results-fr",
+              `${100 - dragPercent.current}fr`,
+            );
+            event.currentTarget.setAttribute(
+              "aria-valuenow",
+              String(dragPercent.current),
+            );
           }}
           onPointerUp={(event) => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+            if (event.currentTarget.hasPointerCapture(event.pointerId))
+              event.currentTarget.releasePointerCapture(event.pointerId);
             setGraphPercent(dragPercent.current);
-            if (splitHost.current) splitHost.current.style.removeProperty("transition");
+            if (splitHost.current)
+              splitHost.current.style.removeProperty("transition");
           }}
-          onPointerCancel={() => { if (splitHost.current) splitHost.current.style.removeProperty("transition"); }}
-          onLostPointerCapture={() => { if (splitHost.current) splitHost.current.style.removeProperty("transition"); }}
+          onPointerCancel={() => {
+            if (splitHost.current)
+              splitHost.current.style.removeProperty("transition");
+          }}
+          onLostPointerCapture={() => {
+            if (splitHost.current)
+              splitHost.current.style.removeProperty("transition");
+          }}
           title="اسحب الخط يمينًا أو شمالًا لتغيير المساحة"
-          sx={{ display: { xs: "none", md: "block" }, visibility: search.trim() ? "visible" : "hidden", pointerEvents: search.trim() ? "auto" : "none", position: "relative", height: "75vh", cursor: "col-resize", touchAction: "none", userSelect: "none", "&::before": { content: '""', position: "absolute", top: 0, bottom: 0, left: "calc(50% - 1px)", width: 2, borderRadius: 1, bgcolor: "divider", transition: "background-color 150ms ease, width 150ms ease" }, "&:hover::before, &:focus-visible::before": { width: 4, bgcolor: "primary.main" } }} />
-          <Stack dir="rtl" spacing={1.5} aria-hidden={!search.trim()} sx={{ minWidth: 0, display: { xs: !search.trim() || mobilePane === "graph" ? "none" : "flex", md: "flex" }, maxHeight: search.trim() ? { md: "75vh" } : 0, opacity: search.trim() ? 1 : 0, transform: search.trim() ? "translateX(0)" : "translateX(-12px)", overflow: "hidden", pointerEvents: search.trim() ? "auto" : "none", visibility: search.trim() ? "visible" : "hidden", transition: "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
-            <Paper component="section" aria-label="نتائج الرواة" sx={{ p: 2, border: "1px solid", borderColor: "divider", maxHeight: { md: "36vh" }, overflowY: "auto" }}>
-              <Typography variant="h6">الرواة ({narratorMatches.length})</Typography>
-              {!narratorMatches.length && <Typography color="text.secondary">لا يوجد رواة مطابقون.</Typography>}
-              {narratorMatches.slice((narratorPage - 1) * SEARCH_PAGE_SIZE, narratorPage * SEARCH_PAGE_SIZE).map((node) => (
-                <Stack key={node.narratorId} direction="row" alignItems="center" spacing={0.5}
-                  sx={{ py: 0.75, borderBottom: "1px solid", borderColor: "divider" }}>
-                  <Typography fontWeight={600} sx={{ flex: 1, minWidth: 0 }}>{node.label}</Typography>
-                  <Tooltip title={selectedNarratorId === node.id ? "الراوي معروض على الخريطة" : "عرض أسانيد الراوي على الخريطة"}>
-                    <IconButton size="small" color={selectedNarratorId === node.id ? "secondary" : "primary"}
-                      aria-label={`عرض أسانيد ${node.label} على الخريطة`} aria-pressed={selectedNarratorId === node.id}
-                      onClick={() => { setSelection(null); setAnchor(null); setSelectedNarratorId(node.id); setSelectedHadithId(""); setMobilePane("graph"); }}>
+          sx={{
+            display: { xs: "none", md: "block" },
+            visibility: search.trim() ? "visible" : "hidden",
+            pointerEvents: search.trim() ? "auto" : "none",
+            position: "relative",
+            height: "75vh",
+            cursor: "col-resize",
+            touchAction: "none",
+            userSelect: "none",
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              top: 0,
+              bottom: 0,
+              left: "calc(50% - 1px)",
+              width: 2,
+              borderRadius: 1,
+              bgcolor: "divider",
+              transition: "background-color 150ms ease, width 150ms ease",
+            },
+            "&:hover::before, &:focus-visible::before": {
+              width: 4,
+              bgcolor: "primary.main",
+            },
+          }}
+        />
+        <Stack
+          dir="rtl"
+          spacing={1.5}
+          aria-hidden={!search.trim()}
+          sx={{
+            minWidth: 0,
+            display: {
+              xs: !search.trim() || mobilePane === "graph" ? "none" : "flex",
+              md: "flex",
+            },
+            maxHeight: search.trim() ? { md: "75vh" } : 0,
+            opacity: search.trim() ? 1 : 0,
+            transform: search.trim() ? "translateX(0)" : "translateX(-12px)",
+            overflow: "hidden",
+            pointerEvents: search.trim() ? "auto" : "none",
+            visibility: search.trim() ? "visible" : "hidden",
+            transition:
+              "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms",
+            "@media (prefers-reduced-motion: reduce)": { transition: "none" },
+          }}
+        >
+          <Paper
+            component="section"
+            aria-label="نتائج الرواة"
+            sx={{
+              p: 2,
+              border: "1px solid",
+              borderColor: "divider",
+              maxHeight: { md: "36vh" },
+              overflowY: "auto",
+            }}
+          >
+            <Typography variant="h6">
+              الرواة ({narratorMatches.length})
+            </Typography>
+            {!narratorMatches.length && (
+              <Typography color="text.secondary">
+                لا يوجد رواة مطابقون.
+              </Typography>
+            )}
+            {narratorMatches
+              .slice(
+                (narratorPage - 1) * SEARCH_PAGE_SIZE,
+                narratorPage * SEARCH_PAGE_SIZE,
+              )
+              .map((node) => (
+                <Stack
+                  key={node.narratorId}
+                  direction="row"
+                  alignItems="center"
+                  spacing={0.5}
+                  sx={{
+                    py: 0.75,
+                    borderBottom: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
+                  <Typography fontWeight={600} sx={{ flex: 1, minWidth: 0 }}>
+                    {node.label}
+                  </Typography>
+                  <Tooltip
+                    title={
+                      selectedNarratorId === node.id
+                        ? "الراوي معروض على الخريطة"
+                        : "عرض أسانيد الراوي على الخريطة"
+                    }
+                  >
+                    <IconButton
+                      size="small"
+                      color={
+                        selectedNarratorId === node.id ? "secondary" : "primary"
+                      }
+                      aria-label={`عرض أسانيد ${node.label} على الخريطة`}
+                      aria-pressed={selectedNarratorId === node.id}
+                      onClick={() => {
+                        setSelection(null);
+                        setAnchor(null);
+                        setSelectedNarratorId(node.id);
+                        setSelectedHadithId("");
+                        setMobilePane("graph");
+                      }}
+                    >
                       <AccountTreeOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
                   <Tooltip title="فتح صفحة الراوي في تبويب جديد">
-                    <IconButton component={Link} to={`/narrators/${node.narratorId}`} target="_blank" rel="noopener noreferrer" size="small"
-                      aria-label={`فتح صفحة الراوي ${node.label}`} color="primary">
+                    <IconButton
+                      component={Link}
+                      to={`/narrators/${node.narratorId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      size="small"
+                      aria-label={`فتح صفحة الراوي ${node.label}`}
+                      color="primary"
+                    >
                       <OpenInNewOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
                 </Stack>
               ))}
-              {narratorMatches.length > SEARCH_PAGE_SIZE && <Pagination page={narratorPage} count={Math.ceil(narratorMatches.length / SEARCH_PAGE_SIZE)} onChange={(_, page) => setNarratorPage(page)} sx={{ mt: 1 }} />}
-            </Paper>
-            <Paper component="section" aria-label="نتائج الأحاديث" sx={{ p: 2, border: "1px solid", borderColor: "divider", maxHeight: { md: "37vh" }, overflowY: "auto" }}>
-              <Typography variant="h6">الأحاديث ({hadithMatches.length})</Typography>
-              {hadithsQuery.loading && <Typography>جار تحميل الأحاديث…</Typography>}
-              {Boolean(hadithsQuery.error) && <Alert severity="error">تعذر تحميل الأحاديث.</Alert>}
-              {!hadithsQuery.loading && !hadithsQuery.error && !hadithMatches.length && <Typography color="text.secondary">لا توجد أحاديث مطابقة.</Typography>}
-              {hadithMatches.slice((hadithPage - 1) * SEARCH_PAGE_SIZE, hadithPage * SEARCH_PAGE_SIZE).map((hadith) => (
-                <Stack key={hadith.id} direction="row" alignItems="center" spacing={0.5}
-                  sx={{ py: 0.75, borderBottom: "1px solid", borderColor: "divider" }}>
+            {narratorMatches.length > SEARCH_PAGE_SIZE && (
+              <Pagination
+                page={narratorPage}
+                count={Math.ceil(narratorMatches.length / SEARCH_PAGE_SIZE)}
+                onChange={(_, page) => setNarratorPage(page)}
+                sx={{ mt: 1 }}
+              />
+            )}
+          </Paper>
+          <Paper
+            component="section"
+            aria-label="نتائج الأحاديث"
+            sx={{
+              p: 2,
+              border: "1px solid",
+              borderColor: "divider",
+              maxHeight: { md: "37vh" },
+              overflowY: "auto",
+            }}
+          >
+            <Typography variant="h6">
+              الأحاديث ({hadithMatches.length})
+            </Typography>
+            {hadithsQuery.loading && (
+              <Typography>جار تحميل الأحاديث…</Typography>
+            )}
+            {Boolean(hadithsQuery.error) && (
+              <Alert severity="error">تعذر تحميل الأحاديث.</Alert>
+            )}
+            {!hadithsQuery.loading &&
+              !hadithsQuery.error &&
+              !hadithMatches.length && (
+                <Typography color="text.secondary">
+                  لا توجد أحاديث مطابقة.
+                </Typography>
+              )}
+            {hadithMatches
+              .slice(
+                (hadithPage - 1) * SEARCH_PAGE_SIZE,
+                hadithPage * SEARCH_PAGE_SIZE,
+              )
+              .map((hadith) => (
+                <Stack
+                  key={hadith.id}
+                  direction="row"
+                  alignItems="center"
+                  spacing={0.5}
+                  sx={{
+                    py: 0.75,
+                    borderBottom: "1px solid",
+                    borderColor: "divider",
+                  }}
+                >
                   <Typography fontWeight={600} sx={{ flex: 1, minWidth: 0 }}>
-                    حديث {hadith.number} — {hadith.text.slice(0, 90)}{hadith.text.length > 90 ? "…" : ""}
+                    حديث {hadith.number} — {hadith.text.slice(0, 90)}
+                    {hadith.text.length > 90 ? "…" : ""}
                   </Typography>
-                  <Tooltip title={selectedHadithId === hadith.id ? "الحديث معروض على الخريطة" : "عرض أسانيد الحديث على الخريطة"}>
-                    <IconButton size="small" color={selectedHadithId === hadith.id ? "secondary" : "primary"}
-                      aria-label={`عرض أسانيد الحديث ${hadith.number} على الخريطة`} aria-pressed={selectedHadithId === hadith.id}
-                      onClick={() => { setSelection(null); setAnchor(null); setSelectedHadithId(hadith.id); setMatnCardOpen(true); setSelectedNarratorId(""); setMobilePane("graph"); }}>
+                  <Tooltip
+                    title={
+                      selectedHadithId === hadith.id
+                        ? "الحديث معروض على الخريطة"
+                        : "عرض أسانيد الحديث على الخريطة"
+                    }
+                  >
+                    <IconButton
+                      size="small"
+                      color={
+                        selectedHadithId === hadith.id ? "secondary" : "primary"
+                      }
+                      aria-label={`عرض أسانيد الحديث ${hadith.number} على الخريطة`}
+                      aria-pressed={selectedHadithId === hadith.id}
+                      onClick={() => {
+                        setSelection(null);
+                        setAnchor(null);
+                        setSelectedHadithId(hadith.id);
+                        setMatnCardOpen(true);
+                        setSelectedNarratorId("");
+                        setMobilePane("graph");
+                      }}
+                    >
                       <AccountTreeOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
                   <Tooltip title="فتح صفحة الحديث في تبويب جديد">
-                    <IconButton component={Link} to={`/hadiths/${hadith.id}`} target="_blank" rel="noopener noreferrer" size="small"
-                      aria-label={`فتح صفحة الحديث ${hadith.number}`} color="primary">
+                    <IconButton
+                      component={Link}
+                      to={`/hadiths/${hadith.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      size="small"
+                      aria-label={`فتح صفحة الحديث ${hadith.number}`}
+                      color="primary"
+                    >
                       <OpenInNewOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
                 </Stack>
               ))}
-              {hadithMatches.length > SEARCH_PAGE_SIZE && <Pagination page={hadithPage} count={Math.ceil(hadithMatches.length / SEARCH_PAGE_SIZE)} onChange={(_, page) => setHadithPage(page)} sx={{ mt: 1 }} />}
-            </Paper>
-          </Stack>
+            {hadithMatches.length > SEARCH_PAGE_SIZE && (
+              <Pagination
+                page={hadithPage}
+                count={Math.ceil(hadithMatches.length / SEARCH_PAGE_SIZE)}
+                onChange={(_, page) => setHadithPage(page)}
+                sx={{ mt: 1 }}
+              />
+            )}
+          </Paper>
+        </Stack>
       </Box>
       {!paths.length && (
         <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>

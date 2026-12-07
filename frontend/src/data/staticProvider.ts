@@ -25,7 +25,11 @@ function normalizeBase(baseUrl: string): string {
 }
 
 function issuesOf(error: {
-  issues: Array<{ code: string; message: string; path: Array<string | number> }>;
+  issues: Array<{
+    code: string;
+    message: string;
+    path: Array<string | number>;
+  }>;
 }) {
   return error.issues.map((issue) => ({
     code: issue.code,

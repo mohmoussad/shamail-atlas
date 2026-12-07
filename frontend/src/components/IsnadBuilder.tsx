@@ -85,7 +85,10 @@ export function IsnadBuilder({
     [narrators],
   );
 
-  const updatePath = (key: string, updater: (path: DraftIsnad) => DraftIsnad) => {
+  const updatePath = (
+    key: string,
+    updater: (path: DraftIsnad) => DraftIsnad,
+  ) => {
     onChange(paths.map((path) => (path.key === key ? updater(path) : path)));
   };
 
@@ -94,7 +97,11 @@ export function IsnadBuilder({
     return reversed ? [...entries].reverse() : entries;
   };
 
-  const insertAtDisplay = (path: DraftIsnad, displayIndex: number, narratorId: string) => {
+  const insertAtDisplay = (
+    path: DraftIsnad,
+    displayIndex: number,
+    narratorId: string,
+  ) => {
     const display = displayEntries(path).map((entry) => entry.id);
     display.splice(displayIndex, 0, narratorId);
     return reversed ? display.reverse() : display;
@@ -175,11 +182,17 @@ export function IsnadBuilder({
         <Box>
           <Typography variant="h6">طرق الإسناد</Typography>
           <Typography variant="caption" color="text.secondary">
-            الترتيب المخزن يبدأ من المترجم (الموضع ١) وينتهي عند صاحب الأصل. عكس العرض
-            لا يغيّر البيانات المحفوظة.
+            الترتيب المخزن يبدأ من المترجم (الموضع ١) وينتهي عند صاحب الأصل. عكس
+            العرض لا يغيّر البيانات المحفوظة.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center">
+        <Stack
+          direction="row"
+          spacing={1}
+          flexWrap="wrap"
+          useFlexGap
+          alignItems="center"
+        >
           <FormControlLabel
             control={
               <Switch
@@ -201,7 +214,10 @@ export function IsnadBuilder({
             size="small"
             startIcon={<ContentCopyOutlinedIcon />}
             onClick={() => setCopyOpen(true)}
-            disabled={hadiths.filter((hadith) => hadith.id !== currentHadithId).length === 0}
+            disabled={
+              hadiths.filter((hadith) => hadith.id !== currentHadithId)
+                .length === 0
+            }
           >
             نسخ إسناد من حديث
           </Button>
@@ -259,8 +275,18 @@ export function IsnadBuilder({
                   gap={1}
                   sx={{ mb: 1.5 }}
                 >
-                  <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap alignItems="center">
-                    <Chip label={`الطريق ${pathIndex + 1}`} color="primary" size="small" />
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    flexWrap="wrap"
+                    useFlexGap
+                    alignItems="center"
+                  >
+                    <Chip
+                      label={`الطريق ${pathIndex + 1}`}
+                      color="primary"
+                      size="small"
+                    />
                     <Chip
                       label={`${path.narrators.length} راوٍ`}
                       size="small"
@@ -341,7 +367,11 @@ export function IsnadBuilder({
                       textAlign: "center",
                     }}
                   >
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                    <Typography
+                      variant="body2"
+                      color="text.secondary"
+                      sx={{ mb: 1.5 }}
+                    >
                       هذا الطريق فارغ. أضف أول راوٍ، ويُفضّل البدء بالمترجم.
                     </Typography>
                     <Button
@@ -365,7 +395,14 @@ export function IsnadBuilder({
                       return (
                         <Box key={`${path.key}-${entry.index}-${entry.id}`}>
                           {displayIndex > 0 ? (
-                            <Box sx={{ display: "flex", alignItems: "center", gap: 1, py: 0.5 }}>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: 1,
+                                py: 0.5,
+                              }}
+                            >
                               <Divider sx={{ flex: 1 }} />
                               <Tooltip title="إدراج راوٍ في هذا الموضع">
                                 <IconButton
@@ -393,7 +430,13 @@ export function IsnadBuilder({
                               <Divider sx={{ flex: 1 }} />
                             </Box>
                           ) : (
-                            <Box sx={{ display: "grid", placeItems: "center", pb: 0.5 }}>
+                            <Box
+                              sx={{
+                                display: "grid",
+                                placeItems: "center",
+                                pb: 0.5,
+                              }}
+                            >
                               <ArrowDownwardIcon
                                 fontSize="small"
                                 sx={{ color: "text.disabled", opacity: 0.4 }}
@@ -440,7 +483,9 @@ export function IsnadBuilder({
                               flexWrap: "wrap",
                               cursor: "grab",
                               opacity: isDragging ? 0.45 : 1,
-                              borderColor: repeated ? "warning.main" : "divider",
+                              borderColor: repeated
+                                ? "warning.main"
+                                : "divider",
                               bgcolor: repeated
                                 ? "rgba(178, 106, 27, 0.045)"
                                 : "background.paper",
@@ -460,17 +505,26 @@ export function IsnadBuilder({
                               sx={{ minWidth: 88 }}
                             />
                             <Box sx={{ flex: 1, minWidth: 150 }}>
-                              <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                                {narrator?.name ?? `راوٍ غير معروف (${entry.id})`}
+                              <Typography
+                                variant="body2"
+                                sx={{ fontWeight: 700 }}
+                              >
+                                {narrator?.name ??
+                                  `راوٍ غير معروف (${entry.id})`}
                               </Typography>
                               {narrator?.fullName ? (
-                                <Typography variant="caption" color="text.secondary">
+                                <Typography
+                                  variant="caption"
+                                  color="text.secondary"
+                                >
                                   {narrator.fullName}
                                 </Typography>
                               ) : null}
                             </Box>
                             {narrator ? (
-                              <GenerationChip generation={narrator.generation} />
+                              <GenerationChip
+                                generation={narrator.generation}
+                              />
                             ) : null}
                             {repeated ? (
                               <Chip
@@ -542,7 +596,13 @@ export function IsnadBuilder({
                           </Paper>
 
                           {displayIndex < entries.length - 1 ? null : (
-                            <Box sx={{ display: "grid", placeItems: "center", py: 0.5 }}>
+                            <Box
+                              sx={{
+                                display: "grid",
+                                placeItems: "center",
+                                py: 0.5,
+                              }}
+                            >
                               <ArrowDownwardIcon
                                 fontSize="small"
                                 sx={{ color: "text.disabled", opacity: 0.4 }}
@@ -639,9 +699,7 @@ function findDuplicates(narratorIds: string[]): Set<string> {
   const counts = new Map<string, number>();
   narratorIds.forEach((id) => counts.set(id, (counts.get(id) ?? 0) + 1));
   return new Set(
-    [...counts.entries()]
-      .filter(([, count]) => count > 1)
-      .map(([id]) => id),
+    [...counts.entries()].filter(([, count]) => count > 1).map(([id]) => id),
   );
 }
 
@@ -694,7 +752,8 @@ function CopyIsnadDialog({
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
           <Alert severity="info">
-            سيتم إنشاء طريق جديد مستقل. أي تعديل بعد النسخ لا يؤثر على الحديث المصدر.
+            سيتم إنشاء طريق جديد مستقل. أي تعديل بعد النسخ لا يؤثر على الحديث
+            المصدر.
           </Alert>
           <Autocomplete
             openOnFocus
@@ -742,7 +801,13 @@ function CopyIsnadDialog({
                       gap={1}
                     >
                       <Box sx={{ minWidth: 0 }}>
-                        <Stack direction="row" spacing={1} sx={{ mb: 0.5 }} flexWrap="wrap" useFlexGap>
+                        <Stack
+                          direction="row"
+                          spacing={1}
+                          sx={{ mb: 0.5 }}
+                          flexWrap="wrap"
+                          useFlexGap
+                        >
                           <Chip label={`الطريق ${index + 1}`} size="small" />
                           <TerminationChip termination={isnad.termination} />
                         </Stack>

@@ -13,7 +13,9 @@ export function RouteErrorPage() {
         : "حدث خطأ غير متوقع أثناء عرض الصفحة.";
 
   return (
-    <Box sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 3 }}>
+    <Box
+      sx={{ minHeight: "100vh", display: "grid", placeItems: "center", p: 3 }}
+    >
       <Paper sx={{ p: 4, maxWidth: 620 }}>
         <ErrorOutlineIcon color="error" sx={{ fontSize: 48, mb: 1 }} />
         <Typography variant="h5" sx={{ mb: 1 }}>

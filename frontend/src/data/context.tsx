@@ -1,5 +1,10 @@
 import { createContext, useContext, type ReactNode } from "react";
-import type { AppMode, DataProvider, ReadProvider, WriteProvider } from "./types";
+import type {
+  AppMode,
+  DataProvider,
+  ReadProvider,
+  WriteProvider,
+} from "./types";
 
 const DataProviderContext = createContext<DataProvider | null>(null);
 
@@ -20,7 +25,9 @@ export function AppDataProvider({
 export function useDataProvider(): DataProvider {
   const provider = useContext(DataProviderContext);
   if (!provider) {
-    throw new Error("DataProvider is missing. Wrap the app in AppDataProvider.");
+    throw new Error(
+      "DataProvider is missing. Wrap the app in AppDataProvider.",
+    );
   }
   return provider;
 }
@@ -42,7 +49,9 @@ export function useWrites(): WriteProvider | null {
 export function useRequiredWrites(): WriteProvider {
   const writes = useWrites();
   if (!writes) {
-    throw new Error("This screen requires admin mode with a write-capable provider.");
+    throw new Error(
+      "This screen requires admin mode with a write-capable provider.",
+    );
   }
   return writes;
 }

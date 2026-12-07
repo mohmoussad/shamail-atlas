@@ -14,8 +14,13 @@ export function parseAppMode(value: unknown): AppMode {
   );
 }
 
-export function resolveBuildAppMode(buildMode: string, configuredMode: unknown): AppMode {
-  const selected = parseAppMode(configuredMode ?? (buildMode === "public" ? "public" : "admin"));
+export function resolveBuildAppMode(
+  buildMode: string,
+  configuredMode: unknown,
+): AppMode {
+  const selected = parseAppMode(
+    configuredMode ?? (buildMode === "public" ? "public" : "admin"),
+  );
   if (buildMode === "public" && selected !== "public") {
     throw new Error('A public build requires VITE_APP_MODE="public".');
   }

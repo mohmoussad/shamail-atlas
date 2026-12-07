@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link as RouterLink, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Link as RouterLink,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import {
   Autocomplete,
   Box,
@@ -29,11 +33,7 @@ import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import ArticleOutlinedIcon from "@mui/icons-material/ArticleOutlined";
 import type { Hadith, HadithStatus } from "@shamail/shared";
-import {
-  HADITH_STATUSES,
-  HADITH_STATUS_LABELS,
-  matchesArabicQuery,
-} from "@shamail/shared";
+import { matchesArabicQuery } from "@shamail/shared";
 import { useChapters, useHadiths, useNarrators } from "../data/hooks";
 import { useAppMode, useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
@@ -43,7 +43,6 @@ import { ErrorAlert } from "../components/ErrorAlert";
 import { EmptyState } from "../components/EmptyState";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { Notification } from "../components/Notification";
-import { StatusChip } from "../components/Chips";
 import { chainLabel, narratorMap, truncateText } from "../utils/format";
 
 export function HadithsPage() {
@@ -58,11 +57,15 @@ export function HadithsPage() {
   const narratorsQuery = useNarrators();
 
   const [search, setSearch] = useState(searchParams.get("q") ?? "");
-  const [chapterId, setChapterId] = useState(searchParams.get("chapterId") ?? "");
+  const [chapterId, setChapterId] = useState(
+    searchParams.get("chapterId") ?? "",
+  );
   const [status, setStatus] = useState<HadithStatus | "">(
     (searchParams.get("status") as HadithStatus | null) ?? "",
   );
-  const [narratorId, setNarratorId] = useState(searchParams.get("narratorId") ?? "");
+  const [narratorId, setNarratorId] = useState(
+    searchParams.get("narratorId") ?? "",
+  );
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(25);
   const [deleteTarget, setDeleteTarget] = useState<Hadith | null>(null);
@@ -93,13 +96,17 @@ export function HadithsPage() {
     [narratorsQuery.data],
   );
   const narratorById = useMemo(() => narratorMap(narrators), [narrators]);
-  const selectedNarrator = narrators.find((narrator) => narrator.id === narratorId) ?? null;
+  const selectedNarrator =
+    narrators.find((narrator) => narrator.id === narratorId) ?? null;
 
   const filtered = useMemo(() => {
     return (hadithsQuery.data ?? []).filter((hadith) => {
       if (chapterId && hadith.chapterId !== chapterId) return false;
       if (status && hadith.status !== status) return false;
-      if (narratorId && !hadith.isnads.some((isnad) => isnad.narrators.includes(narratorId))) {
+      if (
+        narratorId &&
+        !hadith.isnads.some((isnad) => isnad.narrators.includes(narratorId))
+      ) {
         return false;
       }
       if (!search.trim()) return true;
@@ -112,7 +119,10 @@ export function HadithsPage() {
     });
   }, [hadithsQuery.data, chapterId, status, narratorId, search]);
 
-  const paged = filtered.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+  const paged = filtered.slice(
+    page * rowsPerPage,
+    page * rowsPerPage + rowsPerPage,
+  );
 
   const clearFilters = () => {
     setSearch("");
@@ -207,7 +217,11 @@ export function HadithsPage() {
             </TextField>
           </Stack>
 
-          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} alignItems={{ sm: "center" }}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            spacing={2}
+            alignItems={{ sm: "center" }}
+          >
             <Autocomplete
               options={narrators}
               value={selectedNarrator}
@@ -216,11 +230,17 @@ export function HadithsPage() {
                 setPage(0);
               }}
               getOptionLabel={(option) =>
-                option.fullName ? `${option.name} — ${option.fullName}` : option.name
+                option.fullName
+                  ? `${option.name} — ${option.fullName}`
+                  : option.name
               }
               isOptionEqualToValue={(option, value) => option.id === value.id}
               renderInput={(params) => (
-                <TextField {...params} label="تصفية حسب راوٍ" placeholder="اسم الراوي…" />
+                <TextField
+                  {...params}
+                  label="تصفية حسب راوٍ"
+                  placeholder="اسم الراوي…"
+                />
               )}
               sx={{ minWidth: { sm: 320 } }}
               noOptionsText="لا يوجد راوٍ مطابق"
@@ -241,7 +261,11 @@ export function HadithsPage() {
       {filtered.length === 0 ? (
         <EmptyState
           icon={<ArticleOutlinedIcon />}
-          title={(hadithsQuery.data?.length ?? 0) > 0 ? "لا توجد أحاديث مطابقة" : "لم تُضف أي أحاديث بعد"}
+          title={
+            (hadithsQuery.data?.length ?? 0) > 0
+              ? "لا توجد أحاديث مطابقة"
+              : "لم تُضف أي أحاديث بعد"
+          }
           description={
             (hadithsQuery.data?.length ?? 0) > 0
               ? "جرّب تغيير البحث أو التصفية."
@@ -267,7 +291,9 @@ export function HadithsPage() {
                   <TableCell>النص</TableCell>
                   <TableCell width={90}>الطرق</TableCell>
                   {canManage ? (
-                    <TableCell align="left" width={130}>إجراءات</TableCell>
+                    <TableCell align="left" width={130}>
+                      إجراءات
+                    </TableCell>
                   ) : null}
                 </TableRow>
               </TableHead>
@@ -286,7 +312,8 @@ export function HadithsPage() {
                     </TableCell>
                     <TableCell sx={{ maxWidth: 220 }}>
                       <Typography variant="body2">
-                        {chapterById.get(hadith.chapterId)?.name ?? "باب غير معروف"}
+                        {chapterById.get(hadith.chapterId)?.name ??
+                          "باب غير معروف"}
                       </Typography>
                     </TableCell>
                     <TableCell sx={{ maxWidth: 500 }}>
@@ -325,7 +352,9 @@ export function HadithsPage() {
                         <Tooltip title="تعديل">
                           <IconButton
                             size="small"
-                            onClick={() => navigate(`/hadiths/${hadith.id}/edit`)}
+                            onClick={() =>
+                              navigate(`/hadiths/${hadith.id}/edit`)
+                            }
                             aria-label="تعديل"
                           >
                             <EditOutlinedIcon fontSize="small" />
@@ -363,9 +392,15 @@ export function HadithsPage() {
             }}
             rowsPerPageOptions={[10, 25, 50, 100]}
             labelRowsPerPage="عدد الصفوف:"
-            labelDisplayedRows={({ from, to, count }) => `${from}–${to} من ${count}`}
+            labelDisplayedRows={({ from, to, count }) =>
+              `${from}–${to} من ${count}`
+            }
             getItemAriaLabel={(type) =>
-              type === "next" ? "الصفحة التالية" : type === "previous" ? "الصفحة السابقة" : ""
+              type === "next"
+                ? "الصفحة التالية"
+                : type === "previous"
+                  ? "الصفحة السابقة"
+                  : ""
             }
           />
         </Paper>
@@ -388,7 +423,9 @@ export function HadithsPage() {
           setDeleteError(null);
         }}
       >
-        {deleteError ? <ErrorAlert error={deleteError} title="تعذر الحذف" /> : null}
+        {deleteError ? (
+          <ErrorAlert error={deleteError} title="تعذر الحذف" />
+        ) : null}
       </ConfirmDialog>
 
       <Notification

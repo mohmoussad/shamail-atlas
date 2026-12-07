@@ -58,13 +58,18 @@ export function QuickNarratorDialog({
     }
 
     const tabaqaNumber = tabaqa.trim() ? Number(tabaqa) : null;
-    if (tabaqaNumber !== null && (!Number.isInteger(tabaqaNumber) || tabaqaNumber < 1)) {
+    if (
+      tabaqaNumber !== null &&
+      (!Number.isInteger(tabaqaNumber) || tabaqaNumber < 1)
+    ) {
       setError(new Error("الطبقة يجب أن تكون عددًا صحيحًا موجبًا."));
       return;
     }
     const death = deathYear.trim() ? Number(deathYear) : null;
     if (death !== null && !Number.isInteger(death)) {
-      setError(new Error("سنة الوفاة يجب أن تكون عددًا صحيحًا بالسنوات الهجرية."));
+      setError(
+        new Error("سنة الوفاة يجب أن تكون عددًا صحيحًا بالسنوات الهجرية."),
+      );
       return;
     }
 
@@ -88,11 +93,18 @@ export function QuickNarratorDialog({
   };
 
   return (
-    <Dialog open={open} onClose={saving ? undefined : onClose} maxWidth="sm" fullWidth>
+    <Dialog
+      open={open}
+      onClose={saving ? undefined : onClose}
+      maxWidth="sm"
+      fullWidth
+    >
       <DialogTitle>إضافة راوٍ جديد</DialogTitle>
       <DialogContent>
         <Stack spacing={2} sx={{ pt: 1 }}>
-          {error ? <ErrorAlert error={error} title="تعذر إضافة الراوي" /> : null}
+          {error ? (
+            <ErrorAlert error={error} title="تعذر إضافة الراوي" />
+          ) : null}
           <TextField
             label="الاسم"
             required
@@ -110,7 +122,9 @@ export function QuickNarratorDialog({
               select
               label="الجيل"
               value={generation}
-              onChange={(event) => setGeneration(event.target.value as Generation)}
+              onChange={(event) =>
+                setGeneration(event.target.value as Generation)
+              }
               sx={{ minWidth: 170 }}
             >
               {GENERATIONS.map((item) => (

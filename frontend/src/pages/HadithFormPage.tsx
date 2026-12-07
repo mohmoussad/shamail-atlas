@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
 import {
   Alert,
   Box,
@@ -23,7 +28,12 @@ import {
   type HadithStatus,
   type Narrator,
 } from "@shamail/shared";
-import { useChapters, useHadith, useHadiths, useNarrators } from "../data/hooks";
+import {
+  useChapters,
+  useHadith,
+  useHadiths,
+  useNarrators,
+} from "../data/hooks";
 import { useRequiredWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useUnsavedChanges } from "../hooks/useUnsavedChanges";
@@ -72,11 +82,7 @@ export function HadithFormPage() {
     : `new:${location.key}`;
 
   useEffect(() => {
-    if (
-      !chaptersQuery.data ||
-      !narratorsQuery.data ||
-      !hadithsQuery.data
-    ) {
+    if (!chaptersQuery.data || !narratorsQuery.data || !hadithsQuery.data) {
       return;
     }
 
@@ -138,7 +144,10 @@ export function HadithFormPage() {
     [chaptersQuery.data],
   );
 
-  const updateField = <K extends keyof HadithDraft>(key: K, value: HadithDraft[K]) => {
+  const updateField = <K extends keyof HadithDraft>(
+    key: K,
+    value: HadithDraft[K],
+  ) => {
     setDraft((current) => (current ? { ...current, [key]: value } : current));
     setDirty(true);
   };
@@ -162,7 +171,10 @@ export function HadithFormPage() {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    if (!draft.chapterId || !chapters.some((chapter) => chapter.id === draft.chapterId)) {
+    if (
+      !draft.chapterId ||
+      !chapters.some((chapter) => chapter.id === draft.chapterId)
+    ) {
       setError(new Error("يجب اختيار باب موجود قبل حفظ الحديث."));
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -271,7 +283,9 @@ export function HadithFormPage() {
       <>
         <PageHeader title={isEdit ? "تعديل حديث" : "إضافة حديث"} />
         <ErrorAlert
-          error={chaptersQuery.error ?? narratorsQuery.error ?? hadithsQuery.error}
+          error={
+            chaptersQuery.error ?? narratorsQuery.error ?? hadithsQuery.error
+          }
           onRetry={() => {
             chaptersQuery.reload();
             narratorsQuery.reload();
@@ -294,7 +308,13 @@ export function HadithFormPage() {
         title={isEdit ? `تعديل الحديث رقم ${draft.number}` : "إضافة حديث"}
         subtitle="أدخل نص الحديث وأصله، ثم ابنِ طريقًا أو أكثر بالترتيب من المترجم إلى صاحب الأصل."
         actions={
-          dirty ? <Chip label="تغييرات غير محفوظة" color="warning" variant="outlined" /> : null
+          dirty ? (
+            <Chip
+              label="تغييرات غير محفوظة"
+              color="warning"
+              variant="outlined"
+            />
+          ) : null
         }
       />
 
@@ -327,7 +347,10 @@ export function HadithFormPage() {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "140px minmax(0, 2fr) minmax(0, 1fr)" },
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "140px minmax(0, 2fr) minmax(0, 1fr)",
+            },
             gap: 2,
           }}
         >
@@ -356,7 +379,9 @@ export function HadithFormPage() {
             select
             label="حالة المراجعة"
             value={draft.status}
-            onChange={(event) => updateField("status", event.target.value as HadithStatus)}
+            onChange={(event) =>
+              updateField("status", event.target.value as HadithStatus)
+            }
             helperText="التحقق هنا بنيوي فقط، وليس حكمًا على صحة الحديث."
           >
             {HADITH_STATUSES.map((status) => (
@@ -365,13 +390,30 @@ export function HadithFormPage() {
               </MenuItem>
             ))}
           </TextField>
-          <TextField select label="علاقة المتن بالنبي ﷺ" value={draft.propheticRelation} onChange={(event) => updateField("propheticRelation", event.target.value as HadithDraft["propheticRelation"])} helperText="حدد العلاقة صراحة؛ لا تُستنتج من النص أو أسماء الرواة.">
-            <MenuItem value="unknown">غير محددة</MenuItem><MenuItem value="statement">قول منسوب مباشرة للنبي ﷺ</MenuItem><MenuItem value="description">وصف النبي ﷺ</MenuItem><MenuItem value="action">فعل أو صفة للنبي ﷺ</MenuItem><MenuItem value="other">لا يتعلق بالنبي مباشرة</MenuItem>
+          <TextField
+            select
+            label="علاقة المتن بالنبي ﷺ"
+            value={draft.propheticRelation}
+            onChange={(event) =>
+              updateField(
+                "propheticRelation",
+                event.target.value as HadithDraft["propheticRelation"],
+              )
+            }
+            helperText="حدد العلاقة صراحة؛ لا تُستنتج من النص أو أسماء الرواة."
+          >
+            <MenuItem value="unknown">غير محددة</MenuItem>
+            <MenuItem value="statement">قول منسوب مباشرة للنبي ﷺ</MenuItem>
+            <MenuItem value="description">وصف النبي ﷺ</MenuItem>
+            <MenuItem value="action">فعل أو صفة للنبي ﷺ</MenuItem>
+            <MenuItem value="other">لا يتعلق بالنبي مباشرة</MenuItem>
           </TextField>
           <TextField
             label="طبعة المصدر"
             value={draft.sourceEdition}
-            onChange={(event) => updateField("sourceEdition", event.target.value)}
+            onChange={(event) =>
+              updateField("sourceEdition", event.target.value)
+            }
             sx={{ gridColumn: { md: "1 / 3" } }}
           />
           <TextField
@@ -394,7 +436,9 @@ export function HadithFormPage() {
           <TextField
             label="نص الإسناد الأصلي (كما ورد)"
             value={draft.originalIsnadText}
-            onChange={(event) => updateField("originalIsnadText", event.target.value)}
+            onChange={(event) =>
+              updateField("originalIsnadText", event.target.value)
+            }
             multiline
             minRows={3}
             placeholder="مثال: حدثنا قتيبة عن مالك عن أبي الزناد عن الأعرج عن أبي هريرة…"
@@ -409,7 +453,9 @@ export function HadithFormPage() {
         hadiths={hadithsQuery.data ?? []}
         currentHadithId={id}
         onChange={(paths) => {
-          setDraft((current) => (current ? { ...current, isnads: paths } : current));
+          setDraft((current) =>
+            current ? { ...current, isnads: paths } : current,
+          );
           setDirty(true);
         }}
         onNarratorCreated={handleNarratorCreated}
@@ -450,7 +496,9 @@ export function HadithFormPage() {
         >
           <Button
             startIcon={<CloseOutlinedIcon />}
-            onClick={() => navigate(isEdit && id ? `/hadiths/${id}` : "/hadiths")}
+            onClick={() =>
+              navigate(isEdit && id ? `/hadiths/${id}` : "/hadiths")
+            }
             disabled={saving}
           >
             إلغاء
@@ -474,7 +522,9 @@ export function HadithFormPage() {
             disabled={saving}
             startIcon={<AddIcon />}
           >
-            {savingAction === "next" ? "جارٍ الحفظ…" : "حفظ وإضافة الحديث التالي"}
+            {savingAction === "next"
+              ? "جارٍ الحفظ…"
+              : "حفظ وإضافة الحديث التالي"}
           </Button>
           <Button
             variant="contained"
@@ -490,8 +540,8 @@ export function HadithFormPage() {
           color="text.secondary"
           sx={{ display: "block", mt: 1, textAlign: "left" }}
         >
-          «حفظ وإضافة الحديث التالي» يزيد الرقم ويحتفظ بالباب المحدد؛ وإن كان الحديث
-          التالي محفوظًا فسيُفتح للتعديل.
+          «حفظ وإضافة الحديث التالي» يزيد الرقم ويحتفظ بالباب المحدد؛ وإن كان
+          الحديث التالي محفوظًا فسيُفتح للتعديل.
         </Typography>
       </Paper>
 

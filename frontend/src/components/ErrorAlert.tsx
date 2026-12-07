@@ -39,7 +39,11 @@ export function ErrorAlert({
         <Box sx={{ mt: 1 }}>
           <List dense disablePadding>
             {issues.slice(0, 6).map((issue, index) => (
-              <ListItem key={`${issue.code}-${index}`} disableGutters sx={{ py: 0 }}>
+              <ListItem
+                key={`${issue.code}-${index}`}
+                disableGutters
+                sx={{ py: 0 }}
+              >
                 <ListItemText
                   primary={issue.message}
                   secondary={issue.path}

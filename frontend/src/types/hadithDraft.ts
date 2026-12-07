@@ -1,8 +1,4 @@
-import type {
-  Hadith,
-  HadithStatus,
-  IsnadTermination,
-} from "@shamail/shared";
+import type { Hadith, HadithStatus, IsnadTermination } from "@shamail/shared";
 
 export interface DraftIsnad {
   key: string;
@@ -26,7 +22,10 @@ export interface HadithDraft {
 }
 
 export function newKey(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
   return `key-${Date.now()}-${Math.random().toString(36).slice(2)}`;

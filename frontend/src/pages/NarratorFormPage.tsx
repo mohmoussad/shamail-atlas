@@ -109,7 +109,11 @@ export function NarratorFormPage() {
   const { blocker, bypassNextNavigation } = useUnsavedChanges(dirty);
 
   useEffect(() => {
-    if (isEdit && narratorQuery.data && initializedRef.current !== narratorQuery.data.id) {
+    if (
+      isEdit &&
+      narratorQuery.data &&
+      initializedRef.current !== narratorQuery.data.id
+    ) {
       initializedRef.current = narratorQuery.data.id;
       setInitializedId(narratorQuery.data.id);
       setForm(formFromNarrator(narratorQuery.data));
@@ -167,9 +171,10 @@ export function NarratorFormPage() {
 
     setSaving(true);
     try {
-      const saved = isEdit && id
-        ? await writes.updateNarrator(id, payload)
-        : await writes.createNarrator(payload);
+      const saved =
+        isEdit && id
+          ? await writes.updateNarrator(id, payload)
+          : await writes.createNarrator(payload);
       setDirty(false);
       bypassNextNavigation();
       navigate(`/narrators/${saved.id}`);
@@ -188,7 +193,10 @@ export function NarratorFormPage() {
     return (
       <>
         <PageHeader title="تعديل راوٍ" />
-        <ErrorAlert error={narratorQuery.error} onRetry={narratorQuery.reload} />
+        <ErrorAlert
+          error={narratorQuery.error}
+          onRetry={narratorQuery.reload}
+        />
       </>
     );
   }
@@ -204,7 +212,14 @@ export function NarratorFormPage() {
         subtitle="الهوية مستقلة عن الاسم. اترك الحقول غير المؤكدة فارغة بدل تخمينها."
       />
 
-      <Paper component="form" onSubmit={(event) => { event.preventDefault(); void handleSave(); }} sx={{ p: { xs: 2, md: 3 } }}>
+      <Paper
+        component="form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void handleSave();
+        }}
+        sx={{ p: { xs: 2, md: 3 } }}
+      >
         <Stack spacing={3}>
           {error ? <ErrorAlert error={error} title="تعذر حفظ الراوي" /> : null}
 
@@ -213,7 +228,8 @@ export function NarratorFormPage() {
               البيانات الأساسية
             </Typography>
             <Typography variant="caption" color="text.secondary">
-              الاسم مطلوب. الأسماء البديلة مفصولة بفاصلة، وتُستخدم في البحث والتنبيهات فقط.
+              الاسم مطلوب. الأسماء البديلة مفصولة بفاصلة، وتُستخدم في البحث
+              والتنبيهات فقط.
             </Typography>
             <Box
               sx={{
@@ -246,7 +262,9 @@ export function NarratorFormPage() {
                 select
                 label="الطبقة (الجيل)"
                 value={form.generation}
-                onChange={(event) => update("generation", event.target.value as Generation)}
+                onChange={(event) =>
+                  update("generation", event.target.value as Generation)
+                }
               >
                 {GENERATIONS.map((generation) => (
                   <MenuItem key={generation} value={generation}>
@@ -344,7 +362,9 @@ export function NarratorFormPage() {
         <Stack direction="row" spacing={1.5} justifyContent="flex-end">
           <Button
             startIcon={<CloseOutlinedIcon />}
-            onClick={() => navigate(isEdit && id ? `/narrators/${id}` : "/narrators")}
+            onClick={() =>
+              navigate(isEdit && id ? `/narrators/${id}` : "/narrators")
+            }
             disabled={saving}
           >
             إلغاء

@@ -17,7 +17,12 @@ import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import SwapVertOutlinedIcon from "@mui/icons-material/SwapVertOutlined";
-import { useChapters, useHadith, useHadiths, useNarrators } from "../data/hooks";
+import {
+  useChapters,
+  useHadith,
+  useHadiths,
+  useNarrators,
+} from "../data/hooks";
 import { useWrites } from "../data/context";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { PageHeader } from "../components/PageHeader";
@@ -50,8 +55,13 @@ export function HadithDetailPage() {
   );
   const currentIndex = sorted.findIndex((item) => item.id === id);
   const previous = currentIndex > 0 ? sorted[currentIndex - 1] : null;
-  const next = currentIndex >= 0 && currentIndex < sorted.length - 1 ? sorted[currentIndex + 1] : null;
-  const chapter = (chaptersQuery.data ?? []).find((item) => item.id === hadith?.chapterId);
+  const next =
+    currentIndex >= 0 && currentIndex < sorted.length - 1
+      ? sorted[currentIndex + 1]
+      : null;
+  const chapter = (chaptersQuery.data ?? []).find(
+    (item) => item.id === hadith?.chapterId,
+  );
 
   const handleDelete = async () => {
     if (!hadith || !writes) return;
@@ -84,7 +94,9 @@ export function HadithDetailPage() {
 
   return (
     <>
-      <Button component={RouterLink} to={`/graph?hadith=${id}`}>عرض أسانيد الحديث ({hadith.isnads.length})</Button>
+      <Button component={RouterLink} to={`/graph?hadith=${id}`}>
+        عرض أسانيد الحديث ({hadith.isnads.length})
+      </Button>
       <Button
         startIcon={<ArrowForwardIcon />}
         onClick={() => navigate("/hadiths")}
@@ -121,7 +133,7 @@ export function HadithDetailPage() {
             </Button>
             <Button
               variant="outlined"
-              endIcon={<ArrowBackIcon/>}
+              endIcon={<ArrowBackIcon />}
               disabled={!next}
               onClick={() => next && navigate(`/hadiths/${next.id}`)}
             >
@@ -163,12 +175,26 @@ export function HadithDetailPage() {
       >
         <Stack spacing={3}>
           <Paper sx={{ p: { xs: 2, md: 3 } }}>
-            <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap sx={{ mb: 2 }}>
+            <Stack
+              direction="row"
+              spacing={1}
+              flexWrap="wrap"
+              useFlexGap
+              sx={{ mb: 2 }}
+            >
               <StatusChip status={hadith.status} />
-              <Chip label={`${hadith.isnads.length} طريق إسناد`} variant="outlined" size="small" />
+              <Chip
+                label={`${hadith.isnads.length} طريق إسناد`}
+                variant="outlined"
+                size="small"
+              />
             </Stack>
 
-            <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>
+            <Typography
+              variant="subtitle2"
+              color="text.secondary"
+              sx={{ mb: 0.75 }}
+            >
               نص الحديث
             </Typography>
             <Typography
@@ -187,7 +213,11 @@ export function HadithDetailPage() {
 
             {hadith.originalIsnadText.trim().length > 0 && (
               <>
-                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>
+                <Typography
+                  variant="subtitle2"
+                  color="text.secondary"
+                  sx={{ mb: 0.75 }}
+                >
                   نص الإسناد الأصلي كما ورد
                 </Typography>
                 <Typography
@@ -200,7 +230,8 @@ export function HadithDetailPage() {
                     fontFamily: '"Noto Sans Arabic Variable", serif',
                   }}
                 >
-                  {hadith.originalIsnadText.trim() || "لم يُدخل نص الإسناد الأصلي."}
+                  {hadith.originalIsnadText.trim() ||
+                    "لم يُدخل نص الإسناد الأصلي."}
                 </Typography>
               </>
             )}
@@ -208,7 +239,11 @@ export function HadithDetailPage() {
             {hadith.notes ? (
               <>
                 <Divider sx={{ my: 2 }} />
-                <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 0.75 }}>
+                <Typography
+                  variant="subtitle2"
+                  color="text.secondary"
+                  sx={{ mb: 0.75 }}
+                >
                   ملاحظات
                 </Typography>
                 <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
@@ -229,7 +264,8 @@ export function HadithDetailPage() {
               <Box>
                 <Typography variant="h5">طرق الإسناد</Typography>
                 <Typography variant="caption" color="text.secondary">
-                  كل طريق مستقل بترتيبه. لا يُعاد تركيب الأسانيد من العلاقات المشتركة.
+                  كل طريق مستقل بترتيبه. لا يُعاد تركيب الأسانيد من العلاقات
+                  المشتركة.
                 </Typography>
               </Box>
               <FormControlLabel
@@ -251,7 +287,11 @@ export function HadithDetailPage() {
 
             {hadith.isnads.length === 0 ? (
               <Paper variant="outlined" sx={{ p: 4, textAlign: "center" }}>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: canManage ? 1.5 : 0 }}>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ mb: canManage ? 1.5 : 0 }}
+                >
                   لا توجد طرق إسناد محفوظة لهذا الحديث.
                 </Typography>
                 {canManage ? (
@@ -275,8 +315,17 @@ export function HadithDetailPage() {
                       spacing={1}
                       sx={{ mb: 2 }}
                     >
-                      <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                        <Chip label={`الطريق ${index + 1}`} color="primary" size="small" />
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        flexWrap="wrap"
+                        useFlexGap
+                      >
+                        <Chip
+                          label={`الطريق ${index + 1}`}
+                          color="primary"
+                          size="small"
+                        />
                         <Chip
                           label={`${isnad.narrators.length} راوٍ`}
                           size="small"
@@ -284,7 +333,11 @@ export function HadithDetailPage() {
                         />
                         <TerminationChip termination={isnad.termination} />
                       </Stack>
-                      <Typography variant="caption" color="text.secondary" sx={{ direction: "ltr" }}>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ direction: "ltr" }}
+                      >
                         {isnad.id}
                       </Typography>
                     </Stack>
@@ -320,9 +373,14 @@ export function HadithDetailPage() {
               <InfoRow label="الطبعة" value={hadith.source.edition || "—"} />
               <InfoRow
                 label="الصفحة"
-                value={hadith.source.page !== null ? String(hadith.source.page) : "—"}
+                value={
+                  hadith.source.page !== null ? String(hadith.source.page) : "—"
+                }
               />
-              <InfoRow label="الباب" value={chapter ? `${chapter.number}. ${chapter.name}` : "—"} />
+              <InfoRow
+                label="الباب"
+                value={chapter ? `${chapter.number}. ${chapter.name}` : "—"}
+              />
             </Stack>
             <Divider sx={{ my: 2 }} />
           </Paper>
@@ -342,7 +400,9 @@ export function HadithDetailPage() {
           setDeleteError(null);
         }}
       >
-        {deleteError ? <ErrorAlert error={deleteError} title="تعذر الحذف" /> : null}
+        {deleteError ? (
+          <ErrorAlert error={deleteError} title="تعذر الحذف" />
+        ) : null}
       </ConfirmDialog>
     </>
   );
@@ -350,7 +410,14 @@ export function HadithDetailPage() {
 
 function InfoRow({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1, alignItems: "center" }}>
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "space-between",
+        gap: 1,
+        alignItems: "center",
+      }}
+    >
       <Typography variant="caption" color="text.secondary">
         {label}
       </Typography>

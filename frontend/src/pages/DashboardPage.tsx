@@ -53,7 +53,14 @@ export function DashboardPage() {
 
   return (
     <>
-      <Stack direction="row" spacing={1} sx={{ mb: 2 }}><Button component={RouterLink} to="/graph">خريطة الأسانيد</Button><Button component={RouterLink} to="/analytics/narrators">إحصائيات الرواة</Button></Stack>
+      <Stack direction="row" spacing={1} sx={{ mb: 2 }}>
+        <Button component={RouterLink} to="/graph">
+          خريطة الأسانيد
+        </Button>
+        <Button component={RouterLink} to="/analytics/narrators">
+          إحصائيات الرواة
+        </Button>
+      </Stack>
       <PageHeader
         title="لوحة التحكم"
         subtitle={
@@ -85,8 +92,8 @@ export function DashboardPage() {
 
       {canManage && !stats.integrity.ok ? (
         <Alert severity="warning" sx={{ mb: 3 }}>
-          توجد {stats.integrity.issues.length} ملاحظة سلامة بيانات. راجع صفحة النسخ
-          والبيانات أو الملفات المحلية.
+          توجد {stats.integrity.issues.length} ملاحظة سلامة بيانات. راجع صفحة
+          النسخ والبيانات أو الملفات المحلية.
         </Alert>
       ) : null}
 
@@ -157,7 +164,9 @@ export function DashboardPage() {
           <Divider />
           {stats.recentHadiths.length === 0 ? (
             <Box sx={{ p: 4, textAlign: "center", color: "text.secondary" }}>
-              <AutoStoriesOutlinedIcon sx={{ fontSize: 40, mb: 1, opacity: 0.5 }} />
+              <AutoStoriesOutlinedIcon
+                sx={{ fontSize: 40, mb: 1, opacity: 0.5 }}
+              />
               <Typography variant="body2">لا توجد أحاديث بعد.</Typography>
               {canManage ? (
                 <Button
@@ -196,7 +205,12 @@ export function DashboardPage() {
                     primary={
                       <Box
                         component="span"
-                        sx={{ display: "flex", gap: 1, alignItems: "center", flexWrap: "wrap" }}
+                        sx={{
+                          display: "flex",
+                          gap: 1,
+                          alignItems: "center",
+                          flexWrap: "wrap",
+                        }}
                       >
                         <Box component="span" sx={{ fontWeight: 600 }}>
                           {hadith.textPreview || "بدون نص بعد"}
@@ -291,8 +305,8 @@ export function DashboardPage() {
 
       <Box sx={{ mt: 4, textAlign: "center" }}>
         <Typography variant="caption" color="text.secondary">
-          جميع الإحصاءات محسوبة مباشرة من الأسانيد المحفوظة. لا تُستنتج الأنساب أو
-          العلاقات التاريخية تلقائيًا.
+          جميع الإحصاءات محسوبة مباشرة من الأسانيد المحفوظة. لا تُستنتج الأنساب
+          أو العلاقات التاريخية تلقائيًا.
         </Typography>
       </Box>
     </>

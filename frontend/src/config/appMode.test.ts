@@ -21,7 +21,9 @@ describe("application mode", () => {
   it("cannot build the public target with admin mode", () => {
     expect(resolveBuildAppMode("public", undefined)).toBe("public");
     expect(resolveBuildAppMode("public", "public")).toBe("public");
-    expect(() => resolveBuildAppMode("public", "admin")).toThrow(/public build requires/);
+    expect(() => resolveBuildAppMode("public", "admin")).toThrow(
+      /public build requires/,
+    );
     expect(resolveBuildAppMode("production", "admin")).toBe("admin");
   });
 });
