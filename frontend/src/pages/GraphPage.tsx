@@ -112,6 +112,7 @@ export function GraphPage() {
   const [selectedHadithId, setSelectedHadithId] = useState("");
   const [matnCardOpen, setMatnCardOpen] = useState(true);
   const [graphPercent, setGraphPercent] = useState(50);
+  const [mobilePane, setMobilePane] = useState<"graph" | "results">("graph");
   const [selection, setSelection] = useState<GraphNode | null>(null);
   const [anchor, setAnchor] = useState<{ top: number; left: number } | null>(
     null,
@@ -453,6 +454,7 @@ export function GraphPage() {
         .map((edge) => label(edge.target)))]
     : [];
   const resetSearch = () => {
+    setMobilePane("graph");
     setSearch("");
     setSelectedNarratorId("");
     setSelectedHadithId("");
@@ -485,13 +487,14 @@ export function GraphPage() {
           حدّث الصفحة.
         </Alert>
       )}
-      <Stack direction={{ xs: "column", md: "row" }} spacing={1} sx={{ flexWrap: "wrap", rowGap: 1 }}>
+      <Stack direction="row" spacing={1} alignItems="center" sx={{ minWidth: 0 }}>
         <TextField
           label="بحث عن راوٍ أو حديث"
           placeholder="اسم الراوي أو رقم الحديث أو جزء من متنه"
           value={search}
           onChange={(event) => {
             setSearch(event.target.value);
+            setMobilePane(event.target.value.trim() ? "results" : "graph");
             setSelectedHadithId("");
             setSelectedNarratorId("");
             setSelection(null);
@@ -499,7 +502,7 @@ export function GraphPage() {
             setNarratorPage(1);
             setHadithPage(1);
           }}
-          sx={{ minWidth: { md: 300 }, flex: 1 }}
+          sx={{ minWidth: 0, flex: 1 }}
           inputProps={{ dir: "rtl" }}
         />
         <Tooltip title="مسح البحث والعودة إلى الخريطة الكاملة">
@@ -511,14 +514,19 @@ export function GraphPage() {
           </span>
         </Tooltip>
       </Stack>
+      {search.trim() && <Stack direction="row" spacing={1} sx={{ display: { xs: "flex", md: "none" } }}>
+        <Button fullWidth variant={mobilePane === "results" ? "contained" : "outlined"} onClick={() => setMobilePane("results")}>نتائج البحث</Button>
+        <Button fullWidth variant={mobilePane === "graph" ? "contained" : "outlined"} onClick={() => setMobilePane("graph")}>الخريطة</Button>
+      </Stack>}
       <Box ref={splitHost} sx={{ display: "grid", "--graph-fr": `${graphPercent}fr`, "--results-fr": `${100 - graphPercent}fr`, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? "minmax(0, var(--graph-fr)) 16px minmax(0, var(--results-fr))" : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
-        <Box sx={{ position: "relative", minWidth: 0, overflow: "hidden", borderRadius: 2 }}>
+        <Box sx={{ position: "relative", minWidth: 0, overflow: "hidden", borderRadius: 2, display: { xs: search.trim() && mobilePane === "results" ? "none" : "block", md: "block" } }}>
           <Box
             ref={host}
             aria-label="رسم الأسانيد"
             sx={{
               minWidth: 0,
-              height: { xs: 480, md: "75vh" },
+              height: { xs: "min(68dvh, 600px)", md: "75vh" },
+              minHeight: { xs: 360, md: 0 },
               bgcolor: "#faf9f5",
               border: "1px solid #ddd",
               borderRadius: 2,
@@ -582,7 +590,7 @@ export function GraphPage() {
           onLostPointerCapture={() => { if (splitHost.current) splitHost.current.style.removeProperty("transition"); }}
           title="اسحب الخط يمينًا أو شمالًا لتغيير المساحة"
           sx={{ display: { xs: "none", md: "block" }, visibility: search.trim() ? "visible" : "hidden", pointerEvents: search.trim() ? "auto" : "none", position: "relative", height: "75vh", cursor: "col-resize", touchAction: "none", userSelect: "none", "&::before": { content: '""', position: "absolute", top: 0, bottom: 0, left: "calc(50% - 1px)", width: 2, borderRadius: 1, bgcolor: "divider", transition: "background-color 150ms ease, width 150ms ease" }, "&:hover::before, &:focus-visible::before": { width: 4, bgcolor: "primary.main" } }} />
-          <Stack dir="rtl" spacing={1.5} aria-hidden={!search.trim()} sx={{ minWidth: 0, maxHeight: search.trim() ? { xs: "2000px", md: "75vh" } : 0, opacity: search.trim() ? 1 : 0, transform: search.trim() ? "translateX(0)" : "translateX(-12px)", overflow: "hidden", pointerEvents: search.trim() ? "auto" : "none", visibility: search.trim() ? "visible" : "hidden", transition: "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
+          <Stack dir="rtl" spacing={1.5} aria-hidden={!search.trim()} sx={{ minWidth: 0, display: { xs: !search.trim() || mobilePane === "graph" ? "none" : "flex", md: "flex" }, maxHeight: search.trim() ? { md: "75vh" } : 0, opacity: search.trim() ? 1 : 0, transform: search.trim() ? "translateX(0)" : "translateX(-12px)", overflow: "hidden", pointerEvents: search.trim() ? "auto" : "none", visibility: search.trim() ? "visible" : "hidden", transition: "opacity 220ms ease, transform 220ms ease, max-height 240ms ease, visibility 0s linear 240ms", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
             <Paper component="section" aria-label="نتائج الرواة" sx={{ p: 2, border: "1px solid", borderColor: "divider", maxHeight: { md: "36vh" }, overflowY: "auto" }}>
               <Typography variant="h6">الرواة ({narratorMatches.length})</Typography>
               {!narratorMatches.length && <Typography color="text.secondary">لا يوجد رواة مطابقون.</Typography>}
@@ -593,7 +601,7 @@ export function GraphPage() {
                   <Tooltip title={selectedNarratorId === node.id ? "الراوي معروض على الخريطة" : "عرض أسانيد الراوي على الخريطة"}>
                     <IconButton size="small" color={selectedNarratorId === node.id ? "secondary" : "primary"}
                       aria-label={`عرض أسانيد ${node.label} على الخريطة`} aria-pressed={selectedNarratorId === node.id}
-                      onClick={() => { setSelection(null); setAnchor(null); setSelectedNarratorId(node.id); setSelectedHadithId(""); }}>
+                      onClick={() => { setSelection(null); setAnchor(null); setSelectedNarratorId(node.id); setSelectedHadithId(""); setMobilePane("graph"); }}>
                       <AccountTreeOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
@@ -621,7 +629,7 @@ export function GraphPage() {
                   <Tooltip title={selectedHadithId === hadith.id ? "الحديث معروض على الخريطة" : "عرض أسانيد الحديث على الخريطة"}>
                     <IconButton size="small" color={selectedHadithId === hadith.id ? "secondary" : "primary"}
                       aria-label={`عرض أسانيد الحديث ${hadith.number} على الخريطة`} aria-pressed={selectedHadithId === hadith.id}
-                      onClick={() => { setSelection(null); setAnchor(null); setSelectedHadithId(hadith.id); setMatnCardOpen(true); setSelectedNarratorId(""); }}>
+                      onClick={() => { setSelection(null); setAnchor(null); setSelectedHadithId(hadith.id); setMatnCardOpen(true); setSelectedNarratorId(""); setMobilePane("graph"); }}>
                       <AccountTreeOutlinedIcon fontSize="small" />
                     </IconButton>
                   </Tooltip>
