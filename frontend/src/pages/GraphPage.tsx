@@ -690,15 +690,14 @@ export function GraphPage() {
             </Box>
             <>
                 <Typography dir="rtl">
-                  {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
+                  <strong>الطبقة</strong>: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
                 </Typography>
                 {selection.narratorId && (
                   <>
                     <Typography dir="rtl">
-                      <strong>الأحاديث</strong>: {selection.distinctHadithCount} · <strong>الطرق</strong>:{" "}
-                      {selection.isnadPathCount} · <strong>مرات الورود</strong>:{" "}
-                      {selection.occurrenceCount}
+                      <strong>الأحاديث</strong>: {selection.distinctHadithCount}
                     </Typography>
+                    {}
                     <Typography dir="rtl">
                       <strong>الشيوخ المباشرون</strong>:{" "}
                       {visible.edges
