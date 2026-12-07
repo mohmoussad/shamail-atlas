@@ -51,10 +51,11 @@ function balanceLayers(instance: Core) {
     .sort((a, b) => a.position("y") - b.position("y"));
   if (!nodes.length) return;
   const prophet = instance.getElementById("virtual:prophet");
-  const bounds = instance.nodes().boundingBox();
-  const centerX = prophet.nonempty()
-    ? prophet.position("x")
-    : (bounds.x1 + bounds.x2) / 2;
+  const narrators = nodes.filter((node) => node.id() !== "virtual:prophet");
+  const centerX = narrators.length
+    ? (Math.min(...narrators.map((node) => node.position("x"))) +
+        Math.max(...narrators.map((node) => node.position("x")))) / 2
+    : prophet.position("x");
   for (const node of nodes) {
     const row = rows.find(
       (group) => Math.abs(group[0].position("y") - node.position("y")) < 45,
@@ -72,6 +73,7 @@ function balanceLayers(instance: Core) {
       );
       for (const node of row) node.position("x", node.position("x") + offset);
     }
+    if (prophet.nonempty()) prophet.position("x", centerX);
   });
 }
 
