@@ -327,10 +327,16 @@ export function NarratorsPage() {
                     <TableRow
                       key={narrator.id}
                       hover
+                      onClick={(event) => {
+                        if ((event.target as Element).closest("a, button")) return;
+                        navigate(`/narrators/${narrator.id}`);
+                      }}
                       sx={{
+                        cursor: "pointer",
                         bgcolor: possiblyDuplicate
                           ? "rgba(178, 106, 27, 0.035)"
                           : undefined,
+                        "&:hover": { bgcolor: "action.hover" },
                       }}
                     >
                       <TableCell>
@@ -365,7 +371,7 @@ export function NarratorsPage() {
                           </Typography>
                         ) : null}
                       </TableCell>
-                      <TableCell>{narrator.fullName || "—"}</TableCell>
+                      <TableCell>{narrator.fullName ? <Link component={RouterLink} to={`/narrators/${narrator.id}`} underline="hover" color="text.primary">{narrator.fullName}</Link> : "—"}</TableCell>
                       <TableCell>
                         <GenerationChip generation={narrator.generation} />
                       </TableCell>

@@ -299,7 +299,10 @@ export function HadithsPage() {
               </TableHead>
               <TableBody>
                 {paged.map((hadith) => (
-                  <TableRow key={hadith.id} hover>
+                  <TableRow key={hadith.id} hover onClick={(event) => {
+                    if ((event.target as Element).closest("a, button")) return;
+                    navigate(`/hadiths/${hadith.id}`);
+                  }} sx={{ cursor: "pointer", "&:hover": { bgcolor: "action.hover" } }}>
                     <TableCell>
                       <Link
                         component={RouterLink}
@@ -317,9 +320,9 @@ export function HadithsPage() {
                       </Typography>
                     </TableCell>
                     <TableCell sx={{ maxWidth: 500 }}>
-                      <Typography variant="body2">
+                      <Link component={RouterLink} to={`/hadiths/${hadith.id}`} underline="hover" color="text.primary" sx={{ display: "block", fontWeight: 600 }}>
                         {truncateText(hadith.text, 110) || "بدون نص بعد"}
-                      </Typography>
+                      </Link>
                       {hadith.isnads[0]?.narrators.length ? (
                         <Typography
                           variant="caption"
