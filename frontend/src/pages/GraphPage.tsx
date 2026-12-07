@@ -11,6 +11,7 @@ import {
   TextField,
   Tooltip,
   Typography,
+  useMediaQuery,
 } from "@mui/material";
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
 import OpenInNewOutlinedIcon from "@mui/icons-material/OpenInNewOutlined";
@@ -71,9 +72,20 @@ function balanceLayers(instance: Core) {
   });
 }
 
-function fitGraph(instance: Core) {
+function fitGraph(instance: Core, focusOnMobile = false) {
   instance.resize();
   instance.fit(undefined, 55);
+  if (focusOnMobile) {
+    const root = instance.getElementById("virtual:prophet");
+    if (root.nonempty()) {
+      const zoom = Math.min(instance.maxZoom(), Math.max(instance.zoom(), 0.45));
+      instance.zoom(zoom);
+      instance.pan({
+        x: instance.width() / 2 - root.position("x") * zoom,
+        y: 52 - root.position("y") * zoom,
+      });
+    }
+  }
 }
 
 function sizeLabelsForZoom(instance: Core, scale: number) {
@@ -98,6 +110,7 @@ function highlightHadith(instance: Core, paths: GraphData["paths"], hadithId: st
 }
 
 export function GraphPage() {
+  const isMobile = useMediaQuery("(max-width:899.95px)");
   const appMode = useAppMode();
   const [params, setParams] = useSearchParams();
   const linkedHadithId = params.get("hadith") ?? "";
@@ -368,7 +381,7 @@ export function GraphPage() {
         };
         instance.on("layoutstop", () => {
           balanceLayers(instance);
-          fitGraph(instance);
+          fitGraph(instance, isMobile);
           sizeLabelsForZoom(instance, labelScale.current);
           highlightHadith(instance, paths, selectedHadithId);
           showSelectedNarrator();
@@ -398,7 +411,7 @@ export function GraphPage() {
         cy.current = instance;
         resizeObserver = new ResizeObserver(() => {
           if (active && cy.current === instance) {
-            fitGraph(instance);
+            fitGraph(instance, isMobile);
             showSelectedNarrator();
           }
         });
@@ -411,7 +424,7 @@ export function GraphPage() {
       cy.current?.destroy();
       cy.current = null;
     };
-  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId, selectedNarratorId]);
+  }, [graph, visible, bundle?.stale, metric, paths, selectedHadithId, selectedNarratorId, isMobile]);
   useEffect(() => {
     if (selectedHadithId && !graph?.paths.some((path) => path.hadithId === selectedHadithId)) {
       setSelectedHadithId("");
@@ -468,6 +481,20 @@ export function GraphPage() {
     labelScale.current = Math.max(0.7, Math.min(1.6, Math.round((labelScale.current + step) * 100) / 100));
     if (cy.current) sizeLabelsForZoom(cy.current, labelScale.current);
   };
+  const narratorDetails = selection && <Stack spacing={1}>
+    <Box sx={{ position: "relative", minHeight: 40, pl: 5 }}>
+      <Typography variant="h6" sx={{ textAlign: "right" }}>{selection.label}</Typography>
+      <IconButton aria-label="إغلاق التفاصيل" sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }} onClick={() => { setAnchor(null); setSelection(null); }}><CloseIcon /></IconButton>
+    </Box>
+    <Typography dir="rtl"><strong>الطبقة</strong>: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}</Typography>
+    {selection.narratorId && <>
+      <Typography dir="rtl"><strong>الأحاديث</strong>: {selection.distinctHadithCount}</Typography>
+      {directTeachers.length > 0 && <Typography dir="rtl"><strong>الشيوخ المباشرون</strong>: {directTeachers.join("، ")}</Typography>}
+      {directStudents.length > 0 && <Typography dir="rtl"><strong>التلاميذ المباشرون</strong>: {directStudents.join("، ")}</Typography>}
+      <Button component={Link} to={`/narrators/${selection.narratorId}`} startIcon={<PersonOutlineIcon />}>عرض صفحة الراوي</Button>
+      <Button component={Link} to={`/hadiths?narrator=${selection.narratorId}`} startIcon={<MenuBookOutlinedIcon />}>عرض أحاديث الراوي</Button>
+    </>}
+  </Stack>;
   
   if (error) return <Alert severity="error">تعذر تحميل الخريطة: {error}</Alert>;
   if (!bundle) return <Typography>جار تحميل الخريطة…</Typography>;
@@ -518,6 +545,17 @@ export function GraphPage() {
         <Button fullWidth variant={mobilePane === "results" ? "contained" : "outlined"} onClick={() => setMobilePane("results")}>نتائج البحث</Button>
         <Button fullWidth variant={mobilePane === "graph" ? "contained" : "outlined"} onClick={() => setMobilePane("graph")}>الخريطة</Button>
       </Stack>}
+      {isMobile && mobilePane === "graph" && <>
+        {selectedHadith && matnCardOpen && <Paper sx={{ p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 2, direction: "rtl" }}>
+          <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
+            <Typography variant="h6" sx={{ textAlign: "right" }}>متن الحديث {selectedHadith.number}</Typography>
+            <IconButton size="small" aria-label="إغلاق متن الحديث" onClick={() => setMatnCardOpen(false)} sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}><CloseIcon fontSize="small" /></IconButton>
+          </Box>
+          <Typography variant="body2">{selectedHadith.text}</Typography>
+        </Paper>}
+        {narratorDetails && <Paper sx={{ p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 2, direction: "rtl" }}>{narratorDetails}</Paper>}
+      </>}
+      {isMobile && (!search.trim() || mobilePane === "graph") && <Typography variant="caption" color="text.secondary">اسحب الخريطة لاستكشاف بقية الأسانيد، أو اضغط زر الملاءمة لعرضها كاملة.</Typography>}
       <Box ref={splitHost} sx={{ display: "grid", "--graph-fr": `${graphPercent}fr`, "--results-fr": `${100 - graphPercent}fr`, gridTemplateColumns: { xs: "minmax(0, 1fr)", md: search.trim() ? "minmax(0, var(--graph-fr)) 16px minmax(0, var(--results-fr))" : "minmax(0, 1fr) 0px minmax(0, 0fr)" }, alignItems: "start", transition: "grid-template-columns 240ms ease", "@media (prefers-reduced-motion: reduce)": { transition: "none" } }}>
         <Box sx={{ position: "relative", minWidth: 0, overflow: "hidden", borderRadius: 2, display: { xs: search.trim() && mobilePane === "results" ? "none" : "block", md: "block" } }}>
           <Box
@@ -534,7 +572,7 @@ export function GraphPage() {
               "&:active": { cursor: "grabbing" },
             }}
           />
-          {selectedHadith && matnCardOpen && <Paper sx={{ position: "absolute", top: 12, insetInlineStart: 12, width: "min(380px, calc(100% - 24px))", maxHeight: "60vh", overflowY: "auto", p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 5, zIndex: 1, direction: "rtl" }}>
+          {!isMobile && selectedHadith && matnCardOpen && <Paper sx={{ position: "absolute", top: 12, insetInlineStart: 12, width: "min(380px, calc(100% - 24px))", maxHeight: "60vh", overflowY: "auto", p: 2, border: "1px solid #c7d5ca", borderRadius: 2, boxShadow: 5, zIndex: 1, direction: "rtl" }}>
             <Box sx={{ position: "relative", minHeight: 36, pl: 5 }}>
               <Typography variant="h6" sx={{ textAlign: "right" }}>متن الحديث {selectedHadith.number}</Typography>
               <IconButton size="small" aria-label="إغلاق متن الحديث" onClick={() => setMatnCardOpen(false)} sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}><CloseIcon fontSize="small" /></IconButton>
@@ -649,7 +687,7 @@ export function GraphPage() {
         <Alert severity="info">لا توجد أسانيد مسجلة في هذا العرض.</Alert>
       )}
       <Popover
-        open={Boolean(selection && anchor)}
+        open={!isMobile && Boolean(selection && anchor)}
         anchorReference="anchorPosition"
         anchorPosition={
           anchor
@@ -693,55 +731,7 @@ export function GraphPage() {
             anchor && anchor.left > window.innerWidth * 0.55 ? "right" : "left",
         }}
       >
-        {selection && (
-          <Stack spacing={1}>
-            <Box sx={{ position: "relative", minHeight: 40, pl: 5 }}>
-              <Typography variant="h6" sx={{ textAlign: "right" }}>{selection.label}</Typography>
-              <IconButton
-                aria-label="إغلاق التفاصيل"
-                sx={{ position: "absolute", insetInlineEnd: 0, top: 0 }}
-                onClick={() => {
-                  setAnchor(null);
-                  setSelection(null);
-                }}
-              >
-                <CloseIcon />
-              </IconButton>
-            </Box>
-            <>
-                <Typography dir="rtl">
-                  <strong>الطبقة</strong>: {GENERATION_LABELS[selection.generation as keyof typeof GENERATION_LABELS] ?? "غير محدد"}
-                </Typography>
-                {selection.narratorId && (
-                  <>
-                    <Typography dir="rtl">
-                      <strong>الأحاديث</strong>: {selection.distinctHadithCount}
-                    </Typography>
-                    {directTeachers.length > 0 && <Typography dir="rtl">
-                      <strong>الشيوخ المباشرون</strong>: {directTeachers.join("، ")}
-                    </Typography>}
-                    {directStudents.length > 0 && <Typography dir="rtl">
-                      <strong>التلاميذ المباشرون</strong>: {directStudents.join("، ")}
-                    </Typography>}
-                    <Button
-                      component={Link}
-                      to={`/narrators/${selection.narratorId}`}
-                      startIcon={<PersonOutlineIcon />}
-                    >
-                      عرض صفحة الراوي
-                    </Button>
-                    <Button
-                      component={Link}
-                      to={`/hadiths?narrator=${selection.narratorId}`}
-                      startIcon={<MenuBookOutlinedIcon />}
-                    >
-                      عرض أحاديث الراوي
-                    </Button>
-                  </>
-                )}
-            </>
-          </Stack>
-        )}
+        {narratorDetails}
       </Popover>
     </Stack>
   );

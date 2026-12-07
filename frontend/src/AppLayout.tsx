@@ -201,9 +201,6 @@ export function AppLayout() {
                   أطلس الشمائل
                 </Typography>
               </Box>
-              <Tooltip title="بيانات محلية">
-                <CloudOffOutlinedIcon sx={{ color: "text.secondary" }} />
-              </Tooltip>
             </Toolbar>
           </AppBar>
           <Drawer
