@@ -73,7 +73,13 @@ function balanceLayers(instance: Core) {
       );
       for (const node of row) node.position("x", node.position("x") + offset);
     }
-    if (prophet.nonempty()) prophet.position("x", centerX);
+    if (prophet.nonempty()) {
+      prophet.position("x", centerX);
+      if (narrators.length) {
+        const firstNarratorY = Math.min(...narrators.map((node) => node.position("y")));
+        prophet.position("y", Math.min(prophet.position("y"), firstNarratorY - 285));
+      }
+    }
   });
 }
 
@@ -98,10 +104,14 @@ function fitGraph(instance: Core, focusOnMobile = false) {
 
 function sizeLabelsForZoom(instance: Core, scale: number) {
   const zoom = instance.zoom();
-  instance.nodes().style({
+  instance.nodes().not("[kind = 'prophet']").style({
     "font-size": Math.max(14, 11 / zoom) * scale,
     "text-max-width": Math.max(125, 62 / zoom) * scale,
     "text-margin-y": Math.max(9, 8 / zoom) * scale,
+  });
+  instance.nodes("[kind = 'prophet']").style({
+    "font-size": Math.max(20, 18 / zoom) * scale,
+    "text-margin-y": -Math.max(9, 8 / zoom) * scale,
   });
 }
 
@@ -341,7 +351,7 @@ export function GraphPage() {
             },
             {
               selector: "node[kind = 'prophet']",
-              style: { "background-color": "#0b6b3a" },
+              style: { "background-color": "#0b6b3a", "text-valign": "top", "text-margin-y": -9, "text-wrap": "none", "text-max-width": "260px", "font-weight": 700 },
             },
             {
               selector: "node:selected",
@@ -393,7 +403,7 @@ export function GraphPage() {
               algorithm: "layered",
               "elk.direction": "DOWN",
               "elk.spacing.nodeNode": "180",
-              "elk.layered.spacing.nodeNodeBetweenLayers": "125",
+              "elk.layered.spacing.nodeNodeBetweenLayers": "185",
               "elk.layered.spacing.edgeNodeBetweenLayers": "60",
             },
           } as LayoutOptions,
