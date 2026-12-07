@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import {
   Alert,
   Box,
   Button,
+  Checkbox,
   Chip,
   Dialog,
   DialogActions,
@@ -14,6 +15,7 @@ import {
   InputAdornment,
   Link,
   MenuItem,
+  FormControlLabel,
   Paper,
   Stack,
   Table,
@@ -33,8 +35,10 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
+import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import DownloadOutlinedIcon from "@mui/icons-material/DownloadOutlined";
 import WarningAmberOutlinedIcon from "@mui/icons-material/WarningAmberOutlined";
-import type { DuplicateGroup, Narrator, Generation } from "@shamail/shared";
+import type { DuplicateGroup, Narrator, Generation, NarratorAnalytic } from "@shamail/shared";
 import {
   GENERATIONS,
   GENERATION_LABELS,
@@ -71,6 +75,25 @@ export function NarratorsPage() {
   const [deleteError, setDeleteError] = useState<unknown>(null);
   const [duplicatesOpen, setDuplicatesOpen] = useState(false);
   const [notification, setNotification] = useState("");
+  const [analytics, setAnalytics] = useState<NarratorAnalytic[]>([]);
+  const [analyticsLoading, setAnalyticsLoading] = useState(true);
+  const [analyticsError, setAnalyticsError] = useState(false);
+  const [sort, setSort] = useState<"name" | "distinctHadithCount" | "isnadPathCount">("name");
+  const [showMore, setShowMore] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const url = mode === "admin" ? "/api/graph" : `${import.meta.env.BASE_URL}data/narrator-statistics.json`;
+    fetch(url)
+      .then((response) => { if (!response.ok) throw new Error("تعذر تحميل الإحصاءات"); return response.json(); })
+      .then((data: NarratorAnalytic[] | { narrators: NarratorAnalytic[] }) => {
+        if (active) setAnalytics(Array.isArray(data) ? data : data.narrators);
+      })
+      .catch(() => { if (active) setAnalyticsError(true); })
+      .finally(() => { if (active) setAnalyticsLoading(false); });
+    return () => { active = false; };
+  }, [mode]);
+  const analyticsById = useMemo(() => new Map(analytics.map((row) => [row.narratorId, row])), [analytics]);
 
   const hadithUsage = useMemo(() => {
     const usage = new Map<string, Set<string>>();
@@ -105,8 +128,25 @@ export function NarratorsPage() {
           narrator.aliases.some((alias) => matchesArabicQuery(alias, search))
         );
       })
-      .sort((a, b) => a.name.localeCompare(b.name, "ar"));
-  }, [narratorsQuery.data, generation, search]);
+      .sort((a, b) => sort === "name"
+        ? a.name.localeCompare(b.name, "ar")
+        : (analyticsById.get(b.id)?.[sort] ?? 0) - (analyticsById.get(a.id)?.[sort] ?? 0) || a.name.localeCompare(b.name, "ar"));
+  }, [narratorsQuery.data, generation, search, sort, analyticsById]);
+
+  const exportCsv = () => {
+    const lines = ["id,name,generation,distinctHadithCount,isnadPathCount,occurrenceCount,teacherCount,studentCount,chapterCount",
+      ...filtered.map((narrator) => {
+        const row = analyticsById.get(narrator.id);
+        return [narrator.id, narrator.name, narrator.generation ?? "", row?.distinctHadithCount ?? 0, row?.isnadPathCount ?? 0, row?.occurrenceCount ?? 0, row?.teacherIds.length ?? 0, row?.studentIds.length ?? 0, row?.chapterIds.length ?? 0]
+          .map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",");
+      })];
+    const url = URL.createObjectURL(new Blob(["\uFEFF", lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "narrators.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   const paged = filtered.slice(
     page * rowsPerPage,
@@ -180,6 +220,11 @@ export function NarratorsPage() {
           onRetry={narratorsQuery.reload}
         />
       ) : null}
+      {analyticsError && <Alert severity="warning" sx={{ mb: 2 }}>تعذر تحميل إحصاءات الرواة؛ يمكن متابعة تصفح القائمة.</Alert>}
+      <Typography sx={{ mb: 1 }}>الرواة الممثلون في الأسانيد: {analyticsLoading ? "جار التحميل…" : analyticsError ? "غير متاح" : analytics.length}</Typography>
+      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        الأعداد تخص الأسانيد المسجلة فقط، ولا تدل كثرة الرواية على توثيق الراوي أو صحة الحديث.
+      </Typography>
 
       <Paper sx={{ p: 2, mb: 2.5 }}>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
@@ -216,6 +261,15 @@ export function NarratorsPage() {
               </MenuItem>
             ))}
           </TextField>
+        </Stack>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1} alignItems={{ sm: "center" }} sx={{ mt: 1.5 }}>
+          <TextField select size="small" label="الترتيب" value={sort} onChange={(event) => { setSort(event.target.value as typeof sort); setPage(0); }} sx={{ minWidth: 180 }}>
+            <MenuItem value="name">الاسم</MenuItem>
+            <MenuItem value="distinctHadithCount">عدد الأحاديث</MenuItem>
+            <MenuItem value="isnadPathCount">عدد الطرق</MenuItem>
+          </TextField>
+          <FormControlLabel control={<Checkbox checked={showMore} onChange={(event) => setShowMore(event.target.checked)} />} label="إظهار إحصاءات إضافية" />
+          <Button startIcon={<DownloadOutlinedIcon />} onClick={exportCsv} disabled={!filtered.length || analyticsLoading || analyticsError}>تصدير CSV</Button>
         </Stack>
         <Typography
           variant="caption"
@@ -257,6 +311,9 @@ export function NarratorsPage() {
                   <TableCell>الطبقة</TableCell>
                   <TableCell>الوفاة</TableCell>
                   <TableCell>الأحاديث المرتبطة</TableCell>
+                  <TableCell>الطرق</TableCell>
+                  {showMore && <><TableCell>الورود</TableCell><TableCell>الشيوخ</TableCell><TableCell>التلاميذ</TableCell><TableCell>الأبواب</TableCell></>}
+                  <TableCell>الخريطة</TableCell>
                   {canManage ? (
                     <TableCell align="left">إجراءات</TableCell>
                   ) : null}
@@ -265,6 +322,7 @@ export function NarratorsPage() {
               <TableBody>
                 {paged.map((narrator) => {
                   const usage = hadithUsage.get(narrator.id)?.size ?? 0;
+                  const stats = analyticsById.get(narrator.id);
                   const possiblyDuplicate = duplicateIds.has(narrator.id);
                   return (
                     <TableRow
@@ -326,6 +384,9 @@ export function NarratorsPage() {
                           </Typography>
                         )}
                       </TableCell>
+                      <TableCell>{stats?.isnadPathCount ?? 0}</TableCell>
+                      {showMore && <><TableCell>{stats?.occurrenceCount ?? 0}</TableCell><TableCell>{stats?.teacherIds.length ?? 0}</TableCell><TableCell>{stats?.studentIds.length ?? 0}</TableCell><TableCell>{stats?.chapterIds.length ?? 0}</TableCell></>}
+                      <TableCell><Tooltip title="عرض أسانيد الراوي على الخريطة"><IconButton component={RouterLink} to={`/graph?narrator=${narrator.id}`} size="small" aria-label={`عرض أسانيد ${narrator.name} على الخريطة`}><AccountTreeOutlinedIcon fontSize="small" /></IconButton></Tooltip></TableCell>
                       {canManage ? (
                         <TableCell align="left">
                           <Tooltip title="عرض التفاصيل">

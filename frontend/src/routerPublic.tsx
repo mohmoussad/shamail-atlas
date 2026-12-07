@@ -1,12 +1,8 @@
 import { createHashRouter } from "react-router-dom";
 import { lazy, Suspense } from "react";
+import { Navigate } from "react-router-dom";
 const GraphPage = lazy(() =>
   import("./pages/GraphPage").then((m) => ({ default: m.GraphPage })),
-);
-const NarratorAnalyticsPage = lazy(() =>
-  import("./pages/NarratorAnalyticsPage").then((m) => ({
-    default: m.NarratorAnalyticsPage,
-  })),
 );
 import { AppLayout } from "./AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -46,14 +42,7 @@ export const router = createHashRouter([
           </Suspense>
         ),
       },
-      {
-        path: "analytics/narrators",
-        element: (
-          <Suspense fallback="جار التحميل…">
-            <NarratorAnalyticsPage />
-          </Suspense>
-        ),
-      },
+      { path: "analytics/narrators", element: <Navigate to="/narrators" replace /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

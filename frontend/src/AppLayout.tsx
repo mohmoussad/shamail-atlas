@@ -40,11 +40,6 @@ const navigation = [
     icon: <AutoStoriesOutlinedIcon />,
   },
   {
-    path: "/analytics/narrators",
-    label: "إحصائيات الرواة",
-    icon: <PeopleOutlineIcon />,
-  },
-  {
     path: "/hadiths",
     label: "الأحاديث والأسانيد",
     icon: <ArticleOutlinedIcon />,

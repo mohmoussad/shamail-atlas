@@ -57,8 +57,8 @@ export function DashboardPage() {
         <Button component={RouterLink} to="/graph">
           خريطة الأسانيد
         </Button>
-        <Button component={RouterLink} to="/analytics/narrators">
-          إحصائيات الرواة
+        <Button component={RouterLink} to="/narrators">
+          الرواة وإحصاءاتهم
         </Button>
       </Stack>
       <PageHeader
