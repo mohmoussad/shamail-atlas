@@ -226,7 +226,6 @@ export function GraphPage() {
         cy.current?.destroy();
         const instance = cytoscape({
           container: host.current,
-          autoungrabify: true,
           elements: [
             ...visible.nodes.map((n) => ({
               data: {
